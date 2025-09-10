@@ -3,10 +3,7 @@ import importlib
 import json
 from flask import Flask, render_template
 
-# Use the directory containing this file as the template folder so templates
-# can live in the project root (same dir as app.py).
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, template_folder=ROOT_DIR)
+app = Flask(__name__)
 
 # This list will store the metadata for all prototypes, to be used on the main page.
 PROTOTYPES = []
