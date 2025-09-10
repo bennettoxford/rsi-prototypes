@@ -1,4 +1,8 @@
-Quick start:
+# Research Software Innonvation team prototypes
+
+Small Flask demo that hosts multiple "prototypes" (mini apps). Each prototype lives under `prototypes/<kebab-name>/` and its templates are namespaced under `templates/<kebab-name>/`. The main `app.py` file discovers and registers blueprints for each prototype automatically.
+
+## Initial setup
 
 1. Create and activate a virtual environment
 
@@ -13,9 +17,36 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Run the app
+## Running the app
 
 ```bash
-# from the repo root
 FLASK_APP=app.py flask run --host=127.0.0.1 --port=5000
 ```
+
+Open http://127.0.0.1:5000 to see the prototype list. Individual prototypes are available at `/<kebab-name>/`.
+
+## Debugging the app
+
+Use the provided VSCode launch configuration `Debug webapp` to run and debug the app.
+
+## Create a new prototype
+
+Use the provided scaffold script to create a new prototype and its namespaced template:
+
+Interactive
+
+```bash
+python3 scripts/scaffold_prototype.py
+```
+
+Non-interactive
+
+```bash
+python3 scripts/scaffold_prototype.py --name "Hello World" --description "Short description"
+```
+
+The scaffold creates:
+
+- `prototypes/<kebab-name>/info.json` — metadata (display name, description)
+- `prototypes/<kebab-name>/routes.py` — blueprint that renders `"<kebab-name>/index.html"`
+- `templates/<kebab-name>/index.html` — placeholder template
