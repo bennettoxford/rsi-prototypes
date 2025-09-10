@@ -1,40 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prototype List</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+      body {
+        font-family: "Inter", sans-serif;
+      }
     </style>
-</head>
-<body class="bg-slate-50 text-gray-800 flex flex-col items-center p-8">
+  </head>
+  <body class="bg-slate-50 text-gray-800 flex flex-col items-center p-8">
     <div class="max-w-4xl w-full">
-        <header class="text-center mb-12">
-            <h1 class="text-5xl font-extrabold text-gray-900 mb-2">Prototype Directory</h1>
-            <p class="text-lg text-gray-600">Explore the latest prototypes built by the team.</p>
-        </header>
+      <header class="text-center mb-12">
+        <h1 class="text-5xl font-extrabold text-gray-900 mb-2">Prototype Directory</h1>
+        <p class="text-lg text-gray-600">
+          Explore the latest prototypes built by Research Software Innovation team.
+        </p>
+      </header>
 
-        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {% for prototype in prototypes %}
-            <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between">
-                <div>
-                    <h2 class="text-2xl font-bold text-indigo-700 mb-2">{{ prototype.name }}</h2>
-                    <p class="text-sm text-gray-600 mb-4">{{ prototype.description }}</p>
-                </div>
-                <a href="{{ prototype.link }}" class="inline-block self-end mt-auto px-6 py-2 text-sm font-medium text-white bg-indigo-600 rounded-full text-center hover:bg-indigo-700 transition-colors">
-                    View Prototype
-                </a>
+      <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for prototype in prototypes %}
+        <a href="{{ prototype.link }}" class="group block rounded-xl overflow-hidden">
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform transform group-hover:-translate-y-1 group-hover:shadow-lg duration-200 flex flex-col justify-between cursor-pointer"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-indigo-700 mb-2">{{ prototype.name }}</h2>
+              <p class="text-sm text-gray-600 mb-4">{{ prototype.description }}</p>
             </div>
-            {% endfor %}
-        </main>
+            <div class="mt-4 text-sm text-indigo-600 font-medium">View prototype ↗</div>
+          </div>
+        </a>
+        {% endfor %}
+      </main>
 
-        {% if not prototypes %}
-        <div class="text-center mt-12">
-            <p class="text-xl text-gray-500">No prototypes found. Start by adding a new folder to the `prototypes` directory!</p>
-        </div>
-        {% endif %}
+      {% if not prototypes %}
+      <div class="text-center mt-12">
+        <p class="text-xl text-gray-500">
+          No prototypes found. Start by adding a new folder to the `prototypes` directory!
+        </p>
+      </div>
+      {% endif %}
     </div>
-</body>
+  </body>
 </html>
