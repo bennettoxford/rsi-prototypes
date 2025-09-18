@@ -1,8 +1,8 @@
-# Research Software Innonvation team prototypes
+# Research Software Innovation team prototypes
 
 Small Flask demo that hosts multiple "prototypes" (mini apps). Each prototype lives under `prototypes/<kebab-name>/` and its templates are namespaced under `templates/<kebab-name>/`. The main `app.py` file discovers and registers blueprints for each prototype automatically.
 
-## Initial setup
+## Initial local setup
 
 1. Create and activate a virtual environment
 
@@ -17,7 +17,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Running the app
+## Running the app locally
 
 ```bash
 FLASK_APP=app.py flask run --host=127.0.0.1 --port=5000
@@ -36,13 +36,13 @@ Use the provided scaffold script to create a new prototype and its namespaced te
 Interactive
 
 ```bash
-python3 scripts/scaffold_prototype.py
+./scripts/scaffold_prototype.py
 ```
 
 Non-interactive
 
 ```bash
-python3 scripts/scaffold_prototype.py --name "Hello World" --description "Short description"
+./scripts/scaffold_prototype.py --name "Hello World" --description "Short description"
 ```
 
 The scaffold creates:
@@ -50,3 +50,8 @@ The scaffold creates:
 - `prototypes/<kebab-name>/info.json` — metadata (display name, description)
 - `prototypes/<kebab-name>/routes.py` — blueprint that renders `"<kebab-name>/index.html"`
 - `templates/<kebab-name>/index.html` — placeholder template
+
+## Deployment
+
+- Pushes to the `main` branch trigger a deployment to DigitalOcean App Platform.
+- The live site is available at https://dolphin-app-z2vdi.ondigitalocean.app/.
