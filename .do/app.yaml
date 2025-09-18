@@ -16,14 +16,17 @@ name: rsi-prototypes
 region: lon
 services:
   - environment_slug: python
-    envs:
-      - key: FLASK_ENV
-        scope: RUN_AND_BUILD_TIME
-        value: prod
     github:
       branch: main
       deploy_on_push: true
       repo: bennettoxford/rsi-prototypes
+    envs:
+      - key: FLASK_ENV
+        scope: RUN_AND_BUILD_TIME
+        value: prod
+      - key: TEMP_VAR
+        scope: RUN_AND_BUILD_TIME
+        value: another-value
     http_port: 8080
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-0.5gb
