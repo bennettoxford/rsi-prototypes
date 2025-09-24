@@ -35,6 +35,13 @@ Keep suggestions minimal, consistent, and aligned with this structure.
 3. Keep all templates under `templates/<kebab-name>/`.
 4. Do not modify `app.py` to register manually; registration is dynamic.
 
+## Shared assets and API
+
+This project exposes a small shared API and serves shared static assets from the application's `static/` folder:
+
+- Shared static files: place assets in the repo `static/` folder. Prototypes can reference them directly (for example `/static/shared.css`) or with Flask helpers: `url_for('static', filename='shared.css')`.
+- Shared API: a small shared blueprint is implemented in `shared/api.py` (exports `api_bp`) and is registered under the `/api` prefix. A simple health endpoint exists at `/api/ping` which returns JSON like `{ "ok": true, "source": "shared-api" }`. Prototypes may call this endpoint.
+
 ### Minimal example `routes.py`
 
 ```python

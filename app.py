@@ -3,7 +3,13 @@ import importlib
 import json
 from flask import Flask, render_template
 
+from shared.api import api_bp as shared_api_bp
+
+
 app = Flask(__name__)
+
+# Register API blueprint under /api (shared)
+app.register_blueprint(shared_api_bp, url_prefix="/api")
 
 # This list will store the metadata for all prototypes, to be used on the main page.
 PROTOTYPES = []

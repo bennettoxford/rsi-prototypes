@@ -1,0 +1,9 @@
+/* Example file showing shared styles for prototypes */
+.shared-badge {
+  background-color: blueviolet;
+  border-radius: 100px;
+  color: white;
+  display: inline-block;
+  font-size: 0.875rem;
+  padding: 10px;
+}

@@ -25,6 +25,13 @@ FLASK_APP=app.py flask run --host=127.0.0.1 --port=5000
 
 Open http://127.0.0.1:5000 to see the prototype list. Individual prototypes are available at `/<kebab-name>/`.
 
+## Shared static files and API
+
+This app exposes a shared static folder and a small API that all prototypes can use:
+
+- Shared static files are served from `/static/`. Place assets in the `/static/` folder in the repo root. Prototypes can reference them directly, for example: `/static/shared.css`. This is automatically done by Flask.
+- A simple API is available under `/api`. A health endpoint is at `/api/ping` which returns JSON `{ "ok": true, "source": "shared-api" }`.
+
 ## Debugging the app
 
 Use the provided VSCode launch configuration `Debug webapp` to run and debug the app.

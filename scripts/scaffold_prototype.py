@@ -50,7 +50,12 @@ def prompt_display_name(initial: Optional[str] = None) -> str:
         return display
 
 
-def make_scaffold(display_name: str, description: str) -> Tuple[bool, str]:
+RESERVED_NAMES = {"static", "api"}
+
+
+def make_scaffold(
+    display_name: str, description: str
+) -> Tuple[bool, str, Optional[str]]:
     kebab = to_kebab(display_name)
     snake = to_snake(display_name)
 
@@ -61,8 +66,12 @@ def make_scaffold(display_name: str, description: str) -> Tuple[bool, str]:
     proto_target = prototypes_dir / kebab
     template_target = templates_dir / kebab
 
+    # Disallow reserved top-level names that conflict with app routes
+    if kebab.lower() in RESERVED_NAMES:
+        return False, kebab, "reserved"
+
     if proto_target.exists() or template_target.exists():
-        return False, kebab
+        return False, kebab, "exists"
 
     proto_target.mkdir(parents=True, exist_ok=True)
     template_target.mkdir(parents=True, exist_ok=True)
@@ -104,7 +113,7 @@ def index():
     with open(template_target / "index.html", "w", encoding="utf-8") as f:
         f.write(html)
 
-    return True, kebab
+    return True, kebab, None
 
 
 def main() -> None:
@@ -128,13 +137,22 @@ def main() -> None:
         desc = input("Short description: ").strip()
 
     while True:
-        ok, kebab = make_scaffold(display, desc)
+        ok, kebab, reason = make_scaffold(display, desc)
         if ok:
             print(f"Scaffolded prototype '{display}' as '{kebab}'")
             print("Run the app and visit the new prototype's URL to verify.")
             break
         else:
-            print(f"A prototype or template named '{kebab}' already exists.")
+            if reason == "reserved":
+                print(
+                    f"The name '{kebab}' is reserved and cannot be used. Please choose a different display name."
+                )
+            elif reason == "exists":
+                print(f"A prototype or template named '{kebab}' already exists.")
+            else:
+                print(
+                    f"Could not create prototype with name '{kebab}'. Please choose a different name."
+                )
             display = prompt_display_name(None)
 
 
