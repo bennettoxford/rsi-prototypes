@@ -222,7 +222,7 @@ def main() -> int:
         return 2
 
     repo_root = Path(__file__).resolve().parents[2]
-    local_data_dir = repo_root / "data-processing" / "snomed-clinical" / "local-data"
+    local_data_dir = repo_root / "data-processing" / "snomed_clinical" / "local-data"
     local_data_dir.mkdir(parents=True, exist_ok=True)
 
     # get releases
