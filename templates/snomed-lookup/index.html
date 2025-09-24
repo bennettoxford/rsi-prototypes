@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
+    <main class="bg-white p-8 rounded shadow max-w-xl w-full">
+      <h1 class="text-2xl font-semibold mb-4">SNOMED lookup</h1>
+      <p class="text-sm text-gray-600 mb-4">
+        Enter a SNOMED concept ID to get its fully-specified name.
+      </p>
+
+      <div class="flex gap-2 mb-4">
+        <input
+          id="code"
+          type="text"
+          placeholder="e.g. 1000005"
+          class="flex-1 border rounded px-3 py-2"
+        />
+        <button id="lookup" class="bg-sky-600 text-white px-4 py-2 rounded">Lookup (local)</button>
+      </div>
+      <div id="result" class="mt-2 text-gray-800"></div>
+
+      <hr class="my-6" />
+
+      <h2 class="text-lg font-medium mb-2">SNOMED API lookup</h2>
+      <p class="text-sm text-gray-600 mb-3">
+        Use the shared API. Enter a single code (GET) or comma-separated codes (POST).
+      </p>
+
+      <div class="flex gap-2">
+        <input
+          id="api-code"
+          type="text"
+          placeholder="e.g. 1000005 or 1000005,1234567"
+          class="flex-1 border rounded px-3 py-2"
+        />
+        <button id="api-lookup" class="bg-emerald-600 text-white px-4 py-2 rounded">
+          Lookup (API)
+        </button>
+      </div>
+
+      <div id="api-result" class="mt-4 text-gray-800"></div>
+      <div id="status" class="mt-4 text-sm text-gray-500">Loading SNOMED data...</div>
+    </main>
+
+    <script>
+      // Local client-side map (attempt to load decompressed JSON; fallback displays errors)
+      let snomedMap = null;
+
+      async function loadSnomed() {
+        const url = "/static/snomed-ct-single-definitions.json.br";
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Failed to fetch snomed data: " + res.status);
+          snomedMap = await res.json();
+          document.getElementById("status").textContent = "SNOMED data loaded.";
+          setTimeout(() => {
+            document.getElementById("status").textContent = "";
+          }, 1500);
+        } catch (err) {
+          document.getElementById("status").textContent =
+            "Error loading SNOMED data: " + err.message;
+        }
+      }
+
+      loadSnomed();
+
+      // Local lookup button
+      document.getElementById("lookup").addEventListener("click", () => {
+        const code = document.getElementById("code").value.trim();
+        const out = document.getElementById("result");
+        if (!code) return (out.textContent = "Enter a concept id");
+        if (!snomedMap) return (out.textContent = "SNOMED data not loaded yet");
+        const term = snomedMap[code];
+        out.textContent = term ? `${code}: ${term}` : `No term found for ${code}`;
+      });
+
+      // API-backed lookup (single GET or comma-separated POST)
+      document.getElementById("api-lookup").addEventListener("click", async () => {
+        const raw = document.getElementById("api-code").value.trim();
+        const out = document.getElementById("api-result");
+        const status = document.getElementById("status");
+        out.textContent = "";
+        if (!raw) return (out.textContent = "Enter one or more concept ids");
+
+        // Split on comma, ignore empty tokens
+        const parts = raw
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        try {
+          status.textContent = "Querying API...";
+          if (parts.length === 1) {
+            // single GET
+            const code = encodeURIComponent(parts[0]);
+            const res = await fetch(`/api/snomed/${code}`);
+            if (res.ok) {
+              const j = await res.json();
+              const term = j.term ?? j.results ?? null;
+              if (j.ok === false) {
+                out.textContent = `${parts[0]}: not found`;
+              } else {
+                // handle different possible shapes
+                if (j.term) {
+                  out.textContent = `${parts[0]}: ${j.term}`;
+                } else if (typeof j.results === "object" && j.results[parts[0]]) {
+                  out.textContent = `${parts[0]}: ${j.results[parts[0]]}`;
+                } else {
+                  out.textContent = `${parts[0]}: not found`;
+                }
+              }
+            } else if (res.status === 404) {
+              out.textContent = `${parts[0]}: not found`;
+            } else {
+              out.textContent = `Error: ${res.status}`;
+            }
+          } else {
+            // batch POST
+            const res = await fetch("/api/snomed", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(parts),
+            });
+            if (!res.ok) {
+              out.textContent = `Error: ${res.status}`;
+            } else {
+              const j = await res.json();
+              if (!j.ok || !j.results) {
+                out.textContent = "API returned unexpected response";
+              } else {
+                // render lines
+                const lines = parts.map((code) => {
+                  const v = j.results[code];
+                  return v ? `${code}: ${v}` : `${code}: not found`;
+                });
+                out.innerHTML = lines.map((l) => `<div>${l}</div>`).join("");
+              }
+            }
+          }
+        } catch (err) {
+          out.textContent = "API error: " + err.message;
+        } finally {
+          status.textContent = "";
+        }
+      });
+    </script>
+  </body>
+</html>

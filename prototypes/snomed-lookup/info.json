@@ -1,0 +1,4 @@
+{
+  "name": "SNOMED lookup",
+  "description": "Lookup a SNOMED code and return its fully-specified name."
+}
