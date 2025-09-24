@@ -7,8 +7,8 @@ Usage:
 
 This script will:
  - Call the TRUD releases API to find the latest release
- - Download the release archive (unless already present in local-data)
- - Extract files in the "Full" folders containing "sct2_Description" into local-data
+ - Download the release archive (unless already present in _data/snomed_clinical/)
+ - Extract files in the "Full" folders containing "sct2_Description" into _data/snomed_clinical/
  - Validate file structure, sorting, and contents
  - Produce JSON mapping conceptId -> term and a brotli-compressed .br in the app static folder
 """
@@ -23,6 +23,7 @@ import re
 import sys
 import urllib.request
 from datetime import datetime
+from dotenv import load_dotenv
 from pathlib import Path
 from typing import Dict, List, Tuple
 import zipfile
@@ -213,6 +214,9 @@ def write_outputs(result: Dict[str, str], local_out: Path, static_out: Path) -> 
 
 
 def main() -> int:
+    repo_root = Path(__file__).resolve().parents[2]
+    load_dotenv(repo_root / ".env")
+
     trud_key = os.environ.get("TRUD_API_KEY")
     if not trud_key:
         print(
@@ -221,8 +225,7 @@ def main() -> int:
         )
         return 2
 
-    repo_root = Path(__file__).resolve().parents[2]
-    local_data_dir = repo_root / "_data" / "snomed_clinical" / "local-data"
+    local_data_dir = repo_root / "_data" / "snomed_clinical"
     local_data_dir.mkdir(parents=True, exist_ok=True)
 
     # get releases

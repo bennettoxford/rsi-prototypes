@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a JSON mapping of SNOMED concept id -> usage count.
 
-Reads the tab-separated file SNOMED code usage file: _data/snomed-usage/SNOMED_code_usage_20XX-XX.txt
+Reads the tab-separated file SNOMED code usage file: _data/snomed_usage/SNOMED_code_usage_20XX-XX.txt
 and writes a brotli compressed JSON object to static/snomed_usage.json.br
 
 You will need to download the SNOMED code usage file from NHS Digital:
@@ -51,16 +51,16 @@ def write_json(usage, outpath):
 
 
 def main():
-    # get input file from _data/snomed-usage
+    # get input file from _data/snomed_usage
     # get the most recent of the form SNOMED_code_usage_20XX-XX.txt
     repo_root = Path(__file__).resolve().parents[2]
-    usage_dir = repo_root / "_data" / "snomed-usage"
+    usage_dir = repo_root / "_data" / "snomed_usage"
     usage_files = [f for f in os.listdir(usage_dir) if "SNOMED_code_usage_" in f]
     if not usage_files:
         print(
             "No usage files found. You need to download a SNOMED_code_usage_20XX-XX.txt file from "
             "https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care "
-            "and place it in _data/snomed-usage"
+            "and place it in _data/snomed_usage"
         )
         raise SystemExit(1)
     file = os.path.join(usage_dir, usage_files[-1])

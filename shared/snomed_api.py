@@ -11,7 +11,7 @@ _SNOMED_DEFINITIONS = None
 
 
 # We maintain a JSON file that maps SNOMED conceptIds to a single preferred term. This is
-# produced by the snomed_clinical.py script in scripts/data-processing, which processes
+# produced by the snomed_definitions.py script in scripts/data-processing, which processes
 # the official SNOMED CT distribution files to extract a single preferred term for each
 # conceptId. This is a simplified approach to allow fast lookups without needing a full
 # database or complex search. The JSON file is stored in the app's static directory
