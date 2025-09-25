@@ -55,6 +55,7 @@ def main():
     # get the most recent of the form SNOMED_code_usage_20XX-XX.txt
     repo_root = Path(__file__).resolve().parents[2]
     usage_dir = repo_root / "_data" / "snomed_usage"
+    usage_dir.mkdir(parents=True, exist_ok=True)
     usage_files = [f for f in os.listdir(usage_dir) if "SNOMED_code_usage_" in f]
     if not usage_files:
         print(
