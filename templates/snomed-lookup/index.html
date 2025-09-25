@@ -55,13 +55,24 @@
     <script>
       // Local client-side map (attempt to load decompressed JSON; fallback displays errors)
       let snomedMap = null;
+      let snomedRelationships = null;
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
       async function loadSnomed() {
         const url = "/static/snomed-ct-single-definitions.json.br";
         try {
           const res = await fetch(url);
           if (!res.ok) throw new Error("Failed to fetch snomed data: " + res.status);
-          snomedMap = await res.json();
+          const data = await res.json();
+          snomedMap = data.conceptTerms;
           document.getElementById("status").textContent = "SNOMED data loaded.";
           setTimeout(() => {
             document.getElementById("status").textContent = "";
@@ -72,7 +83,23 @@
         }
       }
 
+      async function loadRelationships() {
+        const url = "/static/snomed-ct-relationships.json.br";
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Failed to fetch snomed relationships: " + res.status);
+          const data = await res.json();
+          snomedRelationships = data.relationships;
+        } catch (err) {
+          // non-fatal — relationships are optional for display
+          console.warn("Could not load relationships:", err.message);
+          snomedRelationships = null;
+        }
+      }
+
+      // Load both definitions and relationships in parallel
       loadSnomed();
+      loadRelationships();
 
       // Local lookup button
       document.getElementById("lookup").addEventListener("click", () => {
@@ -81,7 +108,54 @@
         if (!code) return (out.textContent = "Enter a concept id");
         if (!snomedMap) return (out.textContent = "SNOMED data not loaded yet");
         const term = snomedMap[code];
-        out.textContent = term ? `${code}: ${term}` : `No term found for ${code}`;
+        if (term) {
+          // render term and relationships if available
+          let html = `<div class="px-3"><strong>${code}:</strong> ${String(term).replace(
+            /</g,
+            "&lt;"
+          )}</div>`;
+          if (snomedRelationships && snomedRelationships[code]) {
+            const rel = snomedRelationships[code];
+            const parents = Array.isArray(rel.parents) ? rel.parents : rel.parent || [];
+            const children = Array.isArray(rel.children) ? rel.children : rel.child || [];
+            // Render parents and children in a single table so columns align
+            html += `<div class="px-3 mt-2 text-sm text-gray-600">`;
+            html += `<div class="mt-1 overflow-auto"><table class="min-w-full border-collapse">`;
+            html += `<tbody>`;
+            // Parents heading row (spans both columns)
+            html += `<tr><td colspan="2" class="py-1 font-semibold text-gray-700">Parents (${parents.length}):</td></tr>`;
+            if (parents.length) {
+              for (const p of parents) {
+                const term = snomedMap && snomedMap[p] ? snomedMap[p] : "—";
+                html += `<tr><td class="py-1 font-mono text-xs text-gray-700">${escapeHtml(
+                  p
+                )}</td><td class="py-1 text-xs text-gray-800">${escapeHtml(term)}</td></tr>`;
+              }
+            } else {
+              html += `<tr><td colspan="2" class="py-1 text-sm text-gray-600"><em>none</em></td></tr>`;
+            }
+
+            // Children heading row
+            html += `<tr><td colspan="2" class="py-1 font-semibold text-gray-700">Children (${children.length}):</td></tr>`;
+            if (children.length) {
+              for (const c of children) {
+                const term = snomedMap && snomedMap[c] ? snomedMap[c] : "—";
+                html += `<tr><td class="py-1 font-mono text-xs text-gray-700">${escapeHtml(
+                  c
+                )}</td><td class="py-1 text-xs text-gray-800">${escapeHtml(term)}</td></tr>`;
+              }
+            } else {
+              html += `<tr><td colspan="2" class="py-1 text-sm text-gray-600"><em>none</em></td></tr>`;
+            }
+
+            html += `</tbody></table></div></div>`;
+          } else {
+            html += `<div class="mt-2 text-sm text-gray-500">Relationships not available</div>`;
+          }
+          out.innerHTML = html;
+        } else {
+          out.textContent = `No term found for ${code}`;
+        }
       });
 
       // API-backed lookup (single GET or comma-separated POST)
