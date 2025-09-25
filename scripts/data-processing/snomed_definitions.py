@@ -6,96 +6,25 @@ Usage:
   TRUD_API_KEY must be set in the environment
 
 This script will:
- - Call the TRUD releases API to find the latest release
- - Download the release archive (unless already present in _data/snomed_clinical/)
- - Extract files in the "Full" folders containing "sct2_Description" into _data/snomed_clinical/
+ - Use the trud_utils.py helper to:
+    - Download the most recent SNOMED CT release archive (unless already present)
+    - Extract the relevant definition files
  - Validate file structure, sorting, and contents
- - Produce JSON mapping conceptId -> term and a brotli-compressed .br in the app static folder
+ - Produce JSON mapping conceptId -> term and a brotli-compressed .br in the app
+   static folder
 """
 
 from __future__ import annotations
 
-import brotli
 import csv
-import json
-import os
 import re
-import sys
-import urllib.request
-from datetime import datetime
-from dotenv import load_dotenv
 from pathlib import Path
 from typing import Dict, List, Tuple
-import zipfile
-
-
-TRUD_RELEASES_URL = (
-    "https://isd.digital.nhs.uk/trud/api/v1/keys/{key}/items/101/releases"
-)
-
-
-def get_releases(trud_key: str) -> List[dict]:
-    url = TRUD_RELEASES_URL.format(key=trud_key)
-    with urllib.request.urlopen(url) as resp:
-        if resp.status != 200:
-            raise RuntimeError(f"Failed to fetch releases: {resp.status}")
-        data = resp.read()
-    return json.loads(data)
-
-
-def latest_release_archive(releases: List[dict]) -> Tuple[str, str]:
-    # releases is expected to have 'releases' array
-    arr = releases.get("releases") if isinstance(releases, dict) else None
-    if not arr:
-        raise RuntimeError("No releases array found in TRUD response")
-
-    # Find max by releaseDate YYYY-MM-DD
-    def date_for(r: dict) -> datetime:
-        d = r.get("releaseDate")
-        return datetime.strptime(d, "%Y-%m-%d")
-
-    arr_sorted = sorted(arr, key=date_for)
-    latest = arr_sorted[-1]
-    archive_url = latest.get("archiveFileUrl")
-    if not archive_url:
-        raise RuntimeError("Latest release has no archiveFileUrl")
-    # derive filename
-    filename = os.path.basename(archive_url.split("?", 1)[0])
-    return archive_url, filename
-
-
-def download_if_missing(url: str, target: Path) -> Path:
-    if target.exists():
-        return target
-    # download to temp then move
-    with urllib.request.urlopen(url) as resp:
-        if resp.status != 200:
-            raise RuntimeError(f"Download failed: {resp.status}")
-        data = resp.read()
-    target.write_bytes(data)
-    return target
-
-
-def extract_description_files(zip_path: Path, out_dir: Path) -> List[Path]:
-    found = []
-    with zipfile.ZipFile(zip_path, "r") as z:
-        for zi in z.infolist():
-            # normalized path contains '/Full/' and filename contains 'sct2_Description'
-            name = zi.filename
-            if "/Full/" in name and "sct2_Description" in os.path.basename(name):
-                target = out_dir / os.path.basename(name)
-                with z.open(zi) as src, open(target, "wb") as dst:
-                    dst.write(src.read())
-                found.append(target)
-    return found
+from output_utils import write_json, write_json_compressed
+from trud_utils import get_trud_files
 
 
 def validate_and_build(def_files: List[Path]) -> Dict[str, str]:
-    if len(def_files) != 4:
-        raise RuntimeError(
-            f"Expected 4 description files, found {len(def_files)}: {def_files}"
-        )
-
     # We'll collect conceptId -> term from all files
     concept_terms: Dict[str, str] = {}
 
@@ -110,24 +39,7 @@ def validate_and_build(def_files: List[Path]) -> Dict[str, str]:
         if not rows:
             raise RuntimeError(f"File {f} is empty")
 
-        header = rows[0]
-        expected = {
-            0: "id",
-            1: "effectivetime",
-            2: "active",
-            4: "conceptid",
-            6: "typeid",
-            7: "term",
-        }
-        if len(header) >= 8:
-            ok = True
-            for idx, name in expected.items():
-                if header[idx].strip().lower() != name:
-                    ok = False
-                    break
-            if not ok:
-                raise RuntimeError(f"File {f} has invalid header: {header}")
-
+        # Skip header
         data_rows = rows[1:]
 
         # Validate columns for each data row and collect id, effectiveTime, active, conceptId, typeId, term
@@ -197,63 +109,42 @@ def validate_and_build(def_files: List[Path]) -> Dict[str, str]:
     return concept_terms
 
 
-def write_outputs(result: Dict[str, str], local_out: Path, static_out: Path) -> None:
-    local_out.parent.mkdir(parents=True, exist_ok=True)
-    static_out.parent.mkdir(parents=True, exist_ok=True)
-
-    print(f"Writing {len(result)} concept terms to {local_out}...")
-    with open(local_out, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-
-    # write brotli compressed
-    print(f"Writing brotli-compressed output to {static_out}...")
-    data = json.dumps(result, ensure_ascii=False).encode("utf-8")
-    compressed = brotli.compress(data)
-    with open(static_out, "wb") as f:
-        f.write(compressed)
-
-
 def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
-    load_dotenv(repo_root / ".env")
+    item_id = "101"  # SNOMED CT Clinical
 
-    trud_key = os.environ.get("TRUD_API_KEY")
-    if not trud_key:
-        print(
-            "TRUD_API_KEY must be set as an environment variable",
-            file=sys.stderr,
-        )
-        return 2
+    # SNOMED CT Clinical Descriptions
+    version, date_str, local_data_dir, desc_files = get_trud_files(
+        item_id=item_id,
+        file_regex=r"/Full/.*sct2_Description_.*\.txt$",
+        expected_file_count=4,
+        expected_header={
+            0: "id",
+            1: "effectivetime",
+            2: "active",
+            4: "conceptid",
+            6: "typeid",
+            7: "term",
+        },
+    )
 
-    local_data_dir = repo_root / "_data" / "snomed_clinical"
-    local_data_dir.mkdir(parents=True, exist_ok=True)
+    concept_terms = validate_and_build(desc_files)
+    print(f"Collected {len(concept_terms)} concept terms")
 
-    # get releases
-    releases = get_releases(trud_key)
-    archive_url, filename = latest_release_archive(releases)
-    zip_target = local_data_dir / filename
-
-    print(f"Using archive: {archive_url}")
-    if not zip_target.exists():
-        print(f"Downloading to {zip_target}...")
-        download_if_missing(archive_url, zip_target)
-    else:
-        print(f"Archive already exists at {zip_target}, skipping download")
-
-    # extract description files
-    desc_files = extract_description_files(zip_target, local_data_dir)
-    print("Extracted description files:")
-    print("\n".join(f"- {p}" for p in desc_files))
-
-    result = validate_and_build(desc_files)
-    print(f"Collected {len(result)} concept terms")
+    result = {
+        "trudItemId": item_id,
+        "version": version,
+        "releaseDate": date_str,
+        "conceptTerms": concept_terms,
+    }
 
     local_out = local_data_dir / "snomed-ct-single-definitions.json"
+    write_json(result, local_out)
     static_out = repo_root / "static" / "snomed-ct-single-definitions.json.br"
-    write_outputs(result, local_out, static_out)
+    write_json_compressed(result, static_out)
     print(f"Wrote {local_out} and {static_out}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
