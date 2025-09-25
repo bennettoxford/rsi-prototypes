@@ -16,78 +16,21 @@ This script will:
 
 from __future__ import annotations
 
-import csv
-import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 from output_utils import write_json, write_json_compressed
-from trud_utils import get_trud_files
+from trud_utils import get_last_row_per_id, get_processed_rows, get_trud_files
 
 
-def validate_and_build(def_files: List[Path]) -> Dict[str, str]:
+def validate_and_build(
+    def_files: List[Path], expected_columns: List[Tuple[int, str, str]]
+) -> Dict[str, str]:
     # We'll collect conceptId -> term from all files
     concept_terms: Dict[str, str] = {}
 
     for f in def_files:
-        # read TSV
-        print(f"Processing {f}...")
-        with open(f, "r", encoding="utf-8") as fh:
-            # Use csv reader for tab separated values
-            reader = csv.reader(fh, delimiter="\t")
-            rows = [r for r in reader if r]
-
-        if not rows:
-            raise RuntimeError(f"File {f} is empty")
-
-        # Skip header
-        data_rows = rows[1:]
-
-        # Validate columns for each data row and collect id, effectiveTime, active, conceptId, typeId, term
-        # We'll keep the original file row number with each processed row for better error messages
-        processed_rows: List[Tuple[str, str, str, str, str, str, int]] = []
-
-        for idx, r in enumerate(data_rows):
-            # report original-file row number (1-based, account for header)
-            file_row_no = idx + 2
-            # require at least 8 columns
-            if len(r) < 8:
-                raise RuntimeError(f"Row {file_row_no} in {f} has fewer than 8 columns")
-            id_, effectiveTime, active = r[0], r[1], r[2]
-            # validate id is integer
-            if not re.fullmatch(r"\d+", id_):
-                raise RuntimeError(f"Row {file_row_no} in {f} has invalid id: {id_}")
-            conceptId = r[4]
-            typeId = r[6]
-            term = r[7]
-
-            # validate effectiveTime format YYYYMMDD
-            if not re.fullmatch(r"\d{8}", effectiveTime):
-                raise RuntimeError(
-                    f"Row {file_row_no} in {f} has invalid effectiveTime: {effectiveTime}"
-                )
-
-            processed_rows.append(
-                (id_, effectiveTime, active, conceptId, typeId, term, file_row_no)
-            )
-
-        # validate sorting by id then effectiveTime; id is numeric, effectiveTime is string YYYYMMDD
-        def key_fn(row):
-            return (int(row[0]), row[1])
-
-        # check if any adjacent pair is out of order, if so print the original file line numbers
-        for i in range(len(processed_rows) - 1):
-            if key_fn(processed_rows[i]) > key_fn(processed_rows[i + 1]):
-                prev_line = processed_rows[i][6]
-                next_line = processed_rows[i + 1][6]
-                print(
-                    f"Row {prev_line} in {f} is out of order relative to row {next_line}"
-                )
-                raise RuntimeError(f"File {f} is not sorted by id and effectiveTime")
-
-        # take last row for each id (since sorted, last occurrence is final)
-        last_per_id: Dict[str, Tuple[str, str, str, str, str, str, int]] = {}
-        for row in processed_rows:
-            last_per_id[row[0]] = row
+        processed_rows = get_processed_rows(f, expected_columns=expected_columns)
+        last_per_id = get_last_row_per_id(f, processed_rows)
 
         for id_, row in last_per_id.items():
             _, _, active, conceptId, typeId, term, _ = row
@@ -113,22 +56,24 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parents[2]
     item_id = "101"  # SNOMED CT Clinical
 
+    expected_columns = [
+        (0, "id", r"\d+"),
+        (1, "effectivetime", r"\d{8}"),
+        (2, "active", None),
+        (4, "conceptid", None),
+        (6, "typeid", None),
+        (7, "term", None),
+    ]
+
     # SNOMED CT Clinical Descriptions
     version, date_str, local_data_dir, desc_files = get_trud_files(
         item_id=item_id,
         file_regex=r"/Full/.*sct2_Description_.*\.txt$",
         expected_file_count=4,
-        expected_header={
-            0: "id",
-            1: "effectivetime",
-            2: "active",
-            4: "conceptid",
-            6: "typeid",
-            7: "term",
-        },
+        expected_columns=expected_columns,
     )
 
-    concept_terms = validate_and_build(desc_files)
+    concept_terms = validate_and_build(desc_files, expected_columns)
     print(f"Collected {len(concept_terms)} concept terms")
 
     result = {
@@ -142,7 +87,6 @@ def main() -> int:
     write_json(result, local_out)
     static_out = repo_root / "static" / "snomed-ct-single-definitions.json.br"
     write_json_compressed(result, static_out)
-    print(f"Wrote {local_out} and {static_out}")
     return 0
 
 
