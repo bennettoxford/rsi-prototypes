@@ -200,7 +200,7 @@
             }
           } else {
             // batch POST
-            const res = await fetch("/api/snomed", {
+            const res = await fetch("/api/snomed/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(parts),

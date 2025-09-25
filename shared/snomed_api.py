@@ -58,9 +58,16 @@ def snomed_batch_lookup():
         return jsonify({"ok": False, "error": "Expected a list of strings"}), 400
 
     s_defs = _load_snomed_definitions()
-    results = {code: s_defs.get(code, False) for code in data}
+    results = {code: s_defs["conceptTerms"].get(code, False) for code in data}
 
-    return jsonify({"ok": True, "results": results})
+    return jsonify(
+        {
+            "ok": True,
+            "results": results,
+            "snomedVersion": s_defs["version"],
+            "releaseDate": s_defs["releaseDate"],
+        }
+    )
 
 
 @snomed_bp.route("/<code>")
@@ -69,7 +76,15 @@ def snomed_lookup(code: str):
     Lookup a single SNOMED concept ID to its preferred term.
     """
     s_defs = _load_snomed_definitions()
-    term = s_defs.get(code)
+    term = s_defs["conceptTerms"].get(code)
     if term:
-        return jsonify({"ok": True, "conceptId": code, "term": term})
+        return jsonify(
+            {
+                "ok": True,
+                "conceptId": code,
+                "term": term,
+                "snomedVersion": s_defs["version"],
+                "releaseDate": s_defs["releaseDate"],
+            }
+        )
     return jsonify({"ok": False, "error": "not found"}), 404
