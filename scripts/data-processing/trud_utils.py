@@ -201,10 +201,11 @@ def get_processed_rows(
 def get_last_row_per_id(
     file: Path,
     processed_rows: List[List[Any]],
+    is_id_integer: bool = True,
 ) -> dict[str, List[Any]]:
-    # validate sorting by id then effectiveTime; id is numeric, effectiveTime is string YYYYMMDD
+    # validate sorting by id then effectiveTime; id is int or not, effectiveTime is string YYYYMMDD
     def key_fn(row):
-        return (int(row[0]), row[1])
+        return (int(row[0]), row[1]) if is_id_integer else (row[0], row[1])
 
     # check if any adjacent pair is out of order, if so print the original file line numbers
     for i in range(len(processed_rows) - 1):
