@@ -364,19 +364,8 @@
 
     <div id="loading-overlay"><div class="spinner" role="status" aria-label="Loading"></div></div>
 
-    <script>
-      // Data structure overview (post-refactor precomputation on initial load):
-      // 1. window.causes / window.reis: { [id]: { name, bundles: { [bundle_id]: { bundle_name, cause_codes[], code_count } }, rows: [{bundle_id, code}], code_count } }
-      // 2. window.variantMaps: {
-      //        both: { snomedMap: { sn: [icd...] }, icdMap: { icd: [sn...] } },
-      //        uk:   { snomedMap: {...}, icdMap: {...} },
-      //        int:  { snomedMap: {...}, icdMap: {...} }
-      //    }
-      // 3. window.snomedDesc: { snomedId: description }
-      // 4. window.snomedUsage: { snomedId: usageNumber }
-      // 5. window.snomedRelationships: { snomedId: { parents:[], children:[] } }
-      // 6. _descCache (local) : { snomedId: Set(descendantIds) } for memoized descendant traversal.
-      // Only dynamic computation afterwards is: per-selection metrics (coverage %, descendant overlap, usage aggregation) built from these precomputed bases.
+    <script type="module">
+      import { getDescendants, getDescription, getUsage, waitUntilReady } from "/static/snomed.js";
 
       // --- URL / History State Helpers -----------------------------------------------------------
       function getParams() {
@@ -494,11 +483,10 @@
       // Descendant cache: precomputed transitive closure (Set of descendants) per SNOMED.
       // We compute only for SNOMED codes that are reachable from ICD codes present in the causes/reis
       // using all three variant icd->snomed maps. This keeps the cache small and fast.
-      let _allDescendants = null; // { snomedId: Set(descendants) }
+
       function precomputeNeededDescendants() {
-        if (!window.snomedRelationships || !window.variantMaps) return;
+        if (!window.variantMaps) return;
         const t0 = performance.now();
-        const rel = window.snomedRelationships;
 
         // normalize ICD same as renderRows
         function normalize(icd) {
@@ -522,6 +510,7 @@
             }
           }
         }
+        console.log(icdSet.size);
 
         // collect SNOMED codes mapped from these ICD codes across all variants
         const neededSn = new Set();
@@ -532,44 +521,19 @@
             for (const s of sns) neededSn.add(s);
           }
         }
-
-        // Now compute descendants for only these needed SNOMED codes
-        const cache = {};
-        const visit = (code) => {
-          if (cache[code]) return cache[code];
-          const out = new Set();
-          const stack =
-            rel[code] && Array.isArray(rel[code].children) ? rel[code].children.slice() : [];
-          while (stack.length) {
-            const c = stack.pop();
-            if (!out.has(c)) {
-              out.add(c);
-              const rc = rel[c];
-              if (rc && rc.children && rc.children.length) {
-                for (const gc of rc.children) stack.push(gc);
-              }
-            }
-          }
-          cache[code] = out;
-          return out;
-        };
+        console.log(neededSn.size);
 
         let totalDesc = 0;
         for (const sn of neededSn) {
-          const s = visit(sn);
+          const s = getDescendants(sn);
           totalDesc += s.size;
         }
-        _allDescendants = cache;
         const t1 = performance.now();
         console.log(
           `[descendants] precomputed for ${
             neededSn.size
           } needed SNOMED codes, total descendant refs ${totalDesc}, time ${(t1 - t0).toFixed(1)}ms`
         );
-      }
-      function getDescendants(code) {
-        if (!_allDescendants) return new Set();
-        return _allDescendants[code] || new Set();
       }
 
       // Utility: debounce
@@ -669,7 +633,7 @@
         const bundleSelect = CONFIG[type].elements.bundleSelect;
         const singleBundleLabel = CONFIG[type].elements.singleBundleLabel;
 
-        data = window[`${type}s`][id];
+        const data = window[`${type}s`][id];
 
         CONFIG[type].currentData = data;
         const bundleKeys =
@@ -765,11 +729,9 @@
           const y = mappedNorm.length;
           const x = mappedNorm.reduce((a, c) => a + (icdSet.has(c) ? 1 : 0), 0);
           const pct = y === 0 ? 0 : (x / y) * 100;
-          const desc = window.snomedDesc && window.snomedDesc[s] ? window.snomedDesc[s] : "";
-          const usage =
-            window.snomedUsage && window.snomedUsage[s] && window.snomedUsage[s] !== "<5"
-              ? window.snomedUsage[s]
-              : 0;
+          const desc = getDescription(s);
+          const usageRaw = getUsage(s);
+          const usage = usageRaw && usageRaw !== "<5" ? usageRaw : 0;
           resultsRows.push({
             snomed: s,
             snomed_desc: desc,
@@ -896,13 +858,11 @@
             // compute total usage = usage of the code plus usage of all descendant SNOMED codes
             // but only count a descendant's usage if that descendant appears in the current SNOMED list
             let totalUsage = usageVal;
-            if (window.snomedUsage) {
-              const dset = getDescendants(r.snomed);
-              for (const d of dset) {
-                if (!snSet.has(d)) continue; // only include descendants present in this table
-                const u = window.snomedUsage[d];
-                if (u) totalUsage += u && u !== "<5" ? u : 0;
-              }
+            const dset = getDescendants(r.snomed);
+            for (const d of dset) {
+              if (!snSet.has(d)) continue; // only include descendants present in this table
+              const u = getUsage(d);
+              if (u) totalUsage += u && u !== "<5" ? u : 0;
             }
             const rawRatio = usageVal / maxUsage;
             const alpha = usageVal > 0 ? Math.min(0.95, 0.15 + 0.8 * rawRatio) : 0;
@@ -1116,21 +1076,18 @@
         overlay.classList.add("show");
         const t0 = performance.now();
         try {
-          const [rawCauses, rawReis, snToIcd, icdToSn, sdesc, susage, srel] = await Promise.all([
+          const [rawCauses, rawReis, snToIcd, icdToSn] = await Promise.all([
             fetchJson("/static/causes.json"),
             fetchJson("/static/reis.json"),
             fetchJson("/static/snomed-map-to-icd10.json.br"),
             fetchJson("/static/icd10-map-to-snomed.json.br"),
-            fetchJson("/static/snomed-ct-single-definitions.json.br"),
-            fetchJson("/static/snomed_usage.json.br"),
-            fetchJson("/static/snomed-ct-relationships.json.br"),
           ]);
           window.causes = preprocessGBD(rawCauses);
           window.reis = preprocessGBD(rawReis);
           window.variantMaps = buildVariantMaps(snToIcd.mappings || {}, icdToSn.mappings || {});
-          window.snomedDesc = sdesc?.conceptTerms || {};
-          window.snomedUsage = susage || {};
-          window.snomedRelationships = srel?.relationships || {};
+
+          await waitUntilReady();
+
           precomputeNeededDescendants();
           // Populate selects & set initial variant maps
           populateSelectors();
