@@ -1,0 +1,420 @@
+{
+  "183": {
+    "name": "Clostridium difficile",
+    "bundles": {
+      "14": {
+        "bundle_name": "Clostridium difficile",
+        "cause_codes": [
+          "A04.7"
+        ],
+        "code_count": 1
+      }
+    },
+    "code_count": 1
+  },
+  "196": {
+    "name": "Heart failure",
+    "bundles": {
+      "283": {
+        "bundle_name": "Heart failure impairment envelope",
+        "cause_codes": [
+          "B57.2",
+          "I09.81",
+          "I11.0",
+          "I11.2",
+          "I26",
+          "I26.0",
+          "I26.01",
+          "I26.02",
+          "I26.09",
+          "I26.9",
+          "I26.90",
+          "I26.92",
+          "I26.99",
+          "I27",
+          "I27.0",
+          "I27.1",
+          "I27.2",
+          "I27.20",
+          "I27.21",
+          "I27.22",
+          "I27.23",
+          "I27.24",
+          "I27.29",
+          "I27.8",
+          "I27.81",
+          "I27.82",
+          "I27.83",
+          "I27.89",
+          "I27.9",
+          "I28",
+          "I28.0",
+          "I28.1",
+          "I28.8",
+          "I28.9",
+          "I50",
+          "I50.0",
+          "I50.1",
+          "I50.2",
+          "I50.20",
+          "I50.21",
+          "I50.22",
+          "I50.23",
+          "I50.3",
+          "I50.30",
+          "I50.31",
+          "I50.32",
+          "I50.33",
+          "I50.4",
+          "I50.40",
+          "I50.41",
+          "I50.42",
+          "I50.43",
+          "I50.8",
+          "I50.9",
+          "J81",
+          "J81.0",
+          "J81.1"
+        ],
+        "code_count": 57
+      },
+      "10118": {
+        "bundle_name": "HF impairment envelope w/PPCM",
+        "cause_codes": [
+          "B57.2",
+          "I11.0",
+          "I11.2",
+          "I27",
+          "I27.2",
+          "I27.20",
+          "I27.21",
+          "I27.22",
+          "I27.23",
+          "I27.24",
+          "I27.29",
+          "I27.8",
+          "I27.81",
+          "I27.82",
+          "I27.83",
+          "I27.89",
+          "I27.9"
+        ],
+        "code_count": 17
+      }
+    },
+    "code_count": 57
+  },
+  "199": {
+    "name": "Pelvic inflammatory disease",
+    "bundles": {
+      "6992": {
+        "bundle_name": "PID w/ custom CSMR",
+        "cause_codes": [
+          "A54.24",
+          "A56.1",
+          "A56.11",
+          "K67.0",
+          "K67.1",
+          "N70",
+          "N70.0",
+          "N70.01",
+          "N70.02",
+          "N70.03",
+          "N70.1",
+          "N70.11",
+          "N70.12",
+          "N70.13",
+          "N70.9",
+          "N70.91",
+          "N70.92",
+          "N70.93",
+          "N71",
+          "N71.0",
+          "N71.1",
+          "N71.9",
+          "N73",
+          "N73.0",
+          "N73.1",
+          "N73.2",
+          "N73.3",
+          "N73.4",
+          "N73.5",
+          "N73.6",
+          "N73.8",
+          "N73.9",
+          "N74",
+          "N74.2",
+          "N74.3",
+          "N74.4",
+          "N74.8"
+        ],
+        "code_count": 37
+      }
+    },
+    "code_count": 37
+  },
+  "240": {
+    "name": "Child wasting",
+    "bundles": {
+      "686": {
+        "bundle_name": "Childhood wasting exposure, <-3 sd (DisMod)",
+        "cause_codes": [
+          "E40",
+          "E40.0",
+          "E41",
+          "E41.0",
+          "E41.9",
+          "E42",
+          "E43",
+          "E43.0",
+          "E43.9"
+        ],
+        "code_count": 9
+      }
+    },
+    "code_count": 9
+  },
+  "197": {
+    "name": "Developmental intellectual disability",
+    "bundles": {
+      "291": {
+        "bundle_name": "Intellectual disability impairment envelope",
+        "cause_codes": [
+          "F70",
+          "F70.0",
+          "F70.1",
+          "F70.8",
+          "F70.9",
+          "F71",
+          "F71.0",
+          "F71.1",
+          "F71.8",
+          "F71.9",
+          "F72",
+          "F72.0",
+          "F72.1",
+          "F72.8",
+          "F72.9",
+          "F73",
+          "F73.0",
+          "F73.1",
+          "F73.8",
+          "F73.9",
+          "F74",
+          "F75",
+          "F76",
+          "F77",
+          "F78",
+          "F78.0",
+          "F78.1",
+          "F78.8",
+          "F78.9",
+          "F79",
+          "F79.0",
+          "F79.1",
+          "F79.8",
+          "F79.9"
+        ],
+        "code_count": 34
+      }
+    },
+    "code_count": 34
+  },
+  "193": {
+    "name": "Epilepsy",
+    "bundles": {
+      "277": {
+        "bundle_name": "Epilepsy impairment envelope",
+        "cause_codes": [
+          "G40",
+          "G40.0",
+          "G40.00",
+          "G40.001",
+          "G40.009",
+          "G40.01",
+          "G40.011",
+          "G40.019",
+          "G40.1",
+          "G40.10",
+          "G40.101",
+          "G40.109",
+          "G40.11",
+          "G40.111",
+          "G40.119",
+          "G40.2",
+          "G40.20",
+          "G40.201",
+          "G40.209",
+          "G40.21",
+          "G40.211",
+          "G40.219",
+          "G40.3",
+          "G40.30",
+          "G40.301",
+          "G40.309",
+          "G40.31",
+          "G40.311",
+          "G40.319",
+          "G40.4",
+          "G40.40",
+          "G40.401",
+          "G40.409",
+          "G40.41",
+          "G40.411",
+          "G40.419",
+          "G40.5",
+          "G40.50",
+          "G40.501",
+          "G40.509",
+          "G40.6",
+          "G40.7",
+          "G40.8",
+          "G40.80",
+          "G40.801",
+          "G40.802",
+          "G40.803",
+          "G40.804",
+          "G40.81",
+          "G40.811",
+          "G40.812",
+          "G40.813",
+          "G40.814",
+          "G40.82",
+          "G40.821",
+          "G40.822",
+          "G40.823",
+          "G40.824",
+          "G40.89",
+          "G40.9",
+          "G40.90",
+          "G40.901",
+          "G40.909",
+          "G40.91",
+          "G40.911",
+          "G40.919",
+          "G41",
+          "G41.0",
+          "G41.1",
+          "G41.2",
+          "G41.8",
+          "G41.9"
+        ],
+        "code_count": 72
+      }
+    },
+    "code_count": 72
+  },
+  "194": {
+    "name": "Guillain-Barre syndrome",
+    "bundles": {
+      "278": {
+        "bundle_name": "Guillain-Barre syndrome impairment envelope",
+        "cause_codes": [
+          "G61.0"
+        ],
+        "code_count": 1
+      }
+    },
+    "code_count": 1
+  },
+  "220": {
+    "name": "Primary infertility",
+    "bundles": {
+      "292": {
+        "bundle_name": "Primary infertility impairment envelope",
+        "cause_codes": [
+          "N46",
+          "N46.0",
+          "N46.01",
+          "N46.02",
+          "N46.022",
+          "N46.023",
+          "N46.024",
+          "N46.025",
+          "N46.029",
+          "N46.1",
+          "N46.11",
+          "N46.12",
+          "N46.122",
+          "N46.123",
+          "N46.124",
+          "N46.125",
+          "N46.129",
+          "N46.8",
+          "N46.9",
+          "N97.0",
+          "N97.2",
+          "N97.3",
+          "N97.8",
+          "N97.9"
+        ],
+        "code_count": 24
+      }
+    },
+    "code_count": 24
+  },
+  "221": {
+    "name": "Secondary infertility",
+    "bundles": {
+      "293": {
+        "bundle_name": "Secondary infertility impairment envelope",
+        "cause_codes": [
+          "N97.1"
+        ],
+        "code_count": 1
+      }
+    },
+    "code_count": 1
+  },
+  "400": {
+    "name": "Cerebral palsy",
+    "bundles": {
+      "7613": {
+        "bundle_name": "cerebral palsy, total",
+        "cause_codes": [
+          "G80",
+          "G80.0",
+          "G80.1",
+          "G80.2",
+          "G80.3",
+          "G80.4",
+          "G80.8",
+          "G80.9"
+        ],
+        "code_count": 8
+      },
+      "7616": {
+        "bundle_name": "cerebral palsy, spastic",
+        "cause_codes": [
+          "G80.0",
+          "G80.1",
+          "G80.2"
+        ],
+        "code_count": 3
+      },
+      "7625": {
+        "bundle_name": "cerebral palsy, mixed/other",
+        "cause_codes": [
+          "G80.8",
+          "G80.9"
+        ],
+        "code_count": 2
+      },
+      "7619": {
+        "bundle_name": "cerebral palsy, athetoid",
+        "cause_codes": [
+          "G80.3"
+        ],
+        "code_count": 1
+      },
+      "7622": {
+        "bundle_name": "cerebral palsy, ataxic",
+        "cause_codes": [
+          "G80.4"
+        ],
+        "code_count": 1
+      }
+    },
+    "code_count": 8
+  }
+}
