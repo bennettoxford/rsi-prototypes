@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICD10 Bundle Navigator — SNOMED Summary</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <style>
+      :root {
+        --pico-line-height: 1.25;
+        /* Original: 1.5 */
+        --pico-form-element-spacing-vertical: 0.5rem;
+        /* Original: 1rem */
+        --pico-form-element-spacing-horizontal: 1rem;
+        /* Original: 1.25rem */
+      }
+      *,
+      *:before,
+      *:after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-size: var(--base-font);
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0.75rem;
+      }
+      .h2 {
+        font-size: 1rem;
+        margin-top: 0.5rem;
+        margin-left: 0.75rem;
+      }
+      label,
+      select,
+      button,
+      p,
+      table {
+        font-size: 0.85rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0.3rem 0.45rem;
+        vertical-align: top;
+        font-size: 0.75rem;
+      }
+      td.code {
+        font-family: monospace;
+        white-space: nowrap;
+        user-select: none;
+      }
+      td.desc {
+        user-select: none;
+      }
+      td.snomed {
+        font-family: monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      td.snomed-desc {
+        font-size: 0.75rem;
+      }
+
+      .tabs {
+        border-bottom: 1px solid #333;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding-left: 0;
+        margin-bottom: 0;
+        list-style: none;
+      }
+      .tabs a {
+        color: #222;
+        margin-bottom: -1px;
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        display: block;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+      }
+      .tabs a:first-child {
+        margin-left: 0.75rem;
+      }
+      .tabs a:hover,
+      .tabs a:focus {
+        isolation: isolate;
+        border-color: #666 #666 #333;
+        text-decoration: none;
+      }
+      .tabs a[aria-selected="true"] {
+        color: #000;
+        background-color: #fff;
+        border-color: #333 #333 #fff;
+      }
+      .tabs a[aria-selected="false"] {
+        cursor: pointer;
+      }
+      .hidden {
+        display: none !important;
+      }
+      select {
+        max-width: 32rem;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.4rem;
+      }
+
+      .single-bundle-label {
+        font-size: 0.75rem;
+        line-height: 34px;
+        padding-bottom: 0;
+      }
+
+      #cause-table-wrapper,
+      #rei-table-wrapper {
+        max-height: 55vh;
+        overflow: auto;
+        border: 1px solid var(--pico-muted-border-color);
+        border-radius: 4px;
+      }
+      table thead th {
+        position: sticky;
+        top: 0;
+        background: #eee;
+        z-index: 2;
+      }
+      p {
+        margin: 0.4rem 0 0.6rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 0.4rem;
+      }
+      .controls label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      /* summary meter styles */
+      .summary-bars {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-top: 0.35rem;
+      }
+      .summary-bar-label {
+        min-width: 6.5rem;
+        font-size: 0.85rem;
+      }
+      .summary-meter {
+        width: 40%;
+        background: #eee;
+        height: 14px;
+        border-radius: 6px;
+        overflow: hidden;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .summary-meter-inner {
+        height: 100%;
+      }
+      .summary-meter-inner.green {
+        background: #2ecc71;
+      }
+      .summary-meter-inner.yellow {
+        background: #f1c40f;
+      }
+      .summary-meter-inner.red {
+        background: #e74c3c;
+      }
+      .summary-count {
+        margin-left: 0.5rem;
+        font-weight: 700;
+      }
+      /* stacked meter */
+      .stacked-meter {
+        width: 100%;
+        height: 10px;
+        background: transparent;
+        overflow: hidden;
+        display: block;
+        margin-left: -0.75rem;
+        margin-bottom: 4px;
+      }
+      .stacked-seg {
+        height: 100%;
+        display: inline-block;
+        float: left;
+      }
+      .stacked-seg.green {
+        background: #2ecc71;
+      }
+      .stacked-seg.yellow {
+        background: #f1c40f;
+      }
+      .stacked-seg.red {
+        background: #e74c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ICD10 Bundle Navigator — SNOMED Summary</h1>
+    <nav class="tabs">
+      <a id="tab-causes" aria-selected="true">Causes</a>
+      <a id="tab-rei" aria-selected="false" style="flex-shrink: 0">
+        REI (risk factor, etiology, impairment, and injury)
+      </a>
+      <div style="width: 100%; display: flex; justify-content: end; margin-right: 12px">
+        <label style="font-size: 0.75rem"
+          >Mapping files:
+          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+            ><input type="radio" name="map-variant" value="both" checked />Either</label
+          >
+          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+            ><input type="radio" name="map-variant" value="int" />Just international</label
+          >
+          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+            ><input type="radio" name="map-variant" value="uk" />Just UK</label
+          >
+        </label>
+      </div>
+    </nav>
+
+    <section id="panel-causes">
+      <div class="controls">
+        <label class="h2"
+          >Cause
+          <select id="cause-select"></select>
+        </label>
+        <label id="bundle-filter-wrapper" class="h2"
+          >Bundle
+          <select id="bundle-select"></select>
+          <div id="single-bundle-label" class="single-bundle-label"></div>
+        </label>
+        <label class="h2" style="color: white">
+          P
+          <a href="#" id="cause-show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
+        </label>
+      </div>
+      <div style="margin-left: 0.75rem">
+        <div
+          id="cause-codelist"
+          style="
+            display: none;
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
+            max-height: 160px;
+            overflow: auto;
+            border: 1px solid #ddd;
+            padding: 0.4rem;
+            background: #fafafa;
+            white-space: pre-wrap;
+            font-size: 0.75rem;
+          "
+        ></div>
+      </div>
+      <div id="cause-stacked-meter" class="stacked-meter" title="Coverage meter"></div>
+      <div class="summary-wrapper" style="display: flex; gap: 1rem">
+        <div
+          id="cause-summary"
+          style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
+        ></div>
+        <div style="margin-left: 0.3rem; font-size: 0.9rem">
+          (<a href="#" id="cause-hide-descendants">Hide descendant codes</a>)
+        </div>
+      </div>
+      <div id="cause-table-wrapper"></div>
+    </section>
+
+    <section id="panel-rei" class="hidden">
+      <div class="controls">
+        <label class="h2"
+          >REI
+          <select id="rei-select"></select>
+        </label>
+        <label id="rei-bundle-filter-wrapper" class="h2"
+          >Bundle
+          <select id="rei-bundle-select"></select>
+          <div id="rei-single-bundle-label" class="single-bundle-label"></div>
+        </label>
+        <label class="h2" style="color: white">
+          P
+          <a href="#" id="rei-show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
+        </label>
+      </div>
+      <div style="margin-left: 0.75rem">
+        <div
+          id="rei-codelist"
+          style="
+            display: none;
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
+            max-height: 160px;
+            overflow: auto;
+            border: 1px solid #ddd;
+            padding: 0.4rem;
+            background: #fafafa;
+            white-space: pre-wrap;
+            font-size: 0.75rem;
+          "
+        ></div>
+      </div>
+      <div id="rei-stacked-meter" class="stacked-meter" title="Coverage meter"></div>
+      <div class="summary-wrapper" style="display: flex; gap: 1rem">
+        <div
+          id="rei-summary"
+          style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
+        ></div>
+        <div style="margin-left: 0.3rem; font-size: 0.9rem">
+          (<a href="#" id="rei-hide-descendants">Hide descendant codes</a>)
+        </div>
+      </div>
+      <div id="rei-table-wrapper"></div>
+    </section>
+
+    <style>
+      /* loading overlay */
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s linear 0.2s, opacity 0.2s ease-in-out;
+      }
+      #loading-overlay.show {
+        visibility: visible;
+        opacity: 1;
+        transition-delay: 0s;
+      }
+      .spinner {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: 8px solid #ddd;
+        border-top-color: #1e90ff;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      label,
+      select {
+        margin-bottom: 0;
+      }
+    </style>
+
+    <div id="loading-overlay"><div class="spinner" role="status" aria-label="Loading"></div></div>
+
+    <script>
+      // Data structure overview (post-refactor precomputation on initial load):
+      // 1. window.causes / window.reis: { [id]: { name, bundles: { [bundle_id]: { bundle_name, cause_codes[], code_count } }, rows: [{bundle_id, code}], code_count } }
+      // 2. window.variantMaps: {
+      //        both: { snomedMap: { sn: [icd...] }, icdMap: { icd: [sn...] } },
+      //        uk:   { snomedMap: {...}, icdMap: {...} },
+      //        int:  { snomedMap: {...}, icdMap: {...} }
+      //    }
+      // 3. window.snomedDesc: { snomedId: description }
+      // 4. window.snomedUsage: { snomedId: usageNumber }
+      // 5. window.snomedRelationships: { snomedId: { parents:[], children:[] } }
+      // 6. _descCache (local) : { snomedId: Set(descendantIds) } for memoized descendant traversal.
+      // Only dynamic computation afterwards is: per-selection metrics (coverage %, descendant overlap, usage aggregation) built from these precomputed bases.
+
+      // --- URL / History State Helpers -----------------------------------------------------------
+      function getParams() {
+        return new URLSearchParams(window.location.search);
+      }
+      function currentState() {
+        const p = getParams();
+        return {
+          tab: p.get("tab") || "causes",
+          cause_id: p.get("cause_id") || null,
+          cause_bundle: p.get("cause_bundle") || null,
+          rei_id: p.get("rei_id") || null,
+          rei_bundle: p.get("rei_bundle") || null,
+        };
+      }
+      function updateURL(partial, push = true) {
+        const st = { ...currentState(), ...partial };
+        const params = new URLSearchParams();
+        params.set("tab", st.tab);
+        if (st.cause_id) params.set("cause_id", st.cause_id);
+        else params.delete("cause_id");
+        if (st.cause_bundle) params.set("cause_bundle", st.cause_bundle);
+        else params.delete("cause_bundle");
+        if (st.rei_id) params.set("rei_id", st.rei_id);
+        else params.delete("rei_id");
+        if (st.rei_bundle) params.set("rei_bundle", st.rei_bundle);
+        else params.delete("rei_bundle");
+        const newUrl = window.location.pathname + "?" + params.toString();
+        if (push) history.pushState(st, "", newUrl);
+        else history.replaceState(st, "", newUrl);
+      }
+      function applyStateFromURL() {
+        const st = currentState();
+        if (st.tab === "rei") showTab("rei", true);
+        else showTab("causes", true);
+        return st;
+      }
+      window.addEventListener("popstate", () => {
+        const st = currentState();
+        // Switch tab first without pushing history
+        if (st.tab === "rei") showTab("rei", true);
+        else showTab("causes", true);
+        // Update dropdown selections BEFORE loading data (options should already exist)
+        if (st.tab === "causes" && st.cause_id) {
+          CONFIG.cause.elements.select.value = String(st.cause_id);
+          load("cause", st.cause_id, true, st.cause_bundle);
+        }
+        if (st.tab === "rei" && st.rei_id) {
+          CONFIG.rei.elements.select.value = String(st.rei_id);
+          load("rei", st.rei_id, true, st.rei_bundle);
+        }
+      });
+
+      const tabCauses = document.getElementById("tab-causes");
+      const tabRei = document.getElementById("tab-rei");
+      const panelCauses = document.getElementById("panel-causes");
+      const panelRei = document.getElementById("panel-rei");
+      function showTab(which, suppressHistory = false) {
+        if (which === "causes") {
+          panelCauses.classList.remove("hidden");
+          panelRei.classList.add("hidden");
+          tabCauses.setAttribute("aria-selected", "true");
+          tabRei.setAttribute("aria-selected", "false");
+          if (!suppressHistory) updateURL({ tab: "causes" }, true);
+        } else {
+          panelRei.classList.remove("hidden");
+          panelCauses.classList.add("hidden");
+          tabRei.setAttribute("aria-selected", "true");
+          tabCauses.setAttribute("aria-selected", "false");
+          if (!suppressHistory) updateURL({ tab: "rei" }, true);
+        }
+        adjustTableHeights();
+      }
+      tabCauses.addEventListener("click", () => showTab("causes"));
+      tabRei.addEventListener("click", () => showTab("rei"));
+
+      const CONFIG = {
+        cause: {
+          loaded: false,
+          elements: {
+            select: document.getElementById("cause-select"),
+            bundleSelect: document.getElementById("bundle-select"),
+            bundleFilterWrapper: document.getElementById("bundle-filter-wrapper"),
+            tableWrapper: document.getElementById("cause-table-wrapper"),
+            singleBundleLabel: document.getElementById("single-bundle-label"),
+            summary: document.getElementById("cause-summary"),
+            stackedMeter: document.getElementById("cause-stacked-meter"),
+            showCodes: document.getElementById("cause-show-codes"),
+            hideDescendants: document.getElementById("cause-hide-descendants"),
+            codelist: document.getElementById("cause-codelist"),
+          },
+          currentData: null,
+        },
+        rei: {
+          loaded: false,
+          elements: {
+            select: document.getElementById("rei-select"),
+            bundleSelect: document.getElementById("rei-bundle-select"),
+            bundleFilterWrapper: document.getElementById("rei-bundle-filter-wrapper"),
+            tableWrapper: document.getElementById("rei-table-wrapper"),
+            singleBundleLabel: document.getElementById("rei-single-bundle-label"),
+            summary: document.getElementById("rei-summary"),
+            stackedMeter: document.getElementById("rei-stacked-meter"),
+            showCodes: document.getElementById("rei-show-codes"),
+            hideDescendants: document.getElementById("rei-hide-descendants"),
+            codelist: document.getElementById("rei-codelist"),
+          },
+          currentData: null,
+        },
+      };
+
+      // Initial state (parsed early)
+      const initialState = applyStateFromURL();
+
+      // Descendant cache: precomputed transitive closure (Set of descendants) per SNOMED.
+      // We compute only for SNOMED codes that are reachable from ICD codes present in the causes/reis
+      // using all three variant icd->snomed maps. This keeps the cache small and fast.
+      let _allDescendants = null; // { snomedId: Set(descendants) }
+      function precomputeNeededDescendants() {
+        if (!window.snomedRelationships || !window.variantMaps) return;
+        const t0 = performance.now();
+        const rel = window.snomedRelationships;
+
+        // normalize ICD same as renderRows
+        function normalize(icd) {
+          if (!icd) return "";
+          let s = icd.toUpperCase().replace(/\./g, "").trim();
+          if (s.length === 4 && s.endsWith("X")) s = s.slice(0, 3);
+          return s;
+        }
+
+        // collect ICD codes used in causes and reis
+        const icdSet = new Set();
+        for (const src of ["causes", "reis"]) {
+          const obj = window[src] || {};
+          for (const info of Object.values(obj)) {
+            if (!info.rows) continue;
+            for (const { code } of info.rows) {
+              const n = normalize(code);
+              if (!n) continue;
+              icdSet.add(n);
+              if (n.length === 3) icdSet.add(n + "X");
+            }
+          }
+        }
+
+        // collect SNOMED codes mapped from these ICD codes across all variants
+        const neededSn = new Set();
+        for (const variant of ["both", "uk", "int"]) {
+          const imap = window.variantMaps[variant].icdMap || {};
+          for (const ic of icdSet) {
+            const sns = imap[ic] || [];
+            for (const s of sns) neededSn.add(s);
+          }
+        }
+
+        // Now compute descendants for only these needed SNOMED codes
+        const cache = {};
+        const visit = (code) => {
+          if (cache[code]) return cache[code];
+          const out = new Set();
+          const stack =
+            rel[code] && Array.isArray(rel[code].children) ? rel[code].children.slice() : [];
+          while (stack.length) {
+            const c = stack.pop();
+            if (!out.has(c)) {
+              out.add(c);
+              const rc = rel[c];
+              if (rc && rc.children && rc.children.length) {
+                for (const gc of rc.children) stack.push(gc);
+              }
+            }
+          }
+          cache[code] = out;
+          return out;
+        };
+
+        let totalDesc = 0;
+        for (const sn of neededSn) {
+          const s = visit(sn);
+          totalDesc += s.size;
+        }
+        _allDescendants = cache;
+        const t1 = performance.now();
+        console.log(
+          `[descendants] precomputed for ${
+            neededSn.size
+          } needed SNOMED codes, total descendant refs ${totalDesc}, time ${(t1 - t0).toFixed(1)}ms`
+        );
+      }
+      function getDescendants(code) {
+        if (!_allDescendants) return new Set();
+        return _allDescendants[code] || new Set();
+      }
+
+      // Utility: debounce
+      function debounce(fn, wait) {
+        let t = null;
+        return function (...args) {
+          if (t) clearTimeout(t);
+          t = setTimeout(() => fn.apply(this, args), wait);
+        };
+      }
+
+      // Adjust table wrapper heights so the table fills remaining vertical space.
+      // Calculates available height from viewport minus other page elements.
+      function adjustTableHeights() {
+        try {
+          const visibleTab = currentState().tab;
+          const lastElBottom = document
+            .querySelector(`#panel-${visibleTab} .summary-wrapper`)
+            .getBoundingClientRect().bottom;
+          const footerPadding = 24; // small bottom padding
+          const used = lastElBottom + footerPadding;
+          const avail = Math.max(120, window.innerHeight - used);
+          const wrappers = [
+            document.getElementById("cause-table-wrapper"),
+            document.getElementById("rei-table-wrapper"),
+          ];
+          for (const w of wrappers) {
+            if (!w) continue;
+            w.style.maxHeight = avail + "px";
+          }
+        } catch (e) {
+          console.warn("adjustTableHeights failed", e);
+        }
+      }
+
+      // Recalculate on resize (debounced)
+      window.addEventListener(
+        "resize",
+        debounce(() => adjustTableHeights(), 150)
+      );
+
+      // Will be filled during initial pre-load
+      let currentVariant = document.querySelector('input[name="map-variant"]:checked').value;
+
+      function populateSelectors() {
+        for (const type of ["cause", "rei"]) {
+          const items = Object.entries(window[`${type}s`])
+            .map(([id, info]) => ({
+              [`${type}_id`]: id,
+              [`${type}_name`]: info.name,
+              bundle_count: Object.keys(info.bundles).length,
+              code_count: info.code_count,
+            }))
+            .sort((a, b) => a[`${type}_name`].localeCompare(b[`${type}_name`]));
+
+          CONFIG[type].elements.select.innerHTML = items
+            .map((c) => {
+              const bc = c.bundle_count;
+              const bLabel = bc === 1 ? "1 bundle" : `${bc} bundles`;
+              const codeLabel = c.code_count === 1 ? "1 code" : `${c.code_count} codes`;
+              return `<option value="${c[`${type}_id`]}">${
+                c[`${type}_name`]
+              } (${bLabel}, ${codeLabel})</option>`;
+            })
+            .join("");
+          let desired = null;
+          if (initialState[`${type}_id`]) {
+            const match = items.find(
+              (i) => String(i[`${type}_id`]) === String(initialState[`${type}_id`])
+            );
+            if (match) desired = match[`${type}_id`];
+          }
+          if (desired == null && items[0]) desired = items[0][`${type}_id`];
+          if (desired != null) {
+            CONFIG[type].elements.select.value = String(desired);
+            load(type, desired, true, initialState[`${type}_bundle`]);
+          }
+          CONFIG[type].loaded = true;
+
+          CONFIG[type].elements.select.addEventListener("change", () =>
+            load(type, CONFIG[type].elements.select.value)
+          );
+          CONFIG[type].elements.bundleSelect.addEventListener("change", () => {
+            renderRows(type, CONFIG[type].currentData);
+            updateURL({
+              [type + "_id"]: CONFIG[type].elements.select.value,
+              [type + "_bundle"]:
+                CONFIG[type].elements.bundleSelect.value === "__ALL__"
+                  ? ""
+                  : CONFIG[type].elements.bundleSelect.value,
+            });
+          });
+        }
+      }
+
+      function load(type, id, fromPop = false, presetBundle = null) {
+        const bundleSelect = CONFIG[type].elements.bundleSelect;
+        const singleBundleLabel = CONFIG[type].elements.singleBundleLabel;
+
+        data = window[`${type}s`][id];
+
+        CONFIG[type].currentData = data;
+        const bundleKeys =
+          Object.keys(data.bundles).map((b) => ({
+            bundle_id: b,
+            bundle_name: data.bundles[b].bundle_name,
+            code_count: data.bundles[b].code_count,
+          })) || [];
+        if (bundleKeys.length > 1) {
+          bundleSelect.innerHTML =
+            `<option value="__ALL__">All bundles (${bundleKeys.length})</option>` +
+            bundleKeys
+              .map(
+                (b) =>
+                  `<option value="${b.bundle_id}">${b.bundle_name} (${b.code_count} codes)</option>`
+              )
+              .join("");
+          bundleSelect.classList.remove("hidden");
+          singleBundleLabel.classList.add("hidden");
+          if (presetBundle && bundleKeys.some((b) => b.bundle_id === presetBundle))
+            bundleSelect.value = presetBundle;
+          else bundleSelect.value = "__ALL__";
+        } else if (bundleKeys.length === 1) {
+          bundleSelect.classList.add("hidden");
+          bundleSelect.innerHTML = "";
+          singleBundleLabel.textContent = `${bundleKeys[0].bundle_name} (${bundleKeys[0].code_count} codes)`;
+          singleBundleLabel.classList.remove("hidden");
+        } else {
+          bundleSelect.classList.add("hidden");
+          singleBundleLabel.classList.add("hidden");
+        }
+        renderRows(type, data);
+        if (!fromPop) {
+          updateURL({
+            [type + "_id"]: id,
+            [type + "_bundle"]:
+              bundleSelect.value && bundleSelect.value !== "__ALL__" ? bundleSelect.value : "",
+          });
+        }
+      }
+
+      function renderRows(type, data) {
+        const {
+          tableWrapper,
+          bundleSelect,
+          summary,
+          codelist,
+          showCodes,
+          hideDescendants,
+          stackedMeter,
+        } = CONFIG[type].elements;
+        if (!data || !data.rows) {
+          tableWrapper.innerHTML = "";
+          return;
+        }
+        // New behavior: compute SNOMED summary from selected codelist rows
+        const selectedBundle = bundleSelect.value;
+        const rows = data.rows.filter(
+          (r) => !selectedBundle || selectedBundle === "__ALL__" || r.bundle_id === selectedBundle
+        );
+        // build normalized ICD set
+        function normalize(icd) {
+          if (!icd) return "";
+          let s = icd.toUpperCase().replace(/\./g, "").trim();
+          if (s.length === 4 && s.endsWith("X")) s = s.slice(0, 3);
+          return s;
+        }
+        const icdSet = new Set(rows.map((r) => normalize(r.code)).filter(Boolean));
+
+        if (!window.icdMap || !window.snomedMap) {
+          tableWrapper.innerHTML = "";
+          return;
+        }
+
+        // gather SNOMEDs from icdMap
+        const snSet = new Set();
+        for (const icd of icdSet) {
+          const sns = (window.icdMap && window.icdMap[icd]) || [];
+          for (const s of sns) snSet.add(s);
+
+          if (icd.length === 3) {
+            // also check if there's a 4-char code with X
+            const icdX = icd + "X";
+            const snsX = (window.icdMap && window.icdMap[icdX]) || [];
+            for (const s of snsX) snSet.add(s);
+          }
+        }
+        const snList = Array.from(snSet);
+        const resultsRows = [];
+        for (const s of snList) {
+          const mapped = (window.snomedMap && window.snomedMap[s]) || [];
+          const mappedNorm = Array.from(new Set(mapped.map(normalize).filter(Boolean)));
+          const y = mappedNorm.length;
+          const x = mappedNorm.reduce((a, c) => a + (icdSet.has(c) ? 1 : 0), 0);
+          const pct = y === 0 ? 0 : (x / y) * 100;
+          const desc = window.snomedDesc && window.snomedDesc[s] ? window.snomedDesc[s] : "";
+          const usage =
+            window.snomedUsage && window.snomedUsage[s] && window.snomedUsage[s] !== "<5"
+              ? window.snomedUsage[s]
+              : 0;
+          resultsRows.push({
+            snomed: s,
+            snomed_desc: desc,
+            x,
+            y,
+            pct,
+            mappedIcds: mappedNorm,
+            usage,
+          });
+        }
+        resultsRows.sort((a, b) => {
+          const d = b.pct - a.pct;
+          if (Math.abs(d) > 1e-9) return d;
+          if (b.y === a.y) {
+            return a.snomed.localeCompare(b.snomed);
+          } else {
+            return b.y - a.y;
+          }
+        });
+        // detect child rows: a child is a SNOMED that is a descendant of another SNOMED in the table
+        const snSetForChildren = new Set(snList);
+        const childMap = new Set();
+        for (const parent of resultsRows) {
+          const dset = getDescendants(parent.snomed);
+          if (!dset || dset.size === 0) continue;
+          for (const d of dset) if (snSetForChildren.has(d)) childMap.add(d);
+        }
+        // compute per-ICD best-match percentages to build codelist summary
+        const perIcdBest = {};
+        for (const icd of icdSet) {
+          const sns = (window.icdMap && window.icdMap[icd]) || [];
+
+          // add any 4-char code with X if relevant
+          if (icd.length === 3) {
+            const icdX = icd + "X";
+            const snsX = (window.icdMap && window.icdMap[icdX]) || [];
+            for (const s of snsX) if (!sns.includes(s)) sns.push(s);
+          }
+
+          let best = 0;
+          for (const s of sns) {
+            const mapped = (window.snomedMap && window.snomedMap[s]) || [];
+            const mappedNorm = Array.from(new Set(mapped.map(normalize).filter(Boolean)));
+            const y = mappedNorm.length;
+            if (y === 0) continue;
+            const x = mappedNorm.reduce((a, c) => a + (icdSet.has(c) ? 1 : 0), 0);
+            const pct = (x / y) * 100;
+            if (pct > best) best = pct;
+          }
+          perIcdBest[icd] = best;
+        }
+        // Base counts now use the number of SNOMED codes in the table
+        const snCount = resultsRows.length;
+        // compute root codes: those that are not children of any other code in the table
+        const rootCount = resultsRows.filter((r) => !childMap.has(r.snomed)).length;
+        const codesArray = Array.from(icdSet).sort();
+        // compute classification of SNOMED rows: 100% means pct>=99.9999, <100% means pct>0 and <99.9999, <50% means pct<50
+        const sn100 = resultsRows.filter((r) => r.pct >= 99.9999).length;
+        const snLt100 = resultsRows.filter((r) => r.pct >= 50 && r.pct < 99.9999).length;
+        const snLt50 = resultsRows.filter((r) => r.pct < 50).length;
+        // Build a single stacked meter: green | yellow | red segments placed left-to-right
+        const maxCount = Math.max(500, snCount);
+        const makeSeg = (count, cls, label) => {
+          const w = Math.max(0, Math.min(100, (count / maxCount) * 100));
+          const title = `${count} codes — ${label}`;
+          return `<span class="stacked-seg ${cls}" style="width:${w}%;" title="${title}" aria-label="${title}"></span>`;
+        };
+        const segHtml =
+          makeSeg(sn100, "green", "100% match") +
+          makeSeg(snLt100, "yellow", "50-100% match") +
+          makeSeg(snLt50, "red", "<50% match");
+        // show wording depending on whether descendant rows are visible
+        const showingDescendants =
+          typeof window.showChildRows === "undefined" ? true : window.showChildRows;
+        // when descendants are shown, say "Mapped to X SNOMED codes, of which Y are 'root' codes"
+        // when descendants are hidden, say "Mapped to X SNOMED codes (showing Y 'root' codes)"
+        const rootPhrase = showingDescendants
+          ? `of which <strong>${snCount - rootCount}</strong> are "descendant" codes`
+          : `showing <strong>${rootCount}</strong> "root" codes`;
+        stackedMeter.innerHTML = segHtml;
+        summary.innerHTML = `Mapped to <strong>${snCount}</strong> SNOMED codes, ${rootPhrase}`;
+        // use the Hide/Show link already present in the page for child-row toggling
+        if (typeof window.showChildRows === "undefined") window.showChildRows = true;
+        // codelist as comma-separated list (normalized codes only)
+        codelist.textContent = codesArray.join(", ");
+        hideDescendants.textContent = window.showChildRows
+          ? "Hide descendant codes"
+          : "Show descendant codes";
+
+        // Correctly initialize label from actual (computed) visibility and toggle reliably
+        const isCodelistVisible = window.getComputedStyle(codelist).display !== "none";
+        showCodes.textContent = isCodelistVisible ? "Hide ICD10 codes" : "Show ICD10 codes";
+        showCodes.onclick = (ev) => {
+          ev.preventDefault();
+          const currentlyVisible = window.getComputedStyle(codelist).display !== "none";
+          const newVisible = !currentlyVisible;
+          codelist.style.display = newVisible ? "block" : "none";
+          showCodes.textContent = newVisible ? "Hide ICD10 codes" : "Show ICD10 codes";
+          // recalc table height because codelist visibility affects available space
+          adjustTableHeights();
+        };
+        // render
+        function escapeHtml(s) {
+          return (s || "")
+            .toString()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+
+        // compute max usage for heatmap scaling (avoid zero)
+        const maxUsage = resultsRows.reduce((m, r) => Math.max(m, r.usage || 0), 0) || 1;
+
+        const rowsHtml = resultsRows
+          .map((r) => {
+            const sample = r.mappedIcds.slice(0, 20).map((code) => {
+              const display = escapeHtml(code);
+              return icdSet.has(code) ? `<strong>${display}</strong>` : display;
+            });
+            const icdSample =
+              sample.join(", ") +
+              (r.mappedIcds.length > 20 ? `, +${r.mappedIcds.length - 20} more` : "");
+            const usageVal = r.usage || 0;
+            // compute total usage = usage of the code plus usage of all descendant SNOMED codes
+            // but only count a descendant's usage if that descendant appears in the current SNOMED list
+            let totalUsage = usageVal;
+            if (window.snomedUsage) {
+              const dset = getDescendants(r.snomed);
+              for (const d of dset) {
+                if (!snSet.has(d)) continue; // only include descendants present in this table
+                const u = window.snomedUsage[d];
+                if (u) totalUsage += u && u !== "<5" ? u : 0;
+              }
+            }
+            const rawRatio = usageVal / maxUsage;
+            const alpha = usageVal > 0 ? Math.min(0.95, 0.15 + 0.8 * rawRatio) : 0;
+            const bg = `rgba(30,144,255,${alpha})`;
+            const textColor = alpha > 0.75 ? "#fff" : "#000";
+            const usageHtml = `<td style="background:${bg};color:${textColor};">${(
+              usageVal || 0
+            ).toLocaleString()}</td>`;
+            // color the total usage cell using the same blue heatmap logic as the usage column
+            const totalRawRatio = totalUsage / maxUsage;
+            const totalAlpha = totalUsage > 0 ? Math.min(0.95, 0.15 + 0.8 * totalRawRatio) : 0;
+            const totalBg = totalAlpha > 0 ? `rgba(30,144,255,${totalAlpha})` : "white";
+            const totalTextColor = totalAlpha > 0.75 ? "#fff" : "#000";
+            const totalText = (totalUsage || 0).toLocaleString();
+            const totalUsageHtml = `<td class="total-usage-cell" style="background:${totalBg};color:${totalTextColor};">${totalText}</td>`;
+            // compute descendant overlap
+            const descSet = getDescendants(r.snomed);
+            let descOverlap = 0;
+            if (descSet.size > 0) {
+              for (const { snomed } of resultsRows) if (descSet.has(snomed)) descOverlap++;
+            }
+            const a = descOverlap;
+            // denominator should only count descendant SNOMED codes that appear in the mapping files
+            let b = 0;
+            if (descSet.size > 0 && window.snomedMap) {
+              for (const d of descSet) {
+                if (window.snomedMap[d]) b++;
+                else {
+                  console.log("No mapping for descendant SNOMED code " + d);
+                }
+              }
+            }
+            const descPct = b === 0 ? 0 : (a / b) * 100;
+            let descHtml;
+            if (b === 0) {
+              descHtml = `<td style="color:#888;font-style:italic;">no children</td>`;
+            } else {
+              descHtml = `<td>${a}/${b} (${descPct.toFixed(1)}%)</td>`;
+            }
+
+            const isChild = childMap.has(r.snomed);
+            const trClass = isChild ? "child-row" : "";
+            return `<tr class="${trClass}"><td class="snomed">${escapeHtml(
+              r.snomed
+            )}</td><td class="snomed-desc">${escapeHtml(
+              r.snomed_desc || ""
+            )}</td><td>${icdSample}</td><td class="code">${r.x}/${r.y} (${r.pct.toFixed(
+              1
+            )}%)</td>${descHtml}${usageHtml}${totalUsageHtml}</tr>`;
+          })
+          .join("");
+        const thead = `<thead><tr><th>SNOMED</th><th>SNOMED Description</th><th>ICD codes mapped from SNOMED code (bold if in original codelist)</th><th>Mapped ICD codes in codelist / Mapped ICD codes (%)</th><th>SNOMED descendants in table / SNOMED descendants (%)</th><th>Usage<div style="height:8px;margin-top:6px;;background:linear-gradient(to right,#fff,rgba(30,144,255,0.95));"></div></th><th class="total-usage-col">Total usage (incl. descendants)</th></tr></thead>`;
+        tableWrapper.innerHTML = `<table>${thead}<tbody>${rowsHtml}</tbody></table>`;
+        // hide total usage column by default when showing descendants
+        const totalCols = tableWrapper.querySelectorAll(".total-usage-col");
+        const totalCells = tableWrapper.querySelectorAll(".total-usage-cell");
+        if (window.showChildRows) {
+          totalCols.forEach((c) => (c.style.display = "none"));
+          totalCells.forEach((c) => (c.style.display = "none"));
+        } else {
+          totalCols.forEach((c) => (c.style.display = "table-cell"));
+          totalCells.forEach((c) => (c.style.display = "table-cell"));
+        }
+        // wire up Hide/Show link to toggle child rows
+        if (hideDescendants) {
+          // set initial text
+          hideDescendants.textContent = window.showChildRows
+            ? "Hide descendant codes"
+            : "Show descendant codes";
+          hideDescendants.onclick = (ev) => {
+            ev.preventDefault();
+            window.showChildRows = !window.showChildRows;
+            hideDescendants.textContent = window.showChildRows
+              ? "Hide descendant codes"
+              : "Show descendant codes";
+            const rows = tableWrapper.querySelectorAll("tbody tr.child-row");
+            rows.forEach((tr) => (tr.style.display = window.showChildRows ? "" : "none"));
+            // update the summary wording when toggling descendant visibility
+            const newShowingDescendants = window.showChildRows;
+            const newRootPhrase = newShowingDescendants
+              ? `of which <strong>${snCount - rootCount}</strong> are "descendant" codes`
+              : `showing <strong>${rootCount}</strong> "root" codes`;
+            stackedMeter.innerHTML = segHtml;
+            summary.innerHTML = `Mapped to <strong>${snCount}</strong> SNOMED codes, ${newRootPhrase}`;
+            // show/hide the Total usage column (header + cells)
+            const totalCols = tableWrapper.querySelectorAll(".total-usage-col");
+            const totalCells = tableWrapper.querySelectorAll(".total-usage-cell");
+            if (window.showChildRows) {
+              totalCols.forEach((c) => (c.style.display = "none"));
+              totalCells.forEach((c) => (c.style.display = "none"));
+            } else {
+              totalCols.forEach((c) => (c.style.display = "table-cell"));
+              totalCells.forEach((c) => (c.style.display = "table-cell"));
+            }
+            adjustTableHeights();
+          };
+          // apply initial state
+          if (!window.showChildRows) {
+            const rows = tableWrapper.querySelectorAll("tbody tr.child-row");
+            rows.forEach((tr) => (tr.style.display = "none"));
+          }
+        }
+      }
+
+      async function fetchJson(url) {
+        const label = url.split("/").pop();
+        const t0 = performance.now();
+        const r = await fetch(url);
+        const t1 = performance.now();
+        if (!r.ok) throw new Error("Failed to fetch " + url + " (" + r.status + ")");
+        const json = await r.json();
+        const t2 = performance.now();
+        let sizeKB = 0;
+        try {
+          // JSON.stringify cost acceptable once per large file during initial load
+          const str = JSON.stringify(json);
+          sizeKB = (str.length / 1024).toFixed(1);
+        } catch (e) {
+          // ignore size errors
+        }
+        console.log(
+          `[fetch] ${label} network ${(t1 - t0).toFixed(1)}ms parse ${(t2 - t1).toFixed(
+            1
+          )}ms total ${(t2 - t0).toFixed(1)}ms ~${sizeKB}KB`
+        );
+        return json;
+      }
+
+      function preprocessGBD(obj) {
+        const t0 = performance.now();
+        let rowTotal = 0;
+        for (const [id, info] of Object.entries(obj)) {
+          const displayName = info.name || "";
+          const rows = [];
+          const globalCodes = new Set();
+          if (info.bundles && typeof info.bundles === "object") {
+            for (const [bundleId, bundle] of Object.entries(info.bundles)) {
+              const codes = Array.isArray(bundle.cause_codes) ? bundle.cause_codes : [];
+              bundle.code_count = codes.length;
+              for (const code of codes) {
+                if (!code) continue;
+                rows.push({ bundle_id: bundleId, code });
+                globalCodes.add(code);
+              }
+            }
+          }
+          info.rows = rows;
+          info.code_count = globalCodes.size;
+          info.name = displayName;
+          rowTotal += rows.length;
+        }
+        const t1 = performance.now();
+        console.log(
+          `[preprocessGBD] objects=${Object.keys(obj).length} rows=${rowTotal} time ${(
+            t1 - t0
+          ).toFixed(1)}ms`
+        );
+        return obj;
+      }
+
+      function buildVariantMaps(rawSnomed, rawIcd) {
+        const t0 = performance.now();
+        const snomedMaps = { both: {}, uk: {}, int: {} };
+        const icdMaps = { both: {}, uk: {}, int: {} };
+        // Build SNOMED -> ICD variant maps
+        for (const [sn, parts] of Object.entries(rawSnomed)) {
+          const both = Array.isArray(parts?.both) ? parts.both : [];
+          const uk = Array.isArray(parts?.uk) ? parts.uk : [];
+          const intl = Array.isArray(parts?.int) ? parts.int : [];
+          snomedMaps.both[sn] = Array.from(new Set([...both, ...uk, ...intl]));
+          snomedMaps.uk[sn] = Array.from(new Set([...both, ...uk]));
+          snomedMaps.int[sn] = Array.from(new Set([...both, ...intl]));
+        }
+        // Build ICD -> SNOMED variant maps
+        for (const [ic, parts] of Object.entries(rawIcd)) {
+          const both = Array.isArray(parts?.both) ? parts.both : [];
+          const uk = Array.isArray(parts?.uk) ? parts.uk : [];
+          const intl = Array.isArray(parts?.int) ? parts.int : [];
+          icdMaps.both[ic] = Array.from(new Set([...both, ...uk, ...intl]));
+          icdMaps.uk[ic] = Array.from(new Set([...both, ...uk]));
+          icdMaps.int[ic] = Array.from(new Set([...both, ...intl]));
+        }
+        const result = {
+          both: { snomedMap: snomedMaps.both, icdMap: icdMaps.both },
+          uk: { snomedMap: snomedMaps.uk, icdMap: icdMaps.uk },
+          int: { snomedMap: snomedMaps.int, icdMap: icdMaps.int },
+        };
+        const t1 = performance.now();
+        console.log(
+          `[buildVariantMaps] snomedEntries=${Object.keys(rawSnomed).length} icdEntries=${
+            Object.keys(rawIcd).length
+          } time ${(t1 - t0).toFixed(1)}ms`
+        );
+        return result;
+      }
+
+      function setVariant(v) {
+        currentVariant = v;
+        const maps = window.variantMaps[v];
+        window.snomedMap = maps.snomedMap; // backward compatibility for renderRows
+        window.icdMap = maps.icdMap;
+        console.log(`[variant] switched to ${v}`);
+        if (CONFIG.cause.currentData) renderRows("cause", CONFIG.cause.currentData);
+        if (CONFIG.rei.currentData) renderRows("rei", CONFIG.rei.currentData);
+        // adjust table heights after variant switch
+        adjustTableHeights();
+      }
+
+      async function initialLoad() {
+        const overlay = document.getElementById("loading-overlay");
+        overlay.classList.add("show");
+        const t0 = performance.now();
+        try {
+          const [rawCauses, rawReis, snToIcd, icdToSn, sdesc, susage, srel] = await Promise.all([
+            fetchJson("/static/causes.json"),
+            fetchJson("/static/reis.json"),
+            fetchJson("/static/snomed-map-to-icd10.json.br"),
+            fetchJson("/static/icd10-map-to-snomed.json.br"),
+            fetchJson("/static/snomed-ct-single-definitions.json.br"),
+            fetchJson("/static/snomed_usage.json.br"),
+            fetchJson("/static/snomed-ct-relationships.json.br"),
+          ]);
+          window.causes = preprocessGBD(rawCauses);
+          window.reis = preprocessGBD(rawReis);
+          window.variantMaps = buildVariantMaps(snToIcd.mappings || {}, icdToSn.mappings || {});
+          window.snomedDesc = sdesc?.conceptTerms || {};
+          window.snomedUsage = susage || {};
+          window.snomedRelationships = srel?.relationships || {};
+          precomputeNeededDescendants();
+          // Populate selects & set initial variant maps
+          populateSelectors();
+          setVariant(currentVariant);
+        } catch (e) {
+          console.error(e);
+        } finally {
+          const t1 = performance.now();
+          console.log(`[initialLoad] total time ${(t1 - t0).toFixed(1)}ms`);
+          overlay.classList.remove("show");
+          // Ensure table heights are correct after initial load
+          adjustTableHeights();
+        }
+      }
+
+      // variant radio now instant (no spinner) using precomputed maps
+      document.getElementsByName("map-variant").forEach((inp) =>
+        inp.addEventListener("change", () => {
+          const v = document.querySelector('input[name="map-variant"]:checked').value;
+          setVariant(v);
+        })
+      );
+
+      initialLoad();
+    </script>
+  </body>
+</html>
