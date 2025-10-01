@@ -3,16 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <title>ICD10 Bundle Navigator — SNOMED Summary</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css"
+      integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls"
+      crossorigin="anonymous"
+    />
     <style>
-      :root {
-        --pico-line-height: 1.25;
-        /* Original: 1.5 */
-        --pico-form-element-spacing-vertical: 0.5rem;
-        /* Original: 1rem */
-        --pico-form-element-spacing-horizontal: 1rem;
-        /* Original: 1.25rem */
-      }
       *,
       *:before,
       *:after {
@@ -21,6 +18,9 @@
       body {
         margin: 0;
         font-size: var(--base-font);
+        font-family: system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial,
+          "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+          "Noto Color Emoji";
       }
       h1 {
         font-size: 1.25rem;
@@ -34,7 +34,6 @@
       label,
       select,
       button,
-      p,
       table {
         font-size: 0.85rem;
       }
@@ -42,27 +41,27 @@
         width: 100%;
         border-collapse: collapse;
       }
-      th,
-      td {
-        padding: 0.3rem 0.45rem;
-        vertical-align: top;
-        font-size: 0.75rem;
+      .pure-table th,
+      .pure-table td {
+        border: 0;
+        border-bottom: 1px solid #ddd;
       }
       td.code {
         font-family: monospace;
         white-space: nowrap;
         user-select: none;
       }
-      td.desc {
-        user-select: none;
-      }
-      td.snomed {
+      /*td.snomed {
         font-family: monospace;
         font-size: 0.75rem;
         font-weight: 600;
       }
       td.snomed-desc {
         font-size: 0.75rem;
+      }*/
+
+      [type="radio"] {
+        margin-right: 4px;
       }
 
       .tabs {
@@ -132,9 +131,6 @@
         background: #eee;
         z-index: 2;
       }
-      p {
-        margin: 0.4rem 0 0.6rem;
-      }
       .controls {
         display: flex;
         flex-wrap: wrap;
@@ -146,42 +142,6 @@
         display: flex;
         flex-direction: column;
         gap: 0.2rem;
-      }
-      /* summary meter styles */
-      .summary-bars {
-        display: flex;
-        gap: 1rem;
-        align-items: center;
-        margin-top: 0.35rem;
-      }
-      .summary-bar-label {
-        min-width: 6.5rem;
-        font-size: 0.85rem;
-      }
-      .summary-meter {
-        width: 40%;
-        background: #eee;
-        height: 14px;
-        border-radius: 6px;
-        overflow: hidden;
-        display: inline-block;
-        vertical-align: middle;
-      }
-      .summary-meter-inner {
-        height: 100%;
-      }
-      .summary-meter-inner.green {
-        background: #2ecc71;
-      }
-      .summary-meter-inner.yellow {
-        background: #f1c40f;
-      }
-      .summary-meter-inner.red {
-        background: #e74c3c;
-      }
-      .summary-count {
-        margin-left: 0.5rem;
-        font-weight: 700;
       }
       /* stacked meter */
       .stacked-meter {
@@ -217,18 +177,18 @@
         REI (risk factor, etiology, impairment, and injury)
       </a>
       <div style="width: 100%; display: flex; justify-content: end; margin-right: 12px">
-        <label style="font-size: 0.75rem"
-          >Mapping files:
-          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+        <form class="pure-form">
+          Mapping files:
+          <label style="display: inline-block" class="pure-radio"
             ><input type="radio" name="map-variant" value="both" checked />Either</label
           >
-          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+          <label style="display: inline-block" class="pure-radio"
             ><input type="radio" name="map-variant" value="int" />Just international</label
           >
-          <label style="display: inline-block; margin-left: 0.5rem; font-size: 0.75rem"
+          <label style="display: inline-block" class="pure-radio"
             ><input type="radio" name="map-variant" value="uk" />Just UK</label
           >
-        </label>
+        </form>
       </div>
     </nav>
 
@@ -915,7 +875,7 @@
           })
           .join("");
         const thead = `<thead><tr><th>SNOMED</th><th>SNOMED Description</th><th>ICD codes mapped from SNOMED code (bold if in original codelist)</th><th>Mapped ICD codes in codelist / Mapped ICD codes (%)</th><th>SNOMED descendants in table / SNOMED descendants (%)</th><th>Usage<div style="height:8px;margin-top:6px;;background:linear-gradient(to right,#fff,rgba(30,144,255,0.95));"></div></th><th class="total-usage-col">Total usage (incl. descendants)</th></tr></thead>`;
-        tableWrapper.innerHTML = `<table>${thead}<tbody>${rowsHtml}</tbody></table>`;
+        tableWrapper.innerHTML = `<table class="pure-table" style="border:0">${thead}<tbody>${rowsHtml}</tbody></table>`;
         // hide total usage column by default when showing descendants
         const totalCols = tableWrapper.querySelectorAll(".total-usage-col");
         const totalCells = tableWrapper.querySelectorAll(".total-usage-cell");
