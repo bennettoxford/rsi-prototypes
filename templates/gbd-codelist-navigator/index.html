@@ -119,7 +119,9 @@
       }
 
       #cause-table-wrapper,
-      #rei-table-wrapper {
+      #rei-table-wrapper,
+      #cause-hierarchy-wrapper,
+      #rei-hierarchy-wrapper {
         max-height: 55vh;
         overflow: auto;
         border: 1px solid var(--pico-muted-border-color);
@@ -166,6 +168,84 @@
       }
       .stacked-seg.red {
         background: #e74c3c;
+      }
+
+      /* Hierarchy view styles */
+      #cause-hierarchy-wrapper,
+      #rei-hierarchy-wrapper {
+        background: white;
+        font-size: 0.85rem;
+      }
+      .hierarchy-node {
+        display: flex;
+        align-items: center;
+        min-height: 16px;
+      }
+      .hierarchy-node:hover {
+        background-color: #f8f9fa;
+      }
+      .hierarchy-node.collapsed .hierarchy-children {
+        display: none;
+      }
+      .hierarchy-node.has-children {
+        cursor: pointer;
+      }
+      .hierarchy-node.has-children .hierarchy-toggle {
+        cursor: pointer;
+      }
+      .hierarchy-toggle {
+        display: inline-block;
+        text-align: center;
+        flex-shrink: 0;
+        color: #666;
+        font-family: monospace;
+        user-select: none;
+      }
+      .hierarchy-connectors {
+        display: inline-block;
+        font-family: monospace;
+        color: #999;
+        white-space: pre;
+        flex-shrink: 0;
+      }
+      .hierarchy-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .hierarchy-snomed {
+        font-family: monospace;
+        color: #0066cc;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .hierarchy-snomed.not-in-codelist {
+        color: #bbb;
+      }
+      .hierarchy-description {
+        color: #333;
+        flex-shrink: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 50vw;
+      }
+      .hierarchy-description.not-in-codelist {
+        color: #777;
+      }
+      .hierarchy-stats {
+        color: #666;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        width: 50vw;
+      }
+      .hierarchy-wrapper {
+        margin-left: 0.75rem;
       }
     </style>
   </head>
@@ -234,8 +314,13 @@
         <div style="margin-left: 0.3rem; font-size: 0.9rem">
           (<a href="#" id="cause-hide-descendants">Hide descendant codes</a>)
         </div>
+        |
+        <div style="margin-left: 0.3rem; font-size: 0.9rem">
+          <a href="#" id="cause-toggle-view">Switch to hierarchy view</a>
+        </div>
       </div>
       <div id="cause-table-wrapper"></div>
+      <div id="cause-hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
     </section>
 
     <section id="panel-rei" class="hidden">
@@ -280,8 +365,13 @@
         <div style="margin-left: 0.3rem; font-size: 0.9rem">
           (<a href="#" id="rei-hide-descendants">Hide descendant codes</a>)
         </div>
+        |
+        <div style="margin-left: 0.3rem; font-size: 0.9rem">
+          <a href="#" id="rei-toggle-view">Switch to hierarchy view</a>
+        </div>
       </div>
       <div id="rei-table-wrapper"></div>
+      <div id="rei-hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
     </section>
 
     <style>
@@ -325,7 +415,14 @@
     <div id="loading-overlay"><div class="spinner" role="status" aria-label="Loading"></div></div>
 
     <script type="module">
-      import { getDescendants, getDescription, getUsage, waitUntilReady } from "/static/snomed.js";
+      import {
+        getDescendants,
+        getChildren,
+        getParents,
+        getDescription,
+        getUsage,
+        waitUntilReady,
+      } from "/static/snomed.js";
 
       // --- URL / History State Helpers -----------------------------------------------------------
       function getParams() {
@@ -410,14 +507,18 @@
             bundleSelect: document.getElementById("bundle-select"),
             bundleFilterWrapper: document.getElementById("bundle-filter-wrapper"),
             tableWrapper: document.getElementById("cause-table-wrapper"),
+            hierarchyWrapper: document.getElementById("cause-hierarchy-wrapper"),
             singleBundleLabel: document.getElementById("single-bundle-label"),
             summary: document.getElementById("cause-summary"),
             stackedMeter: document.getElementById("cause-stacked-meter"),
             showCodes: document.getElementById("cause-show-codes"),
             hideDescendants: document.getElementById("cause-hide-descendants"),
+            toggleView: document.getElementById("cause-toggle-view"),
             codelist: document.getElementById("cause-codelist"),
           },
           currentData: null,
+          isHierarchyView: false,
+          isParentView: false,
         },
         rei: {
           loaded: false,
@@ -426,14 +527,18 @@
             bundleSelect: document.getElementById("rei-bundle-select"),
             bundleFilterWrapper: document.getElementById("rei-bundle-filter-wrapper"),
             tableWrapper: document.getElementById("rei-table-wrapper"),
+            hierarchyWrapper: document.getElementById("rei-hierarchy-wrapper"),
             singleBundleLabel: document.getElementById("rei-single-bundle-label"),
             summary: document.getElementById("rei-summary"),
             stackedMeter: document.getElementById("rei-stacked-meter"),
             showCodes: document.getElementById("rei-show-codes"),
             hideDescendants: document.getElementById("rei-hide-descendants"),
+            toggleView: document.getElementById("rei-toggle-view"),
             codelist: document.getElementById("rei-codelist"),
           },
           currentData: null,
+          isHierarchyView: false,
+          isParentView: false,
         },
       };
 
@@ -520,9 +625,18 @@
             document.getElementById("cause-table-wrapper"),
             document.getElementById("rei-table-wrapper"),
           ];
+          const hierarchyWrappers = [
+            document.getElementById("cause-hierarchy-wrapper"),
+            document.getElementById("rei-hierarchy-wrapper"),
+          ];
           for (const w of wrappers) {
             if (!w) continue;
             w.style.maxHeight = avail + "px";
+          }
+          // Also apply to hierarchy wrappers
+          for (const hw of hierarchyWrappers) {
+            if (!hw) continue;
+            hw.style.maxHeight = avail + "px";
           }
         } catch (e) {
           console.warn("adjustTableHeights failed", e);
@@ -577,6 +691,7 @@
             load(type, CONFIG[type].elements.select.value)
           );
           CONFIG[type].elements.bundleSelect.addEventListener("change", () => {
+            CONFIG[type].isParentView = false; // reset parent view on bundle change
             renderRows(type, CONFIG[type].currentData);
             updateURL({
               [type + "_id"]: CONFIG[type].elements.select.value,
@@ -585,6 +700,28 @@
                   ? ""
                   : CONFIG[type].elements.bundleSelect.value,
             });
+          });
+
+          // Add toggle view event listener
+          CONFIG[type].elements.toggleView.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            console.log(
+              `[toggle] Clicked toggle for ${type}, current isHierarchyView: ${CONFIG[type].isHierarchyView}`
+            );
+            CONFIG[type].isHierarchyView = !CONFIG[type].isHierarchyView;
+            console.log(`[toggle] New isHierarchyView: ${CONFIG[type].isHierarchyView}`);
+            renderRows(type, CONFIG[type].currentData);
+          });
+
+          // Add parent group event listener
+          CONFIG[type].elements.hierarchyWrapper.addEventListener("click", (ev) => {
+            if (ev.target.id === `${type}-parent-toggle`) {
+              ev.preventDefault();
+              console.log(`[parent] Clicked parent toggle for ${type}`);
+              CONFIG[type].isParentView = !CONFIG[type].isParentView;
+              console.log(`[parent] New isParentView: ${CONFIG[type].isParentView}`);
+              renderRows(type, CONFIG[type].currentData);
+            }
           });
         }
       }
@@ -636,6 +773,49 @@
       }
 
       function renderRows(type, data) {
+        const config = CONFIG[type];
+        const {
+          tableWrapper,
+          hierarchyWrapper,
+          bundleSelect,
+          summary,
+          codelist,
+          showCodes,
+          hideDescendants,
+          toggleView,
+          stackedMeter,
+        } = config.elements;
+
+        if (!data || !data.rows) {
+          tableWrapper.innerHTML = "";
+          hierarchyWrapper.innerHTML = "";
+          return;
+        }
+
+        // Update toggle button text
+        toggleView.textContent = config.isHierarchyView
+          ? "Switch to table view"
+          : "Switch to hierarchy view";
+
+        // Show/hide appropriate wrapper
+        if (config.isHierarchyView) {
+          tableWrapper.classList.add("hidden");
+          hierarchyWrapper.classList.remove("hidden");
+          hideDescendants.parentElement.style.display = "none"; // Hide descendant toggle in hierarchy view
+        } else {
+          tableWrapper.classList.remove("hidden");
+          hierarchyWrapper.classList.add("hidden");
+          hideDescendants.parentElement.style.display = ""; // Show descendant toggle in table view
+        }
+
+        if (config.isHierarchyView) {
+          renderHierarchy(type, data);
+        } else {
+          renderTable(type, data);
+        }
+      }
+
+      function renderTable(type, data) {
         const {
           tableWrapper,
           bundleSelect,
@@ -925,6 +1105,491 @@
             rows.forEach((tr) => (tr.style.display = "none"));
           }
         }
+      }
+
+      // Find root nodes from a set of SNOMED codes
+      // A root node is defined as a code that is not a descendant of any other code in the set
+      function findRootNodes(codes) {
+        const rootNodes = [];
+        for (const sn of codes) {
+          let isRoot = true;
+          // Check if this code is a descendant of any other code in our codelist set
+          for (const other of codes) {
+            if (other === sn) continue;
+            let descendants;
+            try {
+              descendants = getDescendants(other);
+            } catch (e) {
+              // Code might not exist in relationships data
+              descendants = new Set();
+            }
+            if (descendants.has(sn)) {
+              isRoot = false;
+              break;
+            }
+          }
+          if (isRoot) {
+            rootNodes.push(sn);
+          }
+        }
+        return rootNodes;
+      }
+
+      function renderHierarchy(type, data) {
+        console.log(`[renderHierarchy] Starting hierarchy render for ${type}`);
+        const { hierarchyWrapper, bundleSelect, summary, codelist, showCodes, stackedMeter } =
+          CONFIG[type].elements;
+
+        // Get the filtered rows based on bundle selection
+        const selectedBundle = bundleSelect.value;
+        const rows = data.rows.filter(
+          (r) => !selectedBundle || selectedBundle === "__ALL__" || r.bundle_id === selectedBundle
+        );
+
+        // Build normalized ICD set
+        function normalize(icd) {
+          if (!icd) return "";
+          let s = icd.toUpperCase().replace(/\./g, "").trim();
+          if (s.length === 4 && s.endsWith("X")) s = s.slice(0, 3);
+          return s;
+        }
+        const icdSet = new Set(rows.map((r) => normalize(r.code)).filter(Boolean));
+
+        if (!window.icdMap || !window.snomedMap) {
+          hierarchyWrapper.innerHTML = "";
+          return;
+        }
+
+        // Get all SNOMED codes from the ICD mappings (these are in the codelist)
+        const codelistSnSet = new Set();
+        for (const icd of icdSet) {
+          const sns = (window.icdMap && window.icdMap[icd]) || [];
+          for (const s of sns) codelistSnSet.add(s);
+
+          if (icd.length === 3) {
+            const icdX = icd + "X";
+            const snsX = (window.icdMap && window.icdMap[icdX]) || [];
+            for (const s of snsX) codelistSnSet.add(s);
+          }
+        }
+
+        const codelistSnList = Array.from(codelistSnSet);
+
+        // Create result rows with statistics for codelist codes
+        const codelistRows = [];
+        for (const s of codelistSnList) {
+          const mapped = (window.snomedMap && window.snomedMap[s]) || [];
+          const mappedNorm = Array.from(new Set(mapped.map(normalize).filter(Boolean)));
+          const y = mappedNorm.length;
+          const x = mappedNorm.reduce((a, c) => a + (icdSet.has(c) ? 1 : 0), 0);
+          const pct = y === 0 ? 0 : (x / y) * 100;
+          const desc = getDescription(s);
+          const usageRaw = getUsage(s);
+          const usage = usageRaw && usageRaw !== "<5" ? usageRaw : 0;
+          codelistRows.push({
+            snomed: s,
+            snomed_desc: desc,
+            x,
+            y,
+            pct,
+            mappedIcds: mappedNorm,
+            usage,
+            inCodelist: true,
+          });
+        }
+
+        // Find root nodes (codes that are not descendants of any other code in the codelist set)
+        let rootNodes = findRootNodes(codelistSnList);
+
+        // Get parents of rootNodes
+        const additionalRoots = {};
+        const possibleParents = {};
+        const originalRootCount = rootNodes.length;
+        for (const root of rootNodes) {
+          additionalRoots[root] = [];
+          try {
+            additionalRoots[root] = getParents(root) || [];
+          } catch (e) {
+            // Code might not exist in relationships data
+            additionalRoots[root] = [];
+          }
+          for (const p of additionalRoots[root]) {
+            if (!possibleParents[p]) {
+              possibleParents[p] = [root];
+            } else {
+              possibleParents[p].push(root);
+            }
+          }
+        }
+        // Get possible parent with most children
+        let sortedPossibleParents = Object.entries(possibleParents).sort(
+          (a, b) => b[1].length - a[1].length
+        );
+        const rootAdditions = [];
+        while (sortedPossibleParents.length > 0 && sortedPossibleParents[0][1].length >= 2) {
+          const [p, children] = sortedPossibleParents[0];
+          // Remove these children from further consideration
+          for (const c of children) {
+            delete additionalRoots[c];
+          }
+          rootAdditions.push(p);
+          delete possibleParents[p];
+          for (const c of Object.keys(possibleParents)) {
+            possibleParents[c] = possibleParents[c].filter((v) => children.indexOf(v) === -1);
+            if (possibleParents[c].length === 0) {
+              delete possibleParents[c];
+            }
+          }
+          sortedPossibleParents = Object.entries(possibleParents).sort(
+            (a, b) => b[1].length - a[1].length
+          );
+        }
+
+        // Store collapsed state (initialize if needed)
+        if (!window.hierarchyCollapsedState) {
+          window.hierarchyCollapsedState = {};
+        }
+        if (!window.hierarchyCollapsedState[type]) {
+          window.hierarchyCollapsedState[type] = {};
+        }
+        let newRoots = findRootNodes(Object.keys(additionalRoots).concat(rootAdditions));
+        if (CONFIG[type].isParentView) {
+          rootNodes = newRoots;
+        }
+        const newRootCount = newRoots.length;
+        console.log(
+          `[renderHierarchy] Found ${originalRootCount} original roots, ${newRootCount} roots after adding parents`
+        );
+        // Build hierarchy tree structure
+        function buildTreeNode(code, isInCodelist = true, level = 0, parentPath = []) {
+          // Prevent infinite recursion and excessive depth
+          if (level > 10 || parentPath.includes(code)) {
+            return null;
+          }
+
+          const currentPath = [...parentPath, code];
+          const pathKey = `${type}|${currentPath.join("|")}`;
+
+          // Get data for this node
+          let nodeData;
+          if (isInCodelist) {
+            nodeData = codelistRows.find((r) => r.snomed === code);
+          } else {
+            const desc = getDescription(code) || code; // fallback to code if no description
+            nodeData = {
+              snomed: code,
+              snomed_desc: desc,
+              x: 0,
+              y: 0,
+              pct: 0,
+              usage: 0,
+              inCodelist: false,
+            };
+          }
+
+          // Always create nodeData for valid SNOMED codes
+          if (!nodeData && isInCodelist) {
+            console.warn(`No data found for codelist code: ${code}`);
+            return null;
+          }
+
+          // Get ALL direct children of this code
+          let allChildren = [];
+          try {
+            allChildren = getChildren(code) || [];
+          } catch (e) {
+            // Code might not exist in relationships data
+            console.warn(`No children data for ${code}:`, e.message);
+            allChildren = [];
+          }
+
+          // Build child nodes recursively - show ALL children regardless of codelist status
+          const childNodes = [];
+          for (const child of allChildren) {
+            const childInCodelist = codelistSnSet.has(child);
+            const childNode = buildTreeNode(child, childInCodelist, level + 1, currentPath);
+            if (childNode) {
+              childNodes.push(childNode);
+            }
+          }
+
+          // Sort children by description
+          childNodes.sort((a, b) => {
+            const descA = a.snomed_desc || a.snomed;
+            const descB = b.snomed_desc || b.snomed;
+            return descA.localeCompare(descB);
+          });
+
+          return {
+            ...nodeData,
+            level,
+            children: childNodes,
+            hasChildren: childNodes.length > 0,
+            pathKey,
+            isCollapsed: window.hierarchyCollapsedState[type][pathKey] || false,
+          };
+        }
+
+        console.log(
+          `[renderHierarchy] Found ${rootNodes.length} root nodes:`,
+          rootNodes.slice(0, 3)
+        );
+        console.log(`[renderHierarchy] Total codelist SNOMED codes: ${codelistSnList.length}`);
+
+        // Build trees for all root nodes
+        const trees = [];
+        rootNodes.sort((a, b) => {
+          const descA = getDescription(a) || a;
+          const descB = getDescription(b) || b;
+          return descA.localeCompare(descB);
+        });
+
+        for (const root of rootNodes) {
+          const tree = buildTreeNode(root, rootAdditions.indexOf(root) < 0, 0);
+          if (tree) {
+            trees.push(tree);
+            console.log(
+              `[renderHierarchy] Built tree for root ${root}, children count:`,
+              tree.children.length
+            );
+          }
+        }
+
+        console.log(`[renderHierarchy] Built ${trees.length} trees total`);
+
+        // compute max usage for heatmap scaling (avoid zero)
+        const maxUsage = codelistRows.reduce((m, r) => Math.max(m, r.usage || 0), 0) || 1;
+        // compute max total usage (node + descendants) for second pill
+        const maxTotalUsage =
+          codelistRows.reduce((m, r) => {
+            let total = r.usage || 0;
+            const dset = getDescendants(r.snomed) || new Set();
+            for (const d of dset) {
+              const u = getUsage(d);
+              if (u && u !== "<5") total += u;
+            }
+            return Math.max(m, total);
+          }, 0) || 1;
+
+        // Render tree as HTML
+        function escapeHtml(s) {
+          return (s || "")
+            .toString()
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+        }
+
+        function buildConnectors(level, isLast, ancestorConnectors = []) {
+          if (level === 0) return "";
+
+          let connectors = "";
+          // Add connectors for ancestor levels
+          for (let i = 0; i < level - 1; i++) {
+            connectors += ancestorConnectors[i] ? "│  " : "   ";
+          }
+          // Add connector for current level
+          connectors += isLast ? "└─ " : "├─ ";
+          return connectors;
+        }
+
+        function renderTreeNode(node, isLast = true, ancestorConnectors = []) {
+          const stats = node.inCodelist ? `${node.x}/${node.y} (${node.pct.toFixed(1)}%)` : "";
+          const usageVal = node.usage || 0;
+          const rawRatio = usageVal / maxUsage;
+          const alpha = usageVal > 0 ? Math.min(0.95, 0.15 + 0.8 * rawRatio) : 0;
+          const bg = usageVal > 0 ? `rgba(30,144,255,${alpha})` : "transparent";
+          const textColor = alpha > 0.75 ? "#fff" : "#000";
+          const usageHtml = `<span class="usage-pill" style="background:${bg};color:${textColor};width: 70px; text-align: right;">${usageVal.toLocaleString()}</span>`;
+
+          // total usage including descendants
+          let totalUsage = usageVal;
+          const descSet = getDescendants(node.snomed) || new Set();
+          for (const d of descSet) {
+            const u = getUsage(d);
+            if (u && u !== "<5") totalUsage += u;
+          }
+          const totalRatio = totalUsage / maxTotalUsage;
+          const totalAlpha = totalUsage > 0 ? Math.min(0.95, 0.15 + 0.8 * totalRatio) : 0;
+          const totalBg = totalUsage > 0 ? `rgba(30,144,255,${totalAlpha})` : "transparent";
+          const totalTextColor = totalAlpha > 0.75 ? "#fff" : "#000";
+          const totalUsageHtml = `<span class="usage-pill" style="margin-left: 20px;background:${totalBg};color:${totalTextColor};width: 70px; text-align: right;">${totalUsage.toLocaleString()}</span>`;
+
+          const connectors = buildConnectors(node.level, isLast, ancestorConnectors);
+          const toggleIcon = node.hasChildren ? (node.isCollapsed ? "▶&nbsp;" : "▼&nbsp;") : "";
+
+          const snomedClass = node.inCodelist
+            ? "hierarchy-snomed"
+            : "hierarchy-snomed not-in-codelist";
+          const descClass = node.inCodelist
+            ? "hierarchy-description"
+            : "hierarchy-description not-in-codelist";
+          const nodeClass = `hierarchy-node ${node.hasChildren ? "has-children" : ""} ${
+            node.isCollapsed ? "collapsed" : ""
+          }`;
+
+          let html = `
+            <div class="${nodeClass}" data-path-key="${escapeHtml(node.pathKey)}">
+              <span class="hierarchy-connectors">${escapeHtml(connectors)}</span>
+              <span class="hierarchy-toggle">${toggleIcon}</span>
+              <div class="hierarchy-content">
+                <span class="${snomedClass}">${escapeHtml(node.snomed)}</span>
+                <span class="${descClass}">${escapeHtml(node.snomed_desc || "")}</span>
+                <span class="hierarchy-stats" style="display:flex">
+                  <span class="hierarchy-stats-text" style="width:90px">${escapeHtml(stats)}</span>
+                  ${usageHtml}
+                  ${totalUsageHtml}
+                </span>
+              </div>
+            </div>`;
+
+          // Render children if not collapsed
+          if (node.children.length > 0) {
+            const newAncestorConnectors = [...ancestorConnectors, !isLast];
+            html += `<div class="hierarchy-children"${
+              node.isCollapsed ? ' style="display:none;"' : ""
+            }>`;
+            for (let i = 0; i < node.children.length; i++) {
+              const child = node.children[i];
+              const childIsLast = i === node.children.length - 1;
+              html += renderTreeNode(child, childIsLast, newAncestorConnectors);
+            }
+            html += "</div>";
+          }
+
+          return html;
+        }
+
+        const hierarchyToolBar = `
+          <div class="hierarchy-toolbar">
+            <button id="${type}-parent-toggle" class="pure-button pure-button-primary${
+          newRootCount === originalRootCount ? " pure-button-disabled" : ""
+        }" ${
+          newRootCount === originalRootCount
+            ? `title="None of the parent codes are common"`
+            : `title="If any of the root codes are siblings, this collapses them to their immediate parent."`
+        }>
+              ${
+                CONFIG[type].isParentView ? "Revert to original" : "Group to potential parent codes"
+              }
+            </button>
+            <button id="${type}-collapse-all" class="pure-button" title="Collapse all">Collapse all</button>
+            <button id="${type}-expand-all" class="pure-button" title="Expand all">Expand all</button>
+          </div>
+        `;
+
+        const headerRow = `
+          <div style="display:flex;line-height: 30px;background: #eee;font-weight: bold;">
+            <span style="width:50vw">SNOMED code</span>
+            <span style="width:90px"></span>
+            <span style="width:70px">Usage</span>
+            <span>Usage (including descendants)</span>
+          </div>`;
+
+        // Render all trees
+        const hierarchyHtml =
+          hierarchyToolBar +
+          headerRow +
+          trees
+            .map((tree, index) => {
+              const isLast = index === trees.length - 1;
+              return renderTreeNode(tree, isLast);
+            })
+            .join("");
+
+        hierarchyWrapper.innerHTML = hierarchyHtml;
+
+        // Wire collapse-all / expand-all buttons (operate in-place)
+        const collapseAllBtn = document.getElementById(`${type}-collapse-all`);
+        const expandAllBtn = document.getElementById(`${type}-expand-all`);
+        function setAllCollapsed(collapsed) {
+          const nodes = hierarchyWrapper.querySelectorAll(".hierarchy-node.has-children");
+          nodes.forEach((n) => {
+            const key = n.dataset.pathKey;
+            n.classList.toggle("collapsed", collapsed);
+            const toggleEl = n.querySelector(".hierarchy-toggle");
+            if (toggleEl) toggleEl.innerHTML = collapsed ? "▶&nbsp;" : "▼&nbsp;";
+            const next = n.nextElementSibling;
+            if (next && next.classList.contains("hierarchy-children")) {
+              next.style.display = collapsed ? "none" : "";
+            }
+            window.hierarchyCollapsedState[type][key] = collapsed;
+          });
+        }
+        if (collapseAllBtn)
+          collapseAllBtn.onclick = (ev) => {
+            ev.preventDefault();
+            setAllCollapsed(true);
+          };
+        if (expandAllBtn)
+          expandAllBtn.onclick = (ev) => {
+            ev.preventDefault();
+            setAllCollapsed(false);
+          };
+
+        // Add click handlers for collapse/expand (remove old listeners first)
+        hierarchyWrapper.removeEventListener("click", window.hierarchyClickHandler);
+        window.hierarchyClickHandler = (e) => {
+          const node = e.target.closest(".hierarchy-node.has-children");
+          if (!node) return;
+
+          const pathKey = node.dataset.pathKey;
+          const isCurrentlyCollapsed = node.classList.contains("collapsed");
+          const newCollapsed = !isCurrentlyCollapsed;
+
+          // Update DOM in-place: toggle class, update state, update toggle icon, show/hide children
+          node.classList.toggle("collapsed", newCollapsed);
+          window.hierarchyCollapsedState[type][pathKey] = newCollapsed;
+
+          const toggleEl = node.querySelector(".hierarchy-toggle");
+          if (toggleEl) toggleEl.innerHTML = newCollapsed ? "▶&nbsp;" : "▼&nbsp;";
+
+          const next = node.nextElementSibling;
+          if (next && next.classList.contains("hierarchy-children")) {
+            next.style.display = newCollapsed ? "none" : "";
+          }
+        };
+        hierarchyWrapper.addEventListener("click", window.hierarchyClickHandler);
+
+        // Update summary and other elements (reuse logic from table view)
+        const snCount = codelistRows.length;
+        const rootCount = rootNodes.length;
+        const codesArray = Array.from(icdSet).sort();
+
+        // Compute classification stats
+        const sn100 = codelistRows.filter((r) => r.pct >= 99.9999).length;
+        const snLt100 = codelistRows.filter((r) => r.pct >= 50 && r.pct < 99.9999).length;
+        const snLt50 = codelistRows.filter((r) => r.pct < 50).length;
+
+        // Build stacked meter
+        const maxCount = Math.max(500, snCount);
+        const makeSeg = (count, cls, label) => {
+          const w = Math.max(0, Math.min(100, (count / maxCount) * 100));
+          const title = `${count} codes — ${label}`;
+          return `<span class="stacked-seg ${cls}" style="width:${w}%;" title="${title}" aria-label="${title}"></span>`;
+        };
+        const segHtml =
+          makeSeg(sn100, "green", "100% match") +
+          makeSeg(snLt100, "yellow", "50-100% match") +
+          makeSeg(snLt50, "red", "<50% match");
+
+        stackedMeter.innerHTML = segHtml;
+        summary.innerHTML = `Mapped to <strong>${snCount}</strong> SNOMED codes in hierarchy view, <strong>${rootCount}</strong> root nodes`;
+
+        // Update codelist
+        codelist.textContent = codesArray.join(", ");
+
+        // Update show/hide codes button
+        const isCodelistVisible = window.getComputedStyle(codelist).display !== "none";
+        showCodes.textContent = isCodelistVisible ? "Hide ICD10 codes" : "Show ICD10 codes";
+        showCodes.onclick = (ev) => {
+          ev.preventDefault();
+          const currentlyVisible = window.getComputedStyle(codelist).display !== "none";
+          const newVisible = !currentlyVisible;
+          codelist.style.display = newVisible ? "block" : "none";
+          showCodes.textContent = newVisible ? "Hide ICD10 codes" : "Show ICD10 codes";
+          adjustTableHeights();
+        };
       }
 
       async function fetchJson(url) {
