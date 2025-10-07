@@ -468,6 +468,16 @@
       }
       let currentVariant = "both";
 
+      const VALID_SORTS = new Set([
+        "description",
+        "usage-desc",
+        "usage-asc",
+        "total-desc",
+        "total-asc",
+        "children-desc",
+        "children-asc",
+      ]);
+
       function normalizeView(value, fallback = "hierarchy") {
         return value === "table" || value === "hierarchy" ? value : fallback;
       }
@@ -477,6 +487,10 @@
       }
       function normalizeCollapse(value) {
         return value === "collapsed" || value === "expanded" ? value : "none";
+      }
+      function normalizeSort(value) {
+        if (!value) return "description";
+        return VALID_SORTS.has(value) ? value : "description";
       }
 
       function currentState() {
@@ -495,6 +509,8 @@
           rei_parent: parseBool(p.get("rei_parent")),
           cause_collapse: normalizeCollapse(p.get("cause_collapse")),
           rei_collapse: normalizeCollapse(p.get("rei_collapse")),
+          cause_sort: normalizeSort(p.get("cause_sort")),
+          rei_sort: normalizeSort(p.get("rei_sort")),
         };
       }
       function updateURL(partial, push = true) {
@@ -518,6 +534,8 @@
         const reiCollapse = normalizeCollapse(st.rei_collapse);
         if (reiCollapse !== "none") params.set("rei_collapse", reiCollapse);
         else params.delete("rei_collapse");
+        params.set("cause_sort", normalizeSort(st.cause_sort));
+        params.set("rei_sort", normalizeSort(st.rei_sort));
         const newUrl = window.location.pathname + "?" + params.toString();
         if (push) history.pushState(st, "", newUrl);
         else history.replaceState(st, "", newUrl);
@@ -542,6 +560,8 @@
         CONFIG.rei.isParentView = !!st.rei_parent;
         CONFIG.cause.collapseMode = st.cause_collapse || "none";
         CONFIG.rei.collapseMode = st.rei_collapse || "none";
+        CONFIG.cause.hierarchySort = st.cause_sort || "description";
+        CONFIG.rei.hierarchySort = st.rei_sort || "description";
         if (st.tab === "rei") showTab("rei", true);
         else showTab("causes", true);
         return st;
@@ -555,6 +575,8 @@
         CONFIG.rei.isParentView = !!st.rei_parent;
         CONFIG.cause.collapseMode = st.cause_collapse || "none";
         CONFIG.rei.collapseMode = st.rei_collapse || "none";
+        CONFIG.cause.hierarchySort = st.cause_sort || "description";
+        CONFIG.rei.hierarchySort = st.rei_sort || "description";
 
         if (st.variant && st.variant !== currentVariant) {
           setVariant(st.variant, { pushHistory: false, syncURL: false });
@@ -817,6 +839,7 @@
               [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
               [type + "_parent"]: CONFIG[type].isParentView,
               [type + "_collapse"]: CONFIG[type].collapseMode,
+              [type + "_sort"]: CONFIG[type].hierarchySort,
             });
           });
 
@@ -834,6 +857,7 @@
               [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
               [type + "_parent"]: CONFIG[type].isParentView,
               [type + "_collapse"]: CONFIG[type].collapseMode,
+              [type + "_sort"]: CONFIG[type].hierarchySort,
             });
           });
 
@@ -850,6 +874,7 @@
                 [type + "_parent"]: CONFIG[type].isParentView,
                 [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
                 [type + "_collapse"]: CONFIG[type].collapseMode,
+                [type + "_sort"]: CONFIG[type].hierarchySort,
               });
             }
           });
@@ -911,6 +936,7 @@
             [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
             [type + "_parent"]: CONFIG[type].isParentView,
             [type + "_collapse"]: CONFIG[type].collapseMode,
+            [type + "_sort"]: CONFIG[type].hierarchySort,
           });
         }
       }
@@ -1826,6 +1852,13 @@
             const current = configState.hierarchySort || "description";
             configState.hierarchySort = cycleSortOption(current, "children");
             renderHierarchy(type, data);
+            updateURL({
+              variant: currentVariant,
+              [type + "_sort"]: configState.hierarchySort,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+              [type + "_collapse"]: configState.collapseMode,
+            });
           });
         }
         if (usageSortBtn) {
@@ -1834,6 +1867,13 @@
             const current = configState.hierarchySort || "description";
             configState.hierarchySort = cycleSortOption(current, "usage");
             renderHierarchy(type, data);
+            updateURL({
+              variant: currentVariant,
+              [type + "_sort"]: configState.hierarchySort,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+              [type + "_collapse"]: configState.collapseMode,
+            });
           });
         }
         if (totalSortBtn) {
@@ -1842,6 +1882,13 @@
             const current = configState.hierarchySort || "description";
             configState.hierarchySort = cycleSortOption(current, "total");
             renderHierarchy(type, data);
+            updateURL({
+              variant: currentVariant,
+              [type + "_sort"]: configState.hierarchySort,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+              [type + "_collapse"]: configState.collapseMode,
+            });
           });
         }
 
@@ -1879,6 +1926,7 @@
               [type + "_collapse"]: configState.collapseMode,
               [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
               [type + "_parent"]: configState.isParentView,
+              [type + "_sort"]: configState.hierarchySort,
             });
           };
         if (expandAllBtn)
@@ -1891,6 +1939,7 @@
               [type + "_collapse"]: configState.collapseMode,
               [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
               [type + "_parent"]: configState.isParentView,
+              [type + "_sort"]: configState.hierarchySort,
             });
           };
 
@@ -1916,6 +1965,7 @@
               [type + "_collapse"]: configState.collapseMode,
               [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
               [type + "_parent"]: configState.isParentView,
+              [type + "_sort"]: configState.hierarchySort,
             });
           }
 
