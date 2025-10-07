@@ -1368,6 +1368,18 @@
         }
         function getNodeComparator(option) {
           const opt = option || "description";
+          if (opt === "children-desc" || opt === "children-asc") {
+            const asc = opt.endsWith("asc");
+            return (a, b) => {
+              const aPct = typeof a.descendantsPct === "number" ? a.descendantsPct : -1;
+              const bPct = typeof b.descendantsPct === "number" ? b.descendantsPct : -1;
+              if (Math.abs(aPct - bPct) > 1e-9) return asc ? aPct - bPct : bPct - aPct;
+              const aTotal = a.descendantsTotal || 0;
+              const bTotal = b.descendantsTotal || 0;
+              if (aTotal !== bTotal) return asc ? aTotal - bTotal : bTotal - aTotal;
+              return compareByDescription(a, b);
+            };
+          }
           if (opt === "usage-desc" || opt === "usage-asc") {
             const asc = opt.endsWith("asc");
             return (a, b) => {
@@ -1636,7 +1648,9 @@
           <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;">
             <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
-            <span style="width:170px;margin-left:12px;text-align:right;">% of child terms</span>
+            <span style="width:170px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
+              <button type="button" id="${type}-children-sort" class="hierarchy-sort-button" title="Toggle sibling sort by % of child terms">% of child terms</button>
+            </span>
             <span style="width:70px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
               <button type="button" id="${type}-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
             </span>
@@ -1656,13 +1670,16 @@
 
         hierarchyWrapper.innerHTML = hierarchyHtml;
 
+        const childrenSortBtn = document.getElementById(`${type}-children-sort`);
         const usageSortBtn = document.getElementById(`${type}-usage-sort`);
         const totalSortBtn = document.getElementById(`${type}-total-usage-sort`);
+        const childrenBaseLabel = "% of child terms";
         const usageBaseLabel = "Usage";
         const totalBaseLabel = "Usage (including descendants)";
 
         function cycleSortOption(current, column) {
           const sequences = {
+            children: ["children-desc", "children-asc", "description"],
             usage: ["usage-desc", "usage-asc", "description"],
             total: ["total-desc", "total-asc", "description"],
           };
@@ -1675,6 +1692,14 @@
 
         function updateSortControls() {
           const current = CONFIG[type].hierarchySort || "description";
+          if (childrenSortBtn) {
+            let label = childrenBaseLabel;
+            if (current === "children-desc") label += " ↓";
+            else if (current === "children-asc") label += " ↑";
+            else label += " ↕";
+            childrenSortBtn.textContent = label;
+            childrenSortBtn.classList.toggle("active", current.startsWith("children"));
+          }
           if (usageSortBtn) {
             let label = usageBaseLabel;
             if (current === "usage-desc") label += " ↓";
@@ -1693,6 +1718,14 @@
           }
         }
 
+        if (childrenSortBtn) {
+          childrenSortBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            const current = CONFIG[type].hierarchySort || "description";
+            CONFIG[type].hierarchySort = cycleSortOption(current, "children");
+            renderHierarchy(type, data);
+          });
+        }
         if (usageSortBtn) {
           usageSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
