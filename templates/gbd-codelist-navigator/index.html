@@ -236,11 +236,32 @@
         color: #777;
       }
       .hierarchy-stats {
-        color: #666;
+        color: #000;
         font-size: 0.8rem;
         white-space: nowrap;
         flex-shrink: 0;
         width: 50vw;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hierarchy-stats-text {
+        width: 90px;
+      }
+      .hierarchy-children-coverage {
+        width: 170px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .hierarchy-children-coverage.empty {
+        color: #888;
+        font-style: italic;
+      }
+      .usage-pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 2px 6px;
+        font-variant-numeric: tabular-nums;
       }
       .hierarchy-sort-button {
         background: none;
@@ -1197,6 +1218,7 @@
 
         const usageCache = new Map();
         const totalUsageCache = new Map();
+        const descendantStatsCache = new Map();
         function getUsageValue(code) {
           if (usageCache.has(code)) return usageCache.get(code);
           const raw = getUsage(code);
@@ -1223,6 +1245,30 @@
           totalUsageCache.set(code, total);
           return total;
         }
+        function getDescendantStats(code) {
+          if (descendantStatsCache.has(code)) return descendantStatsCache.get(code);
+          let descSet;
+          try {
+            descSet = getDescendants(code) || new Set();
+          } catch (e) {
+            descSet = new Set();
+          }
+          let total = 0;
+          let covered = 0;
+          if (descSet && descSet.size > 0) {
+            for (const d of descSet) {
+              if (window.snomedMap && window.snomedMap[d]) total++;
+              if (codelistSnSet.has(d)) covered++;
+            }
+          }
+          const stats = {
+            covered,
+            total,
+            pct: total === 0 ? null : (covered / total) * 100,
+          };
+          descendantStatsCache.set(code, stats);
+          return stats;
+        }
 
         // Create result rows with statistics for codelist codes
         const codelistRows = [];
@@ -1235,6 +1281,7 @@
           const desc = getDescription(s);
           const usage = getUsageValue(s);
           const totalUsage = getTotalUsageValue(s);
+          const descStats = getDescendantStats(s);
           codelistRows.push({
             snomed: s,
             snomed_desc: desc,
@@ -1244,6 +1291,9 @@
             mappedIcds: mappedNorm,
             usage,
             totalUsage,
+            descendantsInCodelist: descStats.covered,
+            descendantsTotal: descStats.total,
+            descendantsPct: descStats.pct,
             inCodelist: true,
           });
         }
@@ -1358,6 +1408,7 @@
             baseData = { ...match };
           } else {
             const desc = getDescription(code) || code; // fallback to code if no description
+            const descStats = getDescendantStats(code);
             baseData = {
               snomed: code,
               snomed_desc: desc,
@@ -1366,6 +1417,9 @@
               pct: 0,
               usage: getUsageValue(code),
               totalUsage: getTotalUsageValue(code),
+              descendantsInCodelist: descStats.covered,
+              descendantsTotal: descStats.total,
+              descendantsPct: descStats.pct,
               inCodelist: false,
             };
           }
@@ -1376,6 +1430,14 @@
             typeof baseData.totalUsage === "number"
               ? baseData.totalUsage
               : getTotalUsageValue(code);
+          const descStats =
+            typeof baseData.descendantsPct === "number" || baseData.descendantsTotal === 0
+              ? {
+                  covered: baseData.descendantsInCodelist || 0,
+                  total: baseData.descendantsTotal || 0,
+                  pct: baseData.descendantsPct,
+                }
+              : getDescendantStats(code);
 
           // Get ALL direct children of this code
           let allChildren = [];
@@ -1403,6 +1465,9 @@
             ...baseData,
             usage: usageVal,
             totalUsage,
+            descendantsInCodelist: descStats.covered,
+            descendantsTotal: descStats.total,
+            descendantsPct: descStats.pct,
             level,
             children: childNodes,
             hasChildren: childNodes.length > 0,
@@ -1488,6 +1553,21 @@
           const totalTextColor = totalAlpha > 0.75 ? "#fff" : "#000";
           const totalUsageHtml = `<span class="usage-pill" style="margin-left: 20px;background:${totalBg};color:${totalTextColor};width: 70px; text-align: right;">${totalUsage.toLocaleString()}</span>`;
 
+          const descTotal = node.descendantsTotal || 0;
+          const descCovered = node.descendantsInCodelist || 0;
+          const hasDescPct =
+            typeof node.descendantsPct === "number" && Number.isFinite(node.descendantsPct);
+          let childCoverageHtml;
+          if (descTotal === 0 || !hasDescPct) {
+            childCoverageHtml = `<span class="hierarchy-children-coverage empty">no children</span>`;
+          } else {
+            const pctText = node.descendantsPct.toFixed(1);
+            const coverageText = `${descCovered}/${descTotal} (${pctText}%)`;
+            childCoverageHtml = `<span class="hierarchy-children-coverage">${escapeHtml(
+              coverageText
+            )}</span>`;
+          }
+
           const connectors = buildConnectors(node.level, isLast, ancestorConnectors);
           const toggleIcon = node.hasChildren ? (node.isCollapsed ? "▶&nbsp;" : "▼&nbsp;") : "";
 
@@ -1508,8 +1588,9 @@
               <div class="hierarchy-content">
                 <span class="${snomedClass}">${escapeHtml(node.snomed)}</span>
                 <span class="${descClass}">${escapeHtml(node.snomed_desc || "")}</span>
-                <span class="hierarchy-stats" style="display:flex">
-                  <span class="hierarchy-stats-text" style="width:90px">${escapeHtml(stats)}</span>
+                <span class="hierarchy-stats">
+                  <span class="hierarchy-stats-text">${escapeHtml(stats)}</span>
+                  ${childCoverageHtml}
                   ${usageHtml}
                   ${totalUsageHtml}
                 </span>
@@ -1555,6 +1636,7 @@
           <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;">
             <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
+            <span style="width:170px;text-align:right;">% of child terms</span>
             <span style="width:70px;display:flex;justify-content:flex-end;align-items:center;">
               <button type="button" id="${type}-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
             </span>
@@ -1595,17 +1677,15 @@
           const current = CONFIG[type].hierarchySort || "description";
           if (usageSortBtn) {
             let label = usageBaseLabel;
-            if (current === "usage-desc") label += " ↓";
-            else if (current === "usage-asc") label += " ↑";
-            else label += " ↕";
+            if (current === "usage-desc") label += " v";
+            else if (current === "usage-asc") label += " ^";
             usageSortBtn.textContent = label;
             usageSortBtn.classList.toggle("active", current.startsWith("usage"));
           }
           if (totalSortBtn) {
             let label = totalBaseLabel;
-            if (current === "total-desc") label += " ↓";
-            else if (current === "total-asc") label += " ↑";
-            else label += " ↕";
+            if (current === "total-desc") label += " v";
+            else if (current === "total-asc") label += " ^";
             totalSortBtn.textContent = label;
             totalSortBtn.classList.toggle("active", current.startsWith("total"));
           }
