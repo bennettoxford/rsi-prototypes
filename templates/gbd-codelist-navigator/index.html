@@ -120,8 +120,7 @@
 
       #cause-table-wrapper,
       #rei-table-wrapper,
-      #cause-hierarchy-wrapper,
-      #rei-hierarchy-wrapper {
+      .hierarchy-wrapper {
         max-height: 55vh;
         overflow: auto;
         border: 1px solid var(--pico-muted-border-color);
@@ -171,8 +170,7 @@
       }
 
       /* Hierarchy view styles */
-      #cause-hierarchy-wrapper,
-      #rei-hierarchy-wrapper {
+      .hierarchy-wrapper {
         background: white;
         font-size: 0.85rem;
       }
@@ -244,8 +242,27 @@
         flex-shrink: 0;
         width: 50vw;
       }
-      .hierarchy-wrapper {
+      .hierarchy-sort-button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+      .hierarchy-sort-button:focus {
+        outline: 1px dotted #333;
+        outline-offset: 2px;
+      }
+      .hierarchy-sort-button.active {
+        text-decoration: underline;
+        font-weight: 600;
+      }
+      .hierarchy-toolbar {
         margin-left: 0.75rem;
+      }
+      .hierarchy-tree {
+        padding-left: 0.75rem;
       }
     </style>
   </head>
@@ -519,6 +536,7 @@
           currentData: null,
           isHierarchyView: false,
           isParentView: false,
+          hierarchySort: "description",
         },
         rei: {
           loaded: false,
@@ -539,6 +557,7 @@
           currentData: null,
           isHierarchyView: false,
           isParentView: false,
+          hierarchySort: "description",
         },
       };
 
@@ -1139,6 +1158,7 @@
         console.log(`[renderHierarchy] Starting hierarchy render for ${type}`);
         const { hierarchyWrapper, bundleSelect, summary, codelist, showCodes, stackedMeter } =
           CONFIG[type].elements;
+        const sortOption = CONFIG[type].hierarchySort || "description";
 
         // Get the filtered rows based on bundle selection
         const selectedBundle = bundleSelect.value;
@@ -1175,6 +1195,35 @@
 
         const codelistSnList = Array.from(codelistSnSet);
 
+        const usageCache = new Map();
+        const totalUsageCache = new Map();
+        function getUsageValue(code) {
+          if (usageCache.has(code)) return usageCache.get(code);
+          const raw = getUsage(code);
+          let val = 0;
+          if (raw != null && raw !== "<5") {
+            const num = Number(raw);
+            val = Number.isFinite(num) ? num : 0;
+          }
+          usageCache.set(code, val);
+          return val;
+        }
+        function getTotalUsageValue(code) {
+          if (totalUsageCache.has(code)) return totalUsageCache.get(code);
+          let total = getUsageValue(code);
+          let descendants;
+          try {
+            descendants = getDescendants(code) || new Set();
+          } catch (e) {
+            descendants = new Set();
+          }
+          for (const d of descendants) {
+            total += getUsageValue(d);
+          }
+          totalUsageCache.set(code, total);
+          return total;
+        }
+
         // Create result rows with statistics for codelist codes
         const codelistRows = [];
         for (const s of codelistSnList) {
@@ -1184,8 +1233,8 @@
           const x = mappedNorm.reduce((a, c) => a + (icdSet.has(c) ? 1 : 0), 0);
           const pct = y === 0 ? 0 : (x / y) * 100;
           const desc = getDescription(s);
-          const usageRaw = getUsage(s);
-          const usage = usageRaw && usageRaw !== "<5" ? usageRaw : 0;
+          const usage = getUsageValue(s);
+          const totalUsage = getTotalUsageValue(s);
           codelistRows.push({
             snomed: s,
             snomed_desc: desc,
@@ -1194,6 +1243,7 @@
             pct,
             mappedIcds: mappedNorm,
             usage,
+            totalUsage,
             inCodelist: true,
           });
         }
@@ -1260,6 +1310,34 @@
         console.log(
           `[renderHierarchy] Found ${originalRootCount} original roots, ${newRootCount} roots after adding parents`
         );
+
+        function compareByDescription(a, b) {
+          const descA = a.snomed_desc || a.snomed;
+          const descB = b.snomed_desc || b.snomed;
+          return descA.localeCompare(descB);
+        }
+        function getNodeComparator(option) {
+          const opt = option || "description";
+          if (opt === "usage-desc" || opt === "usage-asc") {
+            const asc = opt.endsWith("asc");
+            return (a, b) => {
+              const diff = (a.usage || 0) - (b.usage || 0);
+              if (Math.abs(diff) > 1e-9) return asc ? diff : -diff;
+              return compareByDescription(a, b);
+            };
+          }
+          if (opt === "total-desc" || opt === "total-asc") {
+            const asc = opt.endsWith("asc");
+            return (a, b) => {
+              const diff = (a.totalUsage || 0) - (b.totalUsage || 0);
+              if (Math.abs(diff) > 1e-9) return asc ? diff : -diff;
+              return compareByDescription(a, b);
+            };
+          }
+          return compareByDescription;
+        }
+        const nodeComparator = getNodeComparator(sortOption);
+
         // Build hierarchy tree structure
         function buildTreeNode(code, isInCodelist = true, level = 0, parentPath = []) {
           // Prevent infinite recursion and excessive depth
@@ -1270,28 +1348,34 @@
           const currentPath = [...parentPath, code];
           const pathKey = `${type}|${currentPath.join("|")}`;
 
-          // Get data for this node
-          let nodeData;
+          let baseData;
           if (isInCodelist) {
-            nodeData = codelistRows.find((r) => r.snomed === code);
+            const match = codelistRows.find((r) => r.snomed === code);
+            if (!match) {
+              console.warn(`No data found for codelist code: ${code}`);
+              return null;
+            }
+            baseData = { ...match };
           } else {
             const desc = getDescription(code) || code; // fallback to code if no description
-            nodeData = {
+            baseData = {
               snomed: code,
               snomed_desc: desc,
               x: 0,
               y: 0,
               pct: 0,
-              usage: 0,
+              usage: getUsageValue(code),
+              totalUsage: getTotalUsageValue(code),
               inCodelist: false,
             };
           }
 
-          // Always create nodeData for valid SNOMED codes
-          if (!nodeData && isInCodelist) {
-            console.warn(`No data found for codelist code: ${code}`);
-            return null;
-          }
+          const usageVal =
+            typeof baseData.usage === "number" ? baseData.usage : getUsageValue(code);
+          const totalUsage =
+            typeof baseData.totalUsage === "number"
+              ? baseData.totalUsage
+              : getTotalUsageValue(code);
 
           // Get ALL direct children of this code
           let allChildren = [];
@@ -1313,15 +1397,12 @@
             }
           }
 
-          // Sort children by description
-          childNodes.sort((a, b) => {
-            const descA = a.snomed_desc || a.snomed;
-            const descB = b.snomed_desc || b.snomed;
-            return descA.localeCompare(descB);
-          });
+          childNodes.sort(nodeComparator);
 
           return {
-            ...nodeData,
+            ...baseData,
+            usage: usageVal,
+            totalUsage,
             level,
             children: childNodes,
             hasChildren: childNodes.length > 0,
@@ -1338,12 +1419,6 @@
 
         // Build trees for all root nodes
         const trees = [];
-        rootNodes.sort((a, b) => {
-          const descA = getDescription(a) || a;
-          const descB = getDescription(b) || b;
-          return descA.localeCompare(descB);
-        });
-
         for (const root of rootNodes) {
           const tree = buildTreeNode(root, rootAdditions.indexOf(root) < 0, 0);
           if (tree) {
@@ -1355,21 +1430,25 @@
           }
         }
 
+        trees.sort(nodeComparator);
+
         console.log(`[renderHierarchy] Built ${trees.length} trees total`);
 
-        // compute max usage for heatmap scaling (avoid zero)
-        const maxUsage = codelistRows.reduce((m, r) => Math.max(m, r.usage || 0), 0) || 1;
-        // compute max total usage (node + descendants) for second pill
-        const maxTotalUsage =
-          codelistRows.reduce((m, r) => {
-            let total = r.usage || 0;
-            const dset = getDescendants(r.snomed) || new Set();
-            for (const d of dset) {
-              const u = getUsage(d);
-              if (u && u !== "<5") total += u;
-            }
-            return Math.max(m, total);
-          }, 0) || 1;
+        function visitTree(node, cb) {
+          cb(node);
+          for (const child of node.children) visitTree(child, cb);
+        }
+        let maxUsage = 0;
+        let maxTotalUsage = 0;
+        for (const tree of trees) {
+          visitTree(tree, (node) => {
+            if (typeof node.usage === "number" && node.usage > maxUsage) maxUsage = node.usage;
+            if (typeof node.totalUsage === "number" && node.totalUsage > maxTotalUsage)
+              maxTotalUsage = node.totalUsage;
+          });
+        }
+        if (!maxUsage) maxUsage = 1;
+        if (!maxTotalUsage) maxTotalUsage = 1;
 
         // Render tree as HTML
         function escapeHtml(s) {
@@ -1402,13 +1481,7 @@
           const textColor = alpha > 0.75 ? "#fff" : "#000";
           const usageHtml = `<span class="usage-pill" style="background:${bg};color:${textColor};width: 70px; text-align: right;">${usageVal.toLocaleString()}</span>`;
 
-          // total usage including descendants
-          let totalUsage = usageVal;
-          const descSet = getDescendants(node.snomed) || new Set();
-          for (const d of descSet) {
-            const u = getUsage(d);
-            if (u && u !== "<5") totalUsage += u;
-          }
+          const totalUsage = node.totalUsage || 0;
           const totalRatio = totalUsage / maxTotalUsage;
           const totalAlpha = totalUsage > 0 ? Math.min(0.95, 0.15 + 0.8 * totalRatio) : 0;
           const totalBg = totalUsage > 0 ? `rgba(30,144,255,${totalAlpha})` : "transparent";
@@ -1479,25 +1552,83 @@
         `;
 
         const headerRow = `
-          <div style="display:flex;line-height: 30px;background: #eee;font-weight: bold;">
-            <span style="width:50vw">SNOMED code</span>
+          <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;">
+            <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
-            <span style="width:70px">Usage</span>
-            <span>Usage (including descendants)</span>
+            <span style="width:70px;display:flex;justify-content:flex-end;align-items:center;">
+              <button type="button" id="${type}-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
+            </span>
+            <span style="flex:1;display:flex;align-items:center;padding-left:20px;">
+              <button type="button" id="${type}-total-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage including descendants">Usage (including descendants)</button>
+            </span>
           </div>`;
 
+        const treeHtml = `<div class="hierarchy-tree">${trees
+          .map((tree, index) => {
+            const isLast = index === trees.length - 1;
+            return renderTreeNode(tree, isLast);
+          })
+          .join("")}</div>`;
         // Render all trees
-        const hierarchyHtml =
-          hierarchyToolBar +
-          headerRow +
-          trees
-            .map((tree, index) => {
-              const isLast = index === trees.length - 1;
-              return renderTreeNode(tree, isLast);
-            })
-            .join("");
+        const hierarchyHtml = hierarchyToolBar + headerRow + treeHtml;
 
         hierarchyWrapper.innerHTML = hierarchyHtml;
+
+        const usageSortBtn = document.getElementById(`${type}-usage-sort`);
+        const totalSortBtn = document.getElementById(`${type}-total-usage-sort`);
+        const usageBaseLabel = "Usage";
+        const totalBaseLabel = "Usage (including descendants)";
+
+        function cycleSortOption(current, column) {
+          const sequences = {
+            usage: ["usage-desc", "usage-asc", "description"],
+            total: ["total-desc", "total-asc", "description"],
+          };
+          const order = sequences[column];
+          if (!order) return "description";
+          const idx = order.indexOf(current);
+          if (idx === -1) return order[0];
+          return order[(idx + 1) % order.length];
+        }
+
+        function updateSortControls() {
+          const current = CONFIG[type].hierarchySort || "description";
+          if (usageSortBtn) {
+            let label = usageBaseLabel;
+            if (current === "usage-desc") label += " ↓";
+            else if (current === "usage-asc") label += " ↑";
+            else label += " ↕";
+            usageSortBtn.textContent = label;
+            usageSortBtn.classList.toggle("active", current.startsWith("usage"));
+          }
+          if (totalSortBtn) {
+            let label = totalBaseLabel;
+            if (current === "total-desc") label += " ↓";
+            else if (current === "total-asc") label += " ↑";
+            else label += " ↕";
+            totalSortBtn.textContent = label;
+            totalSortBtn.classList.toggle("active", current.startsWith("total"));
+          }
+        }
+
+        if (usageSortBtn) {
+          usageSortBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            const current = CONFIG[type].hierarchySort || "description";
+            CONFIG[type].hierarchySort = cycleSortOption(current, "usage");
+            renderHierarchy(type, data);
+          });
+        }
+        if (totalSortBtn) {
+          totalSortBtn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            const current = CONFIG[type].hierarchySort || "description";
+            CONFIG[type].hierarchySort = cycleSortOption(current, "total");
+            renderHierarchy(type, data);
+          });
+        }
+
+        updateSortControls();
 
         // Wire collapse-all / expand-all buttons (operate in-place)
         const collapseAllBtn = document.getElementById(`${type}-collapse-all`);
