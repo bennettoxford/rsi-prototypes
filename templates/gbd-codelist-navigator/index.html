@@ -466,52 +466,124 @@
       function getParams() {
         return new URLSearchParams(window.location.search);
       }
+      let currentVariant = "both";
+
+      function normalizeView(value, fallback = "hierarchy") {
+        return value === "table" || value === "hierarchy" ? value : fallback;
+      }
+      function parseBool(value, defaultValue = false) {
+        if (value == null) return defaultValue;
+        return value === "1" || value === "true";
+      }
+      function normalizeCollapse(value) {
+        return value === "collapsed" || value === "expanded" ? value : "none";
+      }
+
       function currentState() {
         const p = getParams();
+        const variant = p.get("variant") || "both";
         return {
           tab: p.get("tab") || "causes",
           cause_id: p.get("cause_id") || null,
           cause_bundle: p.get("cause_bundle") || null,
           rei_id: p.get("rei_id") || null,
           rei_bundle: p.get("rei_bundle") || null,
+          variant,
+          cause_view: normalizeView(p.get("cause_view")),
+          rei_view: normalizeView(p.get("rei_view")),
+          cause_parent: parseBool(p.get("cause_parent")),
+          rei_parent: parseBool(p.get("rei_parent")),
+          cause_collapse: normalizeCollapse(p.get("cause_collapse")),
+          rei_collapse: normalizeCollapse(p.get("rei_collapse")),
         };
       }
       function updateURL(partial, push = true) {
         const st = { ...currentState(), ...partial };
         const params = new URLSearchParams();
         params.set("tab", st.tab);
+        params.set("variant", st.variant || "both");
         if (st.cause_id) params.set("cause_id", st.cause_id);
-        else params.delete("cause_id");
         if (st.cause_bundle) params.set("cause_bundle", st.cause_bundle);
-        else params.delete("cause_bundle");
         if (st.rei_id) params.set("rei_id", st.rei_id);
-        else params.delete("rei_id");
         if (st.rei_bundle) params.set("rei_bundle", st.rei_bundle);
-        else params.delete("rei_bundle");
+        params.set("cause_view", normalizeView(st.cause_view));
+        params.set("rei_view", normalizeView(st.rei_view));
+        if (st.cause_parent) params.set("cause_parent", "1");
+        else params.delete("cause_parent");
+        if (st.rei_parent) params.set("rei_parent", "1");
+        else params.delete("rei_parent");
+        const causeCollapse = normalizeCollapse(st.cause_collapse);
+        if (causeCollapse !== "none") params.set("cause_collapse", causeCollapse);
+        else params.delete("cause_collapse");
+        const reiCollapse = normalizeCollapse(st.rei_collapse);
+        if (reiCollapse !== "none") params.set("rei_collapse", reiCollapse);
+        else params.delete("rei_collapse");
         const newUrl = window.location.pathname + "?" + params.toString();
         if (push) history.pushState(st, "", newUrl);
         else history.replaceState(st, "", newUrl);
       }
       function applyStateFromURL() {
         const st = currentState();
+        const desiredVariant = st.variant || "both";
+        const variantInput = document.querySelector(
+          `input[name="map-variant"][value="${desiredVariant}"]`
+        );
+        if (variantInput) {
+          variantInput.checked = true;
+          currentVariant = desiredVariant;
+        } else {
+          const fallback = document.querySelector('input[name="map-variant"]:checked');
+          currentVariant = fallback ? fallback.value : "both";
+          st.variant = currentVariant;
+        }
+        CONFIG.cause.isHierarchyView = st.cause_view === "hierarchy";
+        CONFIG.rei.isHierarchyView = st.rei_view === "hierarchy";
+        CONFIG.cause.isParentView = !!st.cause_parent;
+        CONFIG.rei.isParentView = !!st.rei_parent;
+        CONFIG.cause.collapseMode = st.cause_collapse || "none";
+        CONFIG.rei.collapseMode = st.rei_collapse || "none";
         if (st.tab === "rei") showTab("rei", true);
         else showTab("causes", true);
         return st;
       }
       window.addEventListener("popstate", () => {
         const st = currentState();
-        // Switch tab first without pushing history
+
+        CONFIG.cause.isHierarchyView = st.cause_view === "hierarchy";
+        CONFIG.rei.isHierarchyView = st.rei_view === "hierarchy";
+        CONFIG.cause.isParentView = !!st.cause_parent;
+        CONFIG.rei.isParentView = !!st.rei_parent;
+        CONFIG.cause.collapseMode = st.cause_collapse || "none";
+        CONFIG.rei.collapseMode = st.rei_collapse || "none";
+
+        if (st.variant && st.variant !== currentVariant) {
+          setVariant(st.variant, { pushHistory: false, syncURL: false });
+        } else {
+          const radioValue = st.variant || "both";
+          const radio = document.querySelector(`input[name="map-variant"][value="${radioValue}"]`);
+          if (radio) radio.checked = true;
+        }
+
         if (st.tab === "rei") showTab("rei", true);
         else showTab("causes", true);
-        // Update dropdown selections BEFORE loading data (options should already exist)
-        if (st.tab === "causes" && st.cause_id) {
+
+        let causeReloaded = false;
+        let reiReloaded = false;
+
+        if (st.cause_id && CONFIG.cause.elements.select) {
           CONFIG.cause.elements.select.value = String(st.cause_id);
           load("cause", st.cause_id, true, st.cause_bundle);
+          causeReloaded = true;
         }
-        if (st.tab === "rei" && st.rei_id) {
+        if (st.rei_id && CONFIG.rei.elements.select) {
           CONFIG.rei.elements.select.value = String(st.rei_id);
           load("rei", st.rei_id, true, st.rei_bundle);
+          reiReloaded = true;
         }
+
+        if (!causeReloaded && CONFIG.cause.currentData)
+          renderRows("cause", CONFIG.cause.currentData);
+        if (!reiReloaded && CONFIG.rei.currentData) renderRows("rei", CONFIG.rei.currentData);
       });
 
       const tabCauses = document.getElementById("tab-causes");
@@ -558,6 +630,8 @@
           isHierarchyView: true,
           isParentView: false,
           hierarchySort: "description",
+          nodeClickHandler: null,
+          collapseMode: "none",
         },
         rei: {
           loaded: false,
@@ -579,6 +653,8 @@
           isHierarchyView: true,
           isParentView: false,
           hierarchySort: "description",
+          nodeClickHandler: null,
+          collapseMode: "none",
         },
       };
 
@@ -689,9 +765,6 @@
         debounce(() => adjustTableHeights(), 150)
       );
 
-      // Will be filled during initial pre-load
-      let currentVariant = document.querySelector('input[name="map-variant"]:checked').value;
-
       function populateSelectors() {
         for (const type of ["cause", "rei"]) {
           const items = Object.entries(window[`${type}s`])
@@ -731,14 +804,19 @@
             load(type, CONFIG[type].elements.select.value)
           );
           CONFIG[type].elements.bundleSelect.addEventListener("change", () => {
-            CONFIG[type].isParentView = false; // reset parent view on bundle change
+            CONFIG[type].isParentView = false;
+            CONFIG[type].collapseMode = "none";
             renderRows(type, CONFIG[type].currentData);
             updateURL({
+              variant: currentVariant,
               [type + "_id"]: CONFIG[type].elements.select.value,
               [type + "_bundle"]:
                 CONFIG[type].elements.bundleSelect.value === "__ALL__"
                   ? ""
                   : CONFIG[type].elements.bundleSelect.value,
+              [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: CONFIG[type].isParentView,
+              [type + "_collapse"]: CONFIG[type].collapseMode,
             });
           });
 
@@ -751,6 +829,12 @@
             CONFIG[type].isHierarchyView = !CONFIG[type].isHierarchyView;
             console.log(`[toggle] New isHierarchyView: ${CONFIG[type].isHierarchyView}`);
             renderRows(type, CONFIG[type].currentData);
+            updateURL({
+              variant: currentVariant,
+              [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: CONFIG[type].isParentView,
+              [type + "_collapse"]: CONFIG[type].collapseMode,
+            });
           });
 
           // Add parent group event listener
@@ -761,6 +845,12 @@
               CONFIG[type].isParentView = !CONFIG[type].isParentView;
               console.log(`[parent] New isParentView: ${CONFIG[type].isParentView}`);
               renderRows(type, CONFIG[type].currentData);
+              updateURL({
+                variant: currentVariant,
+                [type + "_parent"]: CONFIG[type].isParentView,
+                [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
+                [type + "_collapse"]: CONFIG[type].collapseMode,
+              });
             }
           });
         }
@@ -773,6 +863,15 @@
         const data = window[`${type}s`][id];
 
         CONFIG[type].currentData = data;
+        if (!fromPop) {
+          CONFIG[type].isParentView = false;
+          CONFIG[type].collapseMode = "none";
+          if (window.hierarchyCollapsedState && window.hierarchyCollapsedState[type]) {
+            window.hierarchyCollapsedState[type] = {};
+          }
+        } else if (!CONFIG[type].collapseMode) {
+          CONFIG[type].collapseMode = "none";
+        }
         const bundleKeys =
           Object.keys(data.bundles).map((b) => ({
             bundle_id: b,
@@ -805,9 +904,13 @@
         renderRows(type, data);
         if (!fromPop) {
           updateURL({
+            variant: currentVariant,
             [type + "_id"]: id,
             [type + "_bundle"]:
               bundleSelect.value && bundleSelect.value !== "__ALL__" ? bundleSelect.value : "",
+            [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
+            [type + "_parent"]: CONFIG[type].isParentView,
+            [type + "_collapse"]: CONFIG[type].collapseMode,
           });
         }
       }
@@ -1177,9 +1280,10 @@
 
       function renderHierarchy(type, data) {
         console.log(`[renderHierarchy] Starting hierarchy render for ${type}`);
+        const configState = CONFIG[type];
         const { hierarchyWrapper, bundleSelect, summary, codelist, showCodes, stackedMeter } =
-          CONFIG[type].elements;
-        const sortOption = CONFIG[type].hierarchySort || "description";
+          configState.elements;
+        const sortOption = configState.hierarchySort || "description";
 
         // Get the filtered rows based on bundle selection
         const selectedBundle = bundleSelect.value;
@@ -1353,7 +1457,7 @@
           window.hierarchyCollapsedState[type] = {};
         }
         let newRoots = findRootNodes(Object.keys(additionalRoots).concat(rootAdditions));
-        if (CONFIG[type].isParentView) {
+        if (configState.isParentView) {
           rootNodes = newRoots;
         }
         const newRootCount = newRoots.length;
@@ -1635,9 +1739,7 @@
             ? `title="None of the parent codes are common"`
             : `title="If any of the root codes are siblings, this collapses them to their immediate parent."`
         }>
-              ${
-                CONFIG[type].isParentView ? "Revert to original" : "Group to potential parent codes"
-              }
+              ${configState.isParentView ? "Revert to original" : "Group to potential parent codes"}
             </button>
             <button id="${type}-collapse-all" class="pure-button" title="Collapse all">Collapse all</button>
             <button id="${type}-expand-all" class="pure-button" title="Expand all">Expand all</button>
@@ -1691,7 +1793,7 @@
         }
 
         function updateSortControls() {
-          const current = CONFIG[type].hierarchySort || "description";
+          const current = configState.hierarchySort || "description";
           if (childrenSortBtn) {
             let label = childrenBaseLabel;
             if (current === "children-desc") label += " ↓";
@@ -1721,24 +1823,24 @@
         if (childrenSortBtn) {
           childrenSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = CONFIG[type].hierarchySort || "description";
-            CONFIG[type].hierarchySort = cycleSortOption(current, "children");
+            const current = configState.hierarchySort || "description";
+            configState.hierarchySort = cycleSortOption(current, "children");
             renderHierarchy(type, data);
           });
         }
         if (usageSortBtn) {
           usageSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = CONFIG[type].hierarchySort || "description";
-            CONFIG[type].hierarchySort = cycleSortOption(current, "usage");
+            const current = configState.hierarchySort || "description";
+            configState.hierarchySort = cycleSortOption(current, "usage");
             renderHierarchy(type, data);
           });
         }
         if (totalSortBtn) {
           totalSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = CONFIG[type].hierarchySort || "description";
-            CONFIG[type].hierarchySort = cycleSortOption(current, "total");
+            const current = configState.hierarchySort || "description";
+            configState.hierarchySort = cycleSortOption(current, "total");
             renderHierarchy(type, data);
           });
         }
@@ -1762,20 +1864,41 @@
             window.hierarchyCollapsedState[type][key] = collapsed;
           });
         }
+        if (configState.collapseMode === "collapsed") {
+          setAllCollapsed(true);
+        } else if (configState.collapseMode === "expanded") {
+          setAllCollapsed(false);
+        }
         if (collapseAllBtn)
           collapseAllBtn.onclick = (ev) => {
             ev.preventDefault();
             setAllCollapsed(true);
+            configState.collapseMode = "collapsed";
+            updateURL({
+              variant: currentVariant,
+              [type + "_collapse"]: configState.collapseMode,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+            });
           };
         if (expandAllBtn)
           expandAllBtn.onclick = (ev) => {
             ev.preventDefault();
             setAllCollapsed(false);
+            configState.collapseMode = "expanded";
+            updateURL({
+              variant: currentVariant,
+              [type + "_collapse"]: configState.collapseMode,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+            });
           };
 
         // Add click handlers for collapse/expand (remove old listeners first)
-        hierarchyWrapper.removeEventListener("click", window.hierarchyClickHandler);
-        window.hierarchyClickHandler = (e) => {
+        if (configState.nodeClickHandler) {
+          hierarchyWrapper.removeEventListener("click", configState.nodeClickHandler);
+        }
+        const nodeClickHandler = (e) => {
           const node = e.target.closest(".hierarchy-node.has-children");
           if (!node) return;
 
@@ -1786,6 +1909,15 @@
           // Update DOM in-place: toggle class, update state, update toggle icon, show/hide children
           node.classList.toggle("collapsed", newCollapsed);
           window.hierarchyCollapsedState[type][pathKey] = newCollapsed;
+          if (configState.collapseMode !== "none") {
+            configState.collapseMode = "none";
+            updateURL({
+              variant: currentVariant,
+              [type + "_collapse"]: configState.collapseMode,
+              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
+              [type + "_parent"]: configState.isParentView,
+            });
+          }
 
           const toggleEl = node.querySelector(".hierarchy-toggle");
           if (toggleEl) toggleEl.innerHTML = newCollapsed ? "▶&nbsp;" : "▼&nbsp;";
@@ -1795,7 +1927,8 @@
             next.style.display = newCollapsed ? "none" : "";
           }
         };
-        hierarchyWrapper.addEventListener("click", window.hierarchyClickHandler);
+        hierarchyWrapper.addEventListener("click", nodeClickHandler);
+        configState.nodeClickHandler = nodeClickHandler;
 
         // Update summary and other elements (reuse logic from table view)
         const snCount = codelistRows.length;
@@ -1930,9 +2063,15 @@
         return result;
       }
 
-      function setVariant(v) {
+      function setVariant(v, { pushHistory = true, syncURL = true } = {}) {
         currentVariant = v;
-        const maps = window.variantMaps[v];
+        const variantInput = document.querySelector(`input[name="map-variant"][value="${v}"]`);
+        if (variantInput) variantInput.checked = true;
+        const maps = window.variantMaps ? window.variantMaps[v] : null;
+        if (!maps) {
+          console.warn(`[variant] maps missing for ${v}`);
+          return;
+        }
         window.snomedMap = maps.snomedMap; // backward compatibility for renderRows
         window.icdMap = maps.icdMap;
         console.log(`[variant] switched to ${v}`);
@@ -1940,6 +2079,7 @@
         if (CONFIG.rei.currentData) renderRows("rei", CONFIG.rei.currentData);
         // adjust table heights after variant switch
         adjustTableHeights();
+        if (syncURL) updateURL({ variant: v }, pushHistory);
       }
 
       async function initialLoad() {
@@ -1962,7 +2102,8 @@
           precomputeNeededDescendants();
           // Populate selects & set initial variant maps
           populateSelectors();
-          setVariant(currentVariant);
+          const hasVariantParam = getParams().has("variant");
+          setVariant(currentVariant, { pushHistory: false, syncURL: !hasVariantParam });
         } catch (e) {
           console.error(e);
         } finally {
