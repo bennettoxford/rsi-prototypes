@@ -555,7 +555,7 @@
             codelist: document.getElementById("cause-codelist"),
           },
           currentData: null,
-          isHierarchyView: false,
+          isHierarchyView: true,
           isParentView: false,
           hierarchySort: "description",
         },
@@ -576,7 +576,7 @@
             codelist: document.getElementById("rei-codelist"),
           },
           currentData: null,
-          isHierarchyView: false,
+          isHierarchyView: true,
           isParentView: false,
           hierarchySort: "description",
         },
@@ -1636,11 +1636,11 @@
           <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;">
             <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
-            <span style="width:170px;text-align:right;">% of child terms</span>
-            <span style="width:70px;display:flex;justify-content:flex-end;align-items:center;">
+            <span style="width:170px;margin-left:12px;text-align:right;">% of child terms</span>
+            <span style="width:70px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
               <button type="button" id="${type}-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
             </span>
-            <span style="flex:1;display:flex;align-items:center;padding-left:20px;">
+            <span style="flex:1;margin-left:12px;display:flex;align-items:center;padding-left:20px;">
               <button type="button" id="${type}-total-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage including descendants">Usage (including descendants)</button>
             </span>
           </div>`;
@@ -1677,15 +1677,17 @@
           const current = CONFIG[type].hierarchySort || "description";
           if (usageSortBtn) {
             let label = usageBaseLabel;
-            if (current === "usage-desc") label += " v";
-            else if (current === "usage-asc") label += " ^";
+            if (current === "usage-desc") label += " ↓";
+            else if (current === "usage-asc") label += " ↑";
+            else label += " ↕";
             usageSortBtn.textContent = label;
             usageSortBtn.classList.toggle("active", current.startsWith("usage"));
           }
           if (totalSortBtn) {
             let label = totalBaseLabel;
-            if (current === "total-desc") label += " v";
-            else if (current === "total-asc") label += " ^";
+            if (current === "total-desc") label += " ↓";
+            else if (current === "total-asc") label += " ↑";
+            else label += " ↕";
             totalSortBtn.textContent = label;
             totalSortBtn.classList.toggle("active", current.startsWith("total"));
           }
