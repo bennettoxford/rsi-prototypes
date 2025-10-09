@@ -374,15 +374,33 @@
 
               tr.addEventListener("click", () => {
                 const expanded = tr.classList.contains("expanded");
+
+                // Collapse any other expanded group so only one is open at a time
+                const otherExpanded = container.querySelectorAll("tr.expanded");
+                otherExpanded.forEach((o) => {
+                  if (o !== tr) {
+                    o.classList.remove("expanded");
+                    const sym = o.querySelector("td span");
+                    if (sym) sym.textContent = "⮚ ";
+                    const otherIdx = o.id && o.id.startsWith("group-") ? o.id.split("-")[1] : null;
+                    if (otherIdx !== null) {
+                      const otherChildRows = container.querySelectorAll(
+                        `.child-row.group-${otherIdx}`
+                      );
+                      otherChildRows.forEach((cr) => (cr.style.display = "none"));
+                    }
+                  }
+                });
+
+                // Toggle this one
                 tr.classList.toggle("expanded");
-                // Update toggle symbol
                 const toggleSymbol = tr.querySelector("td span");
                 if (toggleSymbol) {
-                  toggleSymbol.textContent = expanded ? "⮚ " : "⮛ ";
+                  toggleSymbol.textContent = tr.classList.contains("expanded") ? "⮚ " : "⮛ ";
                 }
                 const childRows = container.querySelectorAll(`.child-row.group-${idx}`);
                 childRows.forEach((cr) => {
-                  cr.style.display = expanded ? "none" : "table-row";
+                  cr.style.display = tr.classList.contains("expanded") ? "table-row" : "none";
                 });
               });
 
