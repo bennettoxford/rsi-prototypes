@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ehrQL variable explorer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 2rem;
+        color: #111;
+        background-color: #fff;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        margin-bottom: 0.25rem;
+      }
+      p {
+        margin-top: 0.5rem;
+        margin-bottom: 0.25rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        table-layout: fixed;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #d0d7de;
+        text-align: left;
+        vertical-align: top;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-wrap: nowrap;
+        line-height: 20px;
+      }
+      th {
+        background-color: #f6f8fa;
+        font-weight: 600;
+      }
+      .header-cell {
+        color: white;
+      }
+      .expanded .header-cell {
+        color: black;
+      }
+      .expanded {
+        font-weight: 600;
+        background-color: #f6f8fa;
+      }
+      .hash-pill {
+        display: inline-block;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono",
+          monospace;
+        color: #fff;
+      }
+      tr:hover {
+        background-color: #f0f3ff;
+        cursor: pointer;
+      }
+      tr.child-row:hover {
+        background-color: #fff;
+        cursor: default;
+      }
+      a {
+        color: #0969da;
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus {
+        text-decoration: underline;
+      }
+      .status {
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ehrQL variable explorer</h1>
+    <p>Explore commonly used variables in ehrQL.</p>
+    <div style="margin-top: 0.75rem; display: flex; gap: 1rem; align-items: center">
+      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+        <input id="group-toggle" type="checkbox" />
+        <span>Group identical variable names</span>
+      </label>
+      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+        <input id="per-repo-toggle" type="checkbox" />
+        <span>Count each variable once per repository</span>
+      </label>
+    </div>
+    <div id="summary" style="font-size: 0.95rem; color: inherit"></div>
+
+    <div id="status" class="status">Loading variables…</div>
+    <div id="table-container"></div>
+    <script>
+      async function loadVariables() {
+        const statusEl = document.getElementById("status");
+        const container = document.getElementById("table-container");
+
+        try {
+          const response = await fetch("/static/ehrql_variables.json", { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          const payload = await response.json();
+          const rows = [];
+
+          for (const [repository, data] of Object.entries(payload)) {
+            const files = data.files;
+            const sha = data.sha;
+            for (const [filename_path, variables] of Object.entries(files)) {
+              const filename = filename_path.replace(/^.*[\\/]/, ""); // Extract filename from path
+              if (!Array.isArray(variables)) {
+                continue;
+              }
+
+              for (const variable of variables) {
+                if (!Array.isArray(variable) || variable.length === 0) {
+                  continue;
+                }
+
+                const [name, seriesType, lineNumber, qmNodeHash, qmNodeNoCodesHash] = variable;
+                const hasLineNumber = Number.isInteger(lineNumber) && lineNumber > 0;
+                const lineFragment = hasLineNumber ? `#L${lineNumber}` : "";
+                const permalink = `https://github.com/${repository}/blob/${sha}/${filename_path}${lineFragment}`;
+                const repolink = `https://github.com/${repository}/tree/${sha}`;
+
+                rows.push({
+                  variable: name || "",
+                  repository,
+                  filename,
+                  filename_path,
+                  permalink,
+                  repolink,
+                  qmNodeHash: qmNodeHash ?? null,
+                });
+              }
+            }
+          }
+
+          if (rows.length === 0) {
+            statusEl.textContent = "No variables found in the source data.";
+            return;
+          }
+
+          rows.sort((a, b) => {
+            return (
+              a.repository.localeCompare(b.repository) ||
+              a.filename.localeCompare(b.filename) ||
+              a.variable.localeCompare(b.variable)
+            );
+          });
+
+          statusEl.remove();
+
+          // UI elements
+          const groupToggle = document.getElementById("group-toggle");
+          const perRepoToggle = document.getElementById("per-repo-toggle");
+          const summaryEl = document.getElementById("summary");
+
+          // Helper: deterministic string -> hue (0-359)
+          function hashToHue(str) {
+            const s = str === null || str === undefined ? "__null__" : String(str);
+            // FNV-1a 32-bit
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < s.length; i++) {
+              h ^= s.charCodeAt(i);
+              h = Math.imul(h, 16777619) >>> 0;
+            }
+            return h % 360;
+          }
+
+          function createHashPill(hash, hueOverride, label) {
+            const pill = document.createElement("span");
+            pill.className = "hash-pill";
+            const display =
+              label !== undefined
+                ? label
+                : hash === null || hash === undefined
+                ? "(none)"
+                : String(hash).slice(0, 8);
+            pill.textContent = display;
+            const hue = hueOverride !== undefined ? hueOverride : hashToHue(hash);
+            pill.style.backgroundColor = `hsl(${hue} 65% 35%)`;
+            pill.title = hash === null || hash === undefined ? "(none)" : String(hash);
+            return pill;
+          }
+
+          function renderUngrouped(rows) {
+            container.innerHTML = "";
+            const table = document.createElement("table");
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+            const headings = ["Variable", "Repository", "File"];
+
+            headings.forEach((heading) => {
+              const th = document.createElement("th");
+              th.scope = "col";
+              th.textContent = heading;
+              headerRow.appendChild(th);
+            });
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement("tbody");
+
+            // If per-repo toggle is enabled, deduplicate so each (variable, repository) appears once.
+            let displayRows = rows;
+            if (perRepoToggle && perRepoToggle.checked) {
+              const seen = new Set();
+              displayRows = [];
+              for (const row of rows) {
+                const key = `${row.variable}||${row.repository}`;
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  displayRows.push(row);
+                }
+              }
+            }
+
+            displayRows.forEach((row) => {
+              const tr = document.createElement("tr");
+
+              const variableCell = document.createElement("td");
+              variableCell.textContent = row.variable;
+              tr.appendChild(variableCell);
+
+              const repositoryCell = document.createElement("td");
+
+              if (row.repolink) {
+                const link = document.createElement("a");
+                link.href = row.repolink;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent = row.repository.split("/")[1]; // Show only repo name, not owner
+                repositoryCell.appendChild(link);
+              } else {
+                repositoryCell.textContent = row.repository.split("/")[1];
+              }
+              tr.appendChild(repositoryCell);
+
+              const fileCell = document.createElement("td");
+
+              if (row.permalink) {
+                const link = document.createElement("a");
+                link.href = row.permalink;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent = row.filename;
+                fileCell.appendChild(link);
+              } else {
+                fileCell.textContent = row.filename;
+              }
+
+              tr.appendChild(fileCell);
+              tbody.appendChild(tr);
+            });
+
+            table.appendChild(tbody);
+            container.appendChild(table);
+            const distinctNames = new Set(displayRows.map((r) => r.variable)).size;
+            if (perRepoToggle && perRepoToggle.checked) {
+              summaryEl.textContent = `${displayRows.length.toLocaleString()} total occurrences (one per repo) across ${distinctNames.toLocaleString()} distinct variable names`;
+            } else {
+              summaryEl.textContent = `${displayRows.length.toLocaleString()} total occurrences across ${distinctNames.toLocaleString()} distinct variable names`;
+            }
+          }
+
+          function renderGrouped(rows) {
+            container.innerHTML = "";
+
+            // Group by variable name
+            const groups = new Map();
+            for (const r of rows) {
+              const key = r.variable || "";
+              if (!groups.has(key)) groups.set(key, []);
+              groups.get(key).push(r);
+            }
+
+            const groupArray = Array.from(groups.entries()).map(([variable, occurrences]) => {
+              const totalOccurrences = occurrences.length;
+              const numRepos = new Set(occurrences.map((o) => o.repository)).size;
+              // Count frequencies per hash for this group
+              const freqMap = new Map();
+              for (const o of occurrences) {
+                const key = o.qmNodeHash ?? "__null__";
+                freqMap.set(key, (freqMap.get(key) || 0) + 1);
+              }
+
+              // Order distinct hashes by descending frequency (most common first), tie-break by key
+              const distinctHashesList = Array.from(freqMap.keys());
+              distinctHashesList.sort((a, b) => {
+                const fa = freqMap.get(a) || 0;
+                const fb = freqMap.get(b) || 0;
+                if (fb !== fa) return fb - fa;
+                return String(a).localeCompare(String(b));
+              });
+
+              // Assign evenly spaced hues across the distinct hashes list
+              const hashHueMap = new Map();
+              if (distinctHashesList.length === 1) {
+                hashHueMap.set(distinctHashesList[0], hashToHue(distinctHashesList[0]));
+              } else {
+                const n = distinctHashesList.length;
+                for (let i = 0; i < n; i++) {
+                  const hue = Math.round((i * 360) / n);
+                  hashHueMap.set(distinctHashesList[i], hue);
+                }
+              }
+
+              const distinctHashes = distinctHashesList.length;
+
+              // Determine sort count depending on per-repo toggle
+              const sortCount = perRepoToggle.checked ? numRepos : totalOccurrences;
+
+              return {
+                variable,
+                totalOccurrences,
+                numRepos,
+                distinctHashes,
+                sortCount,
+                occurrences,
+                hashHueMap,
+                hashList: distinctHashesList,
+              };
+            });
+
+            // Sort by chosen count desc, then variable asc
+            groupArray.sort((a, b) => {
+              if (b.sortCount !== a.sortCount) return b.sortCount - a.sortCount;
+              return a.variable.localeCompare(b.variable);
+            });
+
+            const table = document.createElement("table");
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+            const headings = [
+              { name: "Variable", width: "200px" },
+              { name: "Total", width: "30px" },
+              { name: "Repos", width: "30px" },
+              { name: "Variants", width: "40px" },
+              { name: "", width: "200px" }, // repo
+              { name: "", width: "200px" }, // variant
+              { name: "", width: "200px" }, // hash
+            ];
+
+            headings.forEach((heading) => {
+              const th = document.createElement("th");
+              th.scope = "col";
+              th.textContent = heading.name;
+              th.style.width = heading.width;
+              headerRow.appendChild(th);
+            });
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            const tbody = document.createElement("tbody");
+
+            // Create rows: each group with a toggle, and optional child rows for each occurrence
+            groupArray.forEach((g, idx) => {
+              const tr = document.createElement("tr");
+              tr.id = `group-${idx}`;
+
+              tr.addEventListener("click", () => {
+                const expanded = tr.classList.contains("expanded");
+                tr.classList.toggle("expanded");
+                // Update toggle symbol
+                const toggleSymbol = tr.querySelector("td span");
+                if (toggleSymbol) {
+                  toggleSymbol.textContent = expanded ? "⮚ " : "⮛ ";
+                }
+                const childRows = container.querySelectorAll(`.child-row.group-${idx}`);
+                childRows.forEach((cr) => {
+                  cr.style.display = expanded ? "none" : "table-row";
+                });
+              });
+
+              const variableCell = document.createElement("td");
+              const toggleSymbol = document.createElement("span");
+              toggleSymbol.style.userSelect = "none";
+              toggleSymbol.style.width = "20px";
+              toggleSymbol.style.display = "inline-block";
+              toggleSymbol.textContent = "⮚ ";
+              const varText = document.createElement("span");
+              varText.textContent = g.variable;
+              variableCell.appendChild(toggleSymbol);
+              variableCell.appendChild(varText);
+              tr.appendChild(variableCell);
+
+              // Total occurrences
+              const totalCell = document.createElement("td");
+              totalCell.textContent = g.totalOccurrences.toLocaleString();
+              tr.appendChild(totalCell);
+
+              // Number of repos
+              const repoCell = document.createElement("td");
+              repoCell.textContent = g.numRepos.toLocaleString();
+              tr.appendChild(repoCell);
+
+              // Distinct hashes
+              const distinctCell = document.createElement("td");
+              distinctCell.textContent = g.distinctHashes.toLocaleString();
+              tr.appendChild(distinctCell);
+
+              const rCell = document.createElement("td");
+              rCell.textContent = "Repository";
+              rCell.classList.add("header-cell");
+              tr.appendChild(rCell);
+              const vCell = document.createElement("td");
+              vCell.textContent = "Variant";
+              vCell.classList.add("header-cell");
+              tr.appendChild(vCell);
+              const hCell = document.createElement("td");
+              hCell.textContent = "Link to line in file";
+              hCell.classList.add("header-cell");
+              tr.appendChild(hCell);
+
+              tbody.appendChild(tr);
+
+              g.occurrences.forEach((occ) => {
+                const ctr = document.createElement("tr");
+                ctr.className = `child-row group-${idx}`;
+                ctr.style.display = "none";
+
+                ctr.appendChild(document.createElement("td")); // empty cell for variable
+                ctr.appendChild(document.createElement("td")); // empty cell for variant
+                ctr.appendChild(document.createElement("td")); // empty cell for total
+                ctr.appendChild(document.createElement("td")); // empty cell for total
+
+                const crepo = document.createElement("td");
+                // show repo short name
+                if (occ.repolink) {
+                  const link = document.createElement("a");
+                  link.href = occ.repolink;
+                  link.target = "_blank";
+                  link.rel = "noopener";
+                  link.textContent = occ.repository.split("/")[1];
+                  crepo.appendChild(link);
+                } else {
+                  crepo.textContent = occ.repository.split("/")[1];
+                }
+                ctr.appendChild(crepo);
+
+                const chash = document.createElement("td");
+                // create pill for qmNodeHash using per-group hue if available
+                const hashKey = occ.qmNodeHash ?? "__null__";
+                const hue =
+                  g.hashHueMap && g.hashHueMap.get(hashKey) !== undefined
+                    ? g.hashHueMap.get(hashKey)
+                    : undefined;
+                // determine variant label (1-based index in the group's hashList)
+                let label;
+                if (g.hashList && g.hashList.length) {
+                  const idxInList = g.hashList.indexOf(hashKey);
+                  if (idxInList >= 0) {
+                    label = `Variant ${idxInList + 1}`;
+                  }
+                }
+                const pill = createHashPill(occ.qmNodeHash, hue, label);
+                chash.appendChild(pill);
+
+                const cfile = document.createElement("td");
+                if (occ.permalink) {
+                  const link = document.createElement("a");
+                  link.href = occ.permalink;
+                  link.target = "_blank";
+                  link.rel = "noopener";
+                  link.textContent = occ.filename;
+                  cfile.appendChild(link);
+                } else {
+                  cfile.textContent = occ.filename;
+                }
+                ctr.appendChild(chash);
+                ctr.appendChild(cfile);
+
+                tbody.appendChild(ctr);
+              });
+            });
+
+            table.appendChild(tbody);
+            container.appendChild(table);
+
+            // Summary
+            if (perRepoToggle.checked) {
+              summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${groupArray.length.toLocaleString()} grouped variable names — counting unique repos per variable`;
+            } else {
+              summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${groupArray.length.toLocaleString()} grouped variable names`;
+            }
+          }
+
+          // Wire up toggle
+          function renderAccordingToToggle() {
+            if (groupToggle.checked) {
+              renderGrouped(rows);
+            } else {
+              renderUngrouped(rows);
+            }
+          }
+
+          groupToggle.addEventListener("change", renderAccordingToToggle);
+          perRepoToggle.addEventListener("change", renderAccordingToToggle);
+
+          // Initial render based on checkbox
+          renderAccordingToToggle();
+        } catch (error) {
+          console.error("Failed to load variables", error);
+          statusEl.textContent = "Unable to load variables. Please try again later.";
+        }
+      }
+
+      loadVariables();
+    </script>
+  </body>
+</html>
