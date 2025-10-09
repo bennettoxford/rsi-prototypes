@@ -196,6 +196,30 @@
             return pill;
           }
 
+          // --- URL state helpers ------------------------------------------------
+          function readStateFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+              group: params.get("group") === "1",
+              perrepo: params.get("perrepo") === "1",
+              expanded: params.get("expanded") || null,
+            };
+          }
+
+          function updateUrlState(push = true, expandedName = null) {
+            const params = new URLSearchParams();
+            if (groupToggle.checked) params.set("group", "1");
+            if (perRepoToggle.checked) params.set("perrepo", "1");
+            if (expandedName) params.set("expanded", expandedName);
+            const newUrl =
+              window.location.pathname + (params.toString() ? "?" + params.toString() : "");
+            if (push) {
+              history.pushState({}, "", newUrl);
+            } else {
+              history.replaceState({}, "", newUrl);
+            }
+          }
+
           function renderUngrouped(rows) {
             container.innerHTML = "";
             const table = document.createElement("table");
@@ -277,7 +301,7 @@
             }
           }
 
-          function renderGrouped(rows) {
+          function renderGrouped(rows, expandedVariable = null) {
             container.innerHTML = "";
 
             // Group by variable name
@@ -396,12 +420,16 @@
                 tr.classList.toggle("expanded");
                 const toggleSymbol = tr.querySelector("td span");
                 if (toggleSymbol) {
-                  toggleSymbol.textContent = tr.classList.contains("expanded") ? "⮚ " : "⮛ ";
+                  toggleSymbol.textContent = tr.classList.contains("expanded") ? "⮛ " : "⮚ ";
                 }
                 const childRows = container.querySelectorAll(`.child-row.group-${idx}`);
                 childRows.forEach((cr) => {
                   cr.style.display = tr.classList.contains("expanded") ? "table-row" : "none";
                 });
+
+                // Update URL state with the variable name if expanded
+                const varName = g.variable || null;
+                updateUrlState(true, tr.classList.contains("expanded") ? varName : null);
               });
 
               const variableCell = document.createElement("td");
@@ -409,9 +437,14 @@
               toggleSymbol.style.userSelect = "none";
               toggleSymbol.style.width = "20px";
               toggleSymbol.style.display = "inline-block";
-              toggleSymbol.textContent = "⮚ ";
+              toggleSymbol.textContent =
+                expandedVariable && expandedVariable === g.variable ? "⮛ " : "⮚ ";
+              if (expandedVariable && expandedVariable === g.variable) {
+                tr.classList.add("expanded");
+              }
               const varText = document.createElement("span");
               varText.textContent = g.variable;
+              varText.style.fontWeight = "600";
               variableCell.appendChild(toggleSymbol);
               variableCell.appendChild(varText);
               tr.appendChild(variableCell);
@@ -449,7 +482,9 @@
               g.occurrences.forEach((occ) => {
                 const ctr = document.createElement("tr");
                 ctr.className = `child-row group-${idx}`;
-                ctr.style.display = "none";
+
+                ctr.style.display =
+                  expandedVariable && expandedVariable === g.variable ? "table-row" : "none";
 
                 ctr.appendChild(document.createElement("td")); // empty cell for variable
                 ctr.appendChild(document.createElement("td")); // empty cell for variant
@@ -517,19 +552,39 @@
             }
           }
 
-          // Wire up toggle
+          // Wire up toggle + URL state
           function renderAccordingToToggle() {
             if (groupToggle.checked) {
-              renderGrouped(rows);
+              const state = readStateFromUrl();
+              renderGrouped(rows, state.expanded);
             } else {
               renderUngrouped(rows);
             }
           }
 
-          groupToggle.addEventListener("change", renderAccordingToToggle);
-          perRepoToggle.addEventListener("change", renderAccordingToToggle);
+          // Read initial state from URL and apply
+          const initialState = readStateFromUrl();
+          groupToggle.checked = initialState.group;
+          perRepoToggle.checked = initialState.perrepo;
 
-          // Initial render based on checkbox
+          groupToggle.addEventListener("change", () => {
+            updateUrlState(true, null);
+            renderAccordingToToggle();
+          });
+          perRepoToggle.addEventListener("change", () => {
+            updateUrlState(true, null);
+            renderAccordingToToggle();
+          });
+
+          // Support back/forward navigation
+          window.addEventListener("popstate", () => {
+            const state = readStateFromUrl();
+            groupToggle.checked = state.group;
+            perRepoToggle.checked = state.perrepo;
+            renderAccordingToToggle();
+          });
+
+          // Initial render
           renderAccordingToToggle();
         } catch (error) {
           console.error("Failed to load variables", error);
