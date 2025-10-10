@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ehrQL variable explorer</title>
     <style>
-      :root {
-        color-scheme: light dark;
-      }
       body {
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         margin: 2rem;
@@ -42,6 +39,9 @@
       th {
         background-color: #f6f8fa;
         font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 2;
       }
       .header-cell {
         color: white;
@@ -52,6 +52,24 @@
       .expanded {
         font-weight: 600;
         background-color: #f6f8fa;
+      }
+      .expanded td {
+        top: 20px;
+        z-index: 2;
+        background: #ddd;
+        position: sticky;
+      }
+      .toggle-symbol {
+        user-select: none;
+        display: inline-block;
+      }
+      .toggle-symbol::before {
+        content: "\2BC8";
+        color: black;
+        display: inline-block;
+      }
+      .expanded .toggle-symbol {
+        transform: rotate(90deg);
       }
       .hash-pill {
         display: inline-block;
@@ -97,7 +115,7 @@
         <span>Count each variable once per repository</span>
       </label>
     </div>
-    <div id="summary" style="font-size: 0.95rem; color: inherit"></div>
+    <div id="summary" style="font-size: 0.95rem; margin-top: 0.75rem; font-style: italic"></div>
 
     <div id="status" class="status">Loading variables…</div>
     <div id="table-container"></div>
@@ -295,9 +313,9 @@
             container.appendChild(table);
             const distinctNames = new Set(displayRows.map((r) => r.variable)).size;
             if (perRepoToggle && perRepoToggle.checked) {
-              summaryEl.textContent = `${displayRows.length.toLocaleString()} total occurrences (one per repo) across ${distinctNames.toLocaleString()} distinct variable names`;
+              summaryEl.textContent = `${displayRows.length.toLocaleString()} variables with ${distinctNames.toLocaleString()} distinct names (filtered to the first variable name occurrence per repo)`;
             } else {
-              summaryEl.textContent = `${displayRows.length.toLocaleString()} total occurrences across ${distinctNames.toLocaleString()} distinct variable names`;
+              summaryEl.textContent = `${displayRows.length.toLocaleString()} variables with ${distinctNames.toLocaleString()} distinct names`;
             }
           }
 
@@ -370,13 +388,13 @@
             const thead = document.createElement("thead");
             const headerRow = document.createElement("tr");
             const headings = [
-              { name: "Variable", width: "200px" },
-              { name: "Total", width: "30px" },
-              { name: "Repos", width: "30px" },
-              { name: "Variants", width: "40px" },
+              { name: "Variable", width: "300px" },
+              { name: "Total", width: "50px" },
+              { name: "Repos", width: "50px" },
+              { name: "Variants", width: "70px" },
               { name: "", width: "200px" }, // repo
               { name: "", width: "200px" }, // variant
-              { name: "", width: "200px" }, // hash
+              { name: "", width: "" }, // file
             ];
 
             headings.forEach((heading) => {
@@ -405,7 +423,6 @@
                   if (o !== tr) {
                     o.classList.remove("expanded");
                     const sym = o.querySelector("td span");
-                    if (sym) sym.textContent = "⮚ ";
                     const otherIdx = o.id && o.id.startsWith("group-") ? o.id.split("-")[1] : null;
                     if (otherIdx !== null) {
                       const otherChildRows = container.querySelectorAll(
@@ -418,10 +435,6 @@
 
                 // Toggle this one
                 tr.classList.toggle("expanded");
-                const toggleSymbol = tr.querySelector("td span");
-                if (toggleSymbol) {
-                  toggleSymbol.textContent = tr.classList.contains("expanded") ? "⮛ " : "⮚ ";
-                }
                 const childRows = container.querySelectorAll(`.child-row.group-${idx}`);
                 childRows.forEach((cr) => {
                   cr.style.display = tr.classList.contains("expanded") ? "table-row" : "none";
@@ -434,17 +447,14 @@
 
               const variableCell = document.createElement("td");
               const toggleSymbol = document.createElement("span");
-              toggleSymbol.style.userSelect = "none";
-              toggleSymbol.style.width = "20px";
-              toggleSymbol.style.display = "inline-block";
-              toggleSymbol.textContent =
-                expandedVariable && expandedVariable === g.variable ? "⮛ " : "⮚ ";
+              toggleSymbol.classList.add("toggle-symbol");
               if (expandedVariable && expandedVariable === g.variable) {
                 tr.classList.add("expanded");
               }
               const varText = document.createElement("span");
               varText.textContent = g.variable;
               varText.style.fontWeight = "600";
+              varText.style.marginLeft = "4px";
               variableCell.appendChild(toggleSymbol);
               variableCell.appendChild(varText);
               tr.appendChild(variableCell);
@@ -546,9 +556,9 @@
 
             // Summary
             if (perRepoToggle.checked) {
-              summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${groupArray.length.toLocaleString()} grouped variable names — counting unique repos per variable`;
-            } else {
               summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${groupArray.length.toLocaleString()} grouped variable names`;
+            } else {
+              summaryEl.textContent = `${rows.length.toLocaleString()} variables grouped into ${groupArray.length.toLocaleString()} distinct names`;
             }
           }
 
