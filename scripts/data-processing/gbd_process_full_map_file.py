@@ -9,6 +9,10 @@ Assumes you have downloaded the full_map_34.csv file into the _data/gbd/ directo
 
 Usage:
   ./scripts/gbd_process_full_map_file.py
+
+Outputs:
+  - static/causes.json
+  - static/reis.json
 """
 
 import csv
