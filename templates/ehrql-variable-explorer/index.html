@@ -111,7 +111,14 @@
       </label>
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input id="per-repo-toggle" type="checkbox" />
-        <span>Count each variable once per repository</span> </label
+        <span>Count each variable once per repository</span>
+      </label>
+      <label
+        id="collapse-by-hash-label"
+        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+      >
+        <input id="collapse-by-hash-toggle" type="checkbox" />
+        <span>Collapse groups by common hash</span> </label
       >|
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input
@@ -196,8 +203,20 @@
           // UI elements
           const groupToggle = document.getElementById("group-toggle");
           const perRepoToggle = document.getElementById("per-repo-toggle");
+          const collapseByHashToggle = document.getElementById("collapse-by-hash-toggle");
+          const collapseByHashLabel = document.getElementById("collapse-by-hash-label");
           const searchBox = document.getElementById("search-box");
           const summaryEl = document.getElementById("summary");
+
+          // Helper: show/hide collapse-by-hash toggle based on group toggle
+          function updateCollapseByHashVisibility() {
+            if (groupToggle.checked) {
+              collapseByHashLabel.style.display = "flex";
+            } else {
+              collapseByHashLabel.style.display = "none";
+              collapseByHashToggle.checked = false;
+            }
+          }
 
           // Helper: deterministic string -> hue (0-359)
           function hashToHue(str) {
@@ -233,6 +252,7 @@
             return {
               group: params.get("group") === "1",
               perrepo: params.get("perrepo") === "1",
+              collapseByHash: params.get("collapseByHash") === "1",
               expanded: params.get("expanded") || null,
             };
           }
@@ -241,6 +261,7 @@
             const params = new URLSearchParams();
             if (groupToggle.checked) params.set("group", "1");
             if (perRepoToggle.checked) params.set("perrepo", "1");
+            if (collapseByHashToggle.checked) params.set("collapseByHash", "1");
             if (expandedName) params.set("expanded", expandedName);
             const newUrl =
               window.location.pathname + (params.toString() ? "?" + params.toString() : "");
@@ -332,7 +353,7 @@
             }
           }
 
-          function renderGrouped(rows, expandedVariable = null) {
+          function renderGrouped(rows, expandedVariable = null, collapseByHash = false) {
             container.innerHTML = "";
 
             // Group by variable name
@@ -391,8 +412,96 @@
               };
             });
 
+            // If collapsing by hash, merge groups that share any hash
+            let finalGroupArray = groupArray;
+            if (collapseByHash) {
+              // Build a union-find structure: hash -> representative group index
+              const hashToGroups = new Map(); // hash -> array of group indices
+              groupArray.forEach((g, idx) => {
+                g.hashList.forEach((h) => {
+                  if (!hashToGroups.has(h)) hashToGroups.set(h, []);
+                  hashToGroups.get(h).push(idx);
+                });
+              });
+
+              // Union-Find parent array
+              const parent = groupArray.map((_, i) => i);
+              function find(x) {
+                if (parent[x] !== x) parent[x] = find(parent[x]);
+                return parent[x];
+              }
+              function union(x, y) {
+                const rx = find(x);
+                const ry = find(y);
+                if (rx !== ry) parent[rx] = ry;
+              }
+
+              // Merge all groups sharing each hash
+              for (const [hash, groupIndices] of hashToGroups) {
+                for (let i = 1; i < groupIndices.length; i++) {
+                  union(groupIndices[0], groupIndices[i]);
+                }
+              }
+
+              // Collect groups by their root representative
+              const clusterMap = new Map(); // root -> array of group objects
+              groupArray.forEach((g, idx) => {
+                const root = find(idx);
+                if (!clusterMap.has(root)) clusterMap.set(root, []);
+                clusterMap.get(root).push(g);
+              });
+
+              // Build merged super-groups
+              finalGroupArray = [];
+              for (const [root, cluster] of clusterMap) {
+                // Merge all variable names, occurrences, and hashes
+                const mergedVariables = cluster.map((g) => g.variable).join(", ");
+                const mergedOccurrences = cluster.flatMap((g) => g.occurrences);
+                const mergedTotalOccurrences = mergedOccurrences.length;
+                const mergedNumRepos = new Set(mergedOccurrences.map((o) => o.repository)).size;
+
+                // Rebuild frequency map and hash list for the merged group
+                const freqMap = new Map();
+                for (const o of mergedOccurrences) {
+                  const key = o.qmNodeHash ?? "__null__";
+                  freqMap.set(key, (freqMap.get(key) || 0) + 1);
+                }
+                const distinctHashesList = Array.from(freqMap.keys());
+                distinctHashesList.sort((a, b) => {
+                  const fa = freqMap.get(a) || 0;
+                  const fb = freqMap.get(b) || 0;
+                  if (fb !== fa) return fb - fa;
+                  return String(a).localeCompare(String(b));
+                });
+
+                const hashHueMap = new Map();
+                if (distinctHashesList.length === 1) {
+                  hashHueMap.set(distinctHashesList[0], hashToHue(distinctHashesList[0]));
+                } else {
+                  const n = distinctHashesList.length;
+                  for (let i = 0; i < n; i++) {
+                    const hue = Math.round((i * 360) / n);
+                    hashHueMap.set(distinctHashesList[i], hue);
+                  }
+                }
+
+                const sortCount = perRepoToggle.checked ? mergedNumRepos : mergedTotalOccurrences;
+
+                finalGroupArray.push({
+                  variable: mergedVariables,
+                  totalOccurrences: mergedTotalOccurrences,
+                  numRepos: mergedNumRepos,
+                  distinctHashes: distinctHashesList.length,
+                  sortCount,
+                  occurrences: mergedOccurrences,
+                  hashHueMap,
+                  hashList: distinctHashesList,
+                });
+              }
+            }
+
             // Sort by chosen count desc, then variable asc
-            groupArray.sort((a, b) => {
+            finalGroupArray.sort((a, b) => {
               if (b.sortCount !== a.sortCount) return b.sortCount - a.sortCount;
               return a.variable.localeCompare(b.variable);
             });
@@ -423,7 +532,7 @@
             const tbody = document.createElement("tbody");
 
             // Create rows: each group with a toggle, and optional child rows for each occurrence
-            groupArray.forEach((g, idx) => {
+            finalGroupArray.forEach((g, idx) => {
               const tr = document.createElement("tr");
               tr.id = `group-${idx}`;
 
@@ -509,7 +618,14 @@
                 ctr.style.display =
                   expandedVariable && expandedVariable === g.variable ? "table-row" : "none";
 
-                ctr.appendChild(document.createElement("td")); // empty cell for variable
+                if (collapseByHash) {
+                  const varCell = document.createElement("td");
+                  varCell.textContent = occ.variable;
+                  varCell.style.paddingLeft = "5rem";
+                  ctr.appendChild(varCell);
+                } else {
+                  ctr.appendChild(document.createElement("td")); // empty cell for variable
+                }
                 ctr.appendChild(document.createElement("td")); // empty cell for variant
                 ctr.appendChild(document.createElement("td")); // empty cell for total
                 ctr.appendChild(document.createElement("td")); // empty cell for total
@@ -569,9 +685,9 @@
 
             // Summary
             if (perRepoToggle.checked) {
-              summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${groupArray.length.toLocaleString()} grouped variable names`;
+              summaryEl.textContent = `${rows.length.toLocaleString()} total occurrences across ${finalGroupArray.length.toLocaleString()} grouped variable names`;
             } else {
-              summaryEl.textContent = `${rows.length.toLocaleString()} variables grouped into ${groupArray.length.toLocaleString()} distinct names`;
+              summaryEl.textContent = `${rows.length.toLocaleString()} variables grouped into ${finalGroupArray.length.toLocaleString()} distinct names`;
             }
           }
 
@@ -585,7 +701,7 @@
 
             if (groupToggle.checked) {
               const state = readStateFromUrl();
-              renderGrouped(filteredRows, state.expanded);
+              renderGrouped(filteredRows, state.expanded, collapseByHashToggle.checked);
             } else {
               renderUngrouped(filteredRows);
             }
@@ -595,12 +711,18 @@
           const initialState = readStateFromUrl();
           groupToggle.checked = initialState.group;
           perRepoToggle.checked = initialState.perrepo;
+          collapseByHashToggle.checked = initialState.collapseByHash;
 
           groupToggle.addEventListener("change", () => {
+            updateCollapseByHashVisibility();
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
           perRepoToggle.addEventListener("change", () => {
+            updateUrlState(true, null);
+            renderAccordingToToggle();
+          });
+          collapseByHashToggle.addEventListener("change", () => {
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
@@ -616,10 +738,13 @@
             const state = readStateFromUrl();
             groupToggle.checked = state.group;
             perRepoToggle.checked = state.perrepo;
+            collapseByHashToggle.checked = state.collapseByHash;
+            updateCollapseByHashVisibility();
             renderAccordingToToggle();
           });
 
           // Initial render
+          updateCollapseByHashVisibility();
           renderAccordingToToggle();
         } catch (error) {
           console.error("Failed to load variables", error);
