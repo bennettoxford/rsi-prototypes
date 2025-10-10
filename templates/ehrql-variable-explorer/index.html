@@ -104,7 +104,6 @@
   </head>
   <body>
     <h1>ehrQL variable explorer</h1>
-    <p>Explore commonly used variables in ehrQL.</p>
     <div style="margin-top: 0.75rem; display: flex; gap: 1rem; align-items: center">
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input id="group-toggle" type="checkbox" />
@@ -112,7 +111,20 @@
       </label>
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input id="per-repo-toggle" type="checkbox" />
-        <span>Count each variable once per repository</span>
+        <span>Count each variable once per repository</span> </label
+      >|
+      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+        <input
+          id="search-box"
+          type="search"
+          placeholder="Search for variable names..."
+          style="
+            padding: 0.4rem 0.6rem;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            min-width: 260px;
+          "
+        />
       </label>
     </div>
     <div id="summary" style="font-size: 0.95rem; margin-top: 0.75rem; font-style: italic"></div>
@@ -184,6 +196,7 @@
           // UI elements
           const groupToggle = document.getElementById("group-toggle");
           const perRepoToggle = document.getElementById("per-repo-toggle");
+          const searchBox = document.getElementById("search-box");
           const summaryEl = document.getElementById("summary");
 
           // Helper: deterministic string -> hue (0-359)
@@ -564,11 +577,17 @@
 
           // Wire up toggle + URL state
           function renderAccordingToToggle() {
+            // Compute filtered rows based on search input (subsequence matching)
+            const q = searchBox && searchBox.value ? searchBox.value.trim().toLowerCase() : "";
+            const filteredRows = q
+              ? rows.filter((r) => r.variable.toLowerCase().indexOf(q) > -1)
+              : rows;
+
             if (groupToggle.checked) {
               const state = readStateFromUrl();
-              renderGrouped(rows, state.expanded);
+              renderGrouped(filteredRows, state.expanded);
             } else {
-              renderUngrouped(rows);
+              renderUngrouped(filteredRows);
             }
           }
 
@@ -585,6 +604,12 @@
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
+
+          if (searchBox) {
+            searchBox.addEventListener("input", () => {
+              renderAccordingToToggle();
+            });
+          }
 
           // Support back/forward navigation
           window.addEventListener("popstate", () => {
