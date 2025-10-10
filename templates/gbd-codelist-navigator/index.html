@@ -1431,49 +1431,46 @@
         // Find root nodes (codes that are not descendants of any other code in the codelist set)
         let rootNodes = findRootNodes(codelistSnList);
 
-        // Get parents of rootNodes
-        const additionalRoots = {};
-        const possibleParents = {};
-        const originalRootCount = rootNodes.length;
+        // Get P_c threshold from input (default 0.5)
+        let thresholdInput = document.getElementById(`${type}-pc-threshold`);
+        const pcThreshold = thresholdInput ? parseFloat(thresholdInput.value) || 0.5 : 0.5;
+
+        // Find additional parent codes based on P_c threshold (matches Python script logic)
+        // For each root, check its immediate parents
+        const additionalParents = new Set();
+
         for (const root of rootNodes) {
-          additionalRoots[root] = [];
+          let parents = [];
           try {
-            additionalRoots[root] = getParents(root) || [];
+            parents = getParents(root) || [];
           } catch (e) {
             // Code might not exist in relationships data
-            additionalRoots[root] = [];
+            continue;
           }
-          for (const p of additionalRoots[root]) {
-            if (!possibleParents[p]) {
-              possibleParents[p] = [root];
-            } else {
-              possibleParents[p].push(root);
+
+          for (const parentCode of parents) {
+            // Get all children of this parent
+            let allChildren = [];
+            try {
+              allChildren = getChildren(parentCode) || [];
+            } catch (e) {
+              continue;
+            }
+
+            if (allChildren.length < 2) continue;
+
+            // Calculate P_c: proportion of parent's children in the codelist set
+            const childrenInCodelist = allChildren.filter((c) => codelistSnSet.has(c)).length;
+            const p_c = childrenInCodelist / allChildren.length;
+
+            if (p_c >= pcThreshold) {
+              additionalParents.add(parentCode);
             }
           }
         }
-        // Get possible parent with most children
-        let sortedPossibleParents = Object.entries(possibleParents).sort(
-          (a, b) => b[1].length - a[1].length
-        );
-        const rootAdditions = [];
-        while (sortedPossibleParents.length > 0 && sortedPossibleParents[0][1].length >= 2) {
-          const [p, children] = sortedPossibleParents[0];
-          // Remove these children from further consideration
-          for (const c of children) {
-            delete additionalRoots[c];
-          }
-          rootAdditions.push(p);
-          delete possibleParents[p];
-          for (const c of Object.keys(possibleParents)) {
-            possibleParents[c] = possibleParents[c].filter((v) => children.indexOf(v) === -1);
-            if (possibleParents[c].length === 0) {
-              delete possibleParents[c];
-            }
-          }
-          sortedPossibleParents = Object.entries(possibleParents).sort(
-            (a, b) => b[1].length - a[1].length
-          );
-        }
+
+        const rootAdditions = Array.from(additionalParents);
+        const originalRootCount = rootNodes.length;
 
         // Store collapsed state (initialize if needed)
         if (!window.hierarchyCollapsedState) {
@@ -1482,7 +1479,9 @@
         if (!window.hierarchyCollapsedState[type]) {
           window.hierarchyCollapsedState[type] = {};
         }
-        let newRoots = findRootNodes(Object.keys(additionalRoots).concat(rootAdditions));
+        // Recalculate roots including the new parent codes
+        const allCodes = [...codelistSnList, ...rootAdditions];
+        let newRoots = findRootNodes(allCodes);
         if (configState.isParentView) {
           rootNodes = newRoots;
         }
@@ -1762,11 +1761,26 @@
           newRootCount === originalRootCount ? " pure-button-disabled" : ""
         }" ${
           newRootCount === originalRootCount
-            ? `title="None of the parent codes are common"`
-            : `title="If any of the root codes are siblings, this collapses them to their immediate parent."`
+            ? 'disabled title="No parent codes meet the threshold"'
+            : `title="Show parent codes where ≥${(pcThreshold * 100).toFixed(
+                0
+              )}% of their children are in the codelist"`
         }>
-              ${configState.isParentView ? "Revert to original" : "Group to potential parent codes"}
+              ${configState.isParentView ? "Revert to original roots" : "Group to possible parents"}
             </button>
+            <label class="h4">
+              Parent threshold&nbsp;
+              <input
+                type="number"
+                id="${type}-pc-threshold"
+                min="0"
+                max="1"
+                step="0.05"
+                value="${pcThreshold}"
+                style="width: 80px; font-size: 0.75rem; padding: 0.25rem 0.4rem"
+                title="Minimum proportion of parent's children required to add parent (0-1)"
+              />
+            </label>|
             <button id="${type}-collapse-all" class="pure-button" title="Collapse all">Collapse all</button>
             <button id="${type}-expand-all" class="pure-button" title="Expand all">Expand all</button>
           </div>
@@ -1893,6 +1907,12 @@
         }
 
         updateSortControls();
+
+        thresholdInput = document.getElementById(`${type}-pc-threshold`);
+        thresholdInput.addEventListener("change", () => {
+          const data = CONFIG[type].currentData;
+          if (data) renderRows(type, data);
+        });
 
         // Wire collapse-all / expand-all buttons (operate in-place)
         const collapseAllBtn = document.getElementById(`${type}-collapse-all`);
