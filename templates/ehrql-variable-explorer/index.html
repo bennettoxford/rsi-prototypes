@@ -80,9 +80,15 @@
           monospace;
         color: #fff;
       }
-      tr:hover {
+      tr.group-row:hover {
         background-color: #f0f3ff;
         cursor: pointer;
+      }
+      tr.group-row:hover .header-cell {
+        color: #f0f3ff;
+      }
+      tr.group-row.expanded:hover .header-cell {
+        color: black;
       }
       tr.child-row:hover {
         background-color: #fff;
@@ -109,7 +115,10 @@
         <input id="group-toggle" type="checkbox" />
         <span>Group identical variable names</span>
       </label>
-      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+      <label
+        id="per-repo-label"
+        style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+      >
         <input id="per-repo-toggle" type="checkbox" />
         <span>Count each variable once per repository</span>
       </label>
@@ -118,7 +127,14 @@
         style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
       >
         <input id="collapse-by-hash-toggle" type="checkbox" />
-        <span>Collapse groups by common hash</span> </label
+        <span>Collapse groups by common variant</span>
+      </label>
+      <label
+        id="use-no-codes-hash-label"
+        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+      >
+        <input id="use-no-codes-hash-toggle" type="checkbox" />
+        <span>Fuzzy variant match</span> </label
       >|
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input
@@ -180,6 +196,7 @@
                   permalink,
                   repolink,
                   qmNodeHash: qmNodeHash ?? null,
+                  qmNodeNoCodesHash: qmNodeNoCodesHash ?? null,
                 });
               }
             }
@@ -203,18 +220,31 @@
           // UI elements
           const groupToggle = document.getElementById("group-toggle");
           const perRepoToggle = document.getElementById("per-repo-toggle");
+          const perRepoLabel = document.getElementById("per-repo-label");
           const collapseByHashToggle = document.getElementById("collapse-by-hash-toggle");
           const collapseByHashLabel = document.getElementById("collapse-by-hash-label");
+          const useNoCodesHashToggle = document.getElementById("use-no-codes-hash-toggle");
+          const useNoCodesHashLabel = document.getElementById("use-no-codes-hash-label");
           const searchBox = document.getElementById("search-box");
           const summaryEl = document.getElementById("summary");
 
-          // Helper: show/hide collapse-by-hash toggle based on group toggle
+          // Helper: show/hide group-dependent toggles based on group toggle
           function updateCollapseByHashVisibility() {
             if (groupToggle.checked) {
+              // When grouping is enabled, hide per-repo toggle and ensure it's checked
+              perRepoLabel.style.display = "none";
+              if (!perRepoToggle.checked) {
+                perRepoToggle.checked = true;
+              }
               collapseByHashLabel.style.display = "flex";
+              useNoCodesHashLabel.style.display = "flex";
             } else {
+              // When grouping is disabled, show per-repo toggle
+              perRepoLabel.style.display = "flex";
               collapseByHashLabel.style.display = "none";
+              useNoCodesHashLabel.style.display = "none";
               collapseByHashToggle.checked = false;
+              useNoCodesHashToggle.checked = false;
             }
           }
 
@@ -253,6 +283,7 @@
               group: params.get("group") === "1",
               perrepo: params.get("perrepo") === "1",
               collapseByHash: params.get("collapseByHash") === "1",
+              useNoCodesHash: params.get("useNoCodesHash") === "1",
               expanded: params.get("expanded") || null,
             };
           }
@@ -262,6 +293,7 @@
             if (groupToggle.checked) params.set("group", "1");
             if (perRepoToggle.checked) params.set("perrepo", "1");
             if (collapseByHashToggle.checked) params.set("collapseByHash", "1");
+            if (useNoCodesHashToggle.checked) params.set("useNoCodesHash", "1");
             if (expandedName) params.set("expanded", expandedName);
             const newUrl =
               window.location.pathname + (params.toString() ? "?" + params.toString() : "");
@@ -353,7 +385,12 @@
             }
           }
 
-          function renderGrouped(rows, expandedVariable = null, collapseByHash = false) {
+          function renderGrouped(
+            rows,
+            expandedVariable = null,
+            collapseByHash = false,
+            useNoCodesHash = false
+          ) {
             container.innerHTML = "";
 
             // Group by variable name
@@ -370,7 +407,8 @@
               // Count frequencies per hash for this group
               const freqMap = new Map();
               for (const o of occurrences) {
-                const key = o.qmNodeHash ?? "__null__";
+                const hashValue = useNoCodesHash ? o.qmNodeNoCodesHash : o.qmNodeHash;
+                const key = hashValue ?? "__null__";
                 freqMap.set(key, (freqMap.get(key) || 0) + 1);
               }
 
@@ -463,7 +501,8 @@
                 // Rebuild frequency map and hash list for the merged group
                 const freqMap = new Map();
                 for (const o of mergedOccurrences) {
-                  const key = o.qmNodeHash ?? "__null__";
+                  const hashValue = useNoCodesHash ? o.qmNodeNoCodesHash : o.qmNodeHash;
+                  const key = hashValue ?? "__null__";
                   freqMap.set(key, (freqMap.get(key) || 0) + 1);
                 }
                 const distinctHashesList = Array.from(freqMap.keys());
@@ -534,6 +573,7 @@
             // Create rows: each group with a toggle, and optional child rows for each occurrence
             finalGroupArray.forEach((g, idx) => {
               const tr = document.createElement("tr");
+              tr.classList.add("group-row");
               tr.id = `group-${idx}`;
 
               tr.addEventListener("click", () => {
@@ -575,6 +615,9 @@
               }
               const varText = document.createElement("span");
               varText.textContent = g.variable;
+              if (collapseByHash) {
+                variableCell.title = `- ${g.variable.split(", ").join("\r\n- ")}`; //&#013;
+              }
               varText.style.fontWeight = "600";
               varText.style.marginLeft = "4px";
               variableCell.appendChild(toggleSymbol);
@@ -645,8 +688,9 @@
                 ctr.appendChild(crepo);
 
                 const chash = document.createElement("td");
-                // create pill for qmNodeHash using per-group hue if available
-                const hashKey = occ.qmNodeHash ?? "__null__";
+                // create pill for hash (qmNodeHash or qmNodeNoCodesHash) using per-group hue if available
+                const hashValue = useNoCodesHash ? occ.qmNodeNoCodesHash : occ.qmNodeHash;
+                const hashKey = hashValue ?? "__null__";
                 const hue =
                   g.hashHueMap && g.hashHueMap.get(hashKey) !== undefined
                     ? g.hashHueMap.get(hashKey)
@@ -659,7 +703,7 @@
                     label = `Variant ${idxInList + 1}`;
                   }
                 }
-                const pill = createHashPill(occ.qmNodeHash, hue, label);
+                const pill = createHashPill(hashValue, hue, label);
                 chash.appendChild(pill);
 
                 const cfile = document.createElement("td");
@@ -701,7 +745,12 @@
 
             if (groupToggle.checked) {
               const state = readStateFromUrl();
-              renderGrouped(filteredRows, state.expanded, collapseByHashToggle.checked);
+              renderGrouped(
+                filteredRows,
+                state.expanded,
+                collapseByHashToggle.checked,
+                useNoCodesHashToggle.checked
+              );
             } else {
               renderUngrouped(filteredRows);
             }
@@ -712,6 +761,7 @@
           groupToggle.checked = initialState.group;
           perRepoToggle.checked = initialState.perrepo;
           collapseByHashToggle.checked = initialState.collapseByHash;
+          useNoCodesHashToggle.checked = initialState.useNoCodesHash;
 
           groupToggle.addEventListener("change", () => {
             updateCollapseByHashVisibility();
@@ -723,6 +773,10 @@
             renderAccordingToToggle();
           });
           collapseByHashToggle.addEventListener("change", () => {
+            updateUrlState(true, null);
+            renderAccordingToToggle();
+          });
+          useNoCodesHashToggle.addEventListener("change", () => {
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
@@ -739,6 +793,7 @@
             groupToggle.checked = state.group;
             perRepoToggle.checked = state.perrepo;
             collapseByHashToggle.checked = state.collapseByHash;
+            useNoCodesHashToggle.checked = state.useNoCodesHash;
             updateCollapseByHashVisibility();
             renderAccordingToToggle();
           });
