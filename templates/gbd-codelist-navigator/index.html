@@ -63,46 +63,6 @@
       [type="radio"] {
         margin-right: 4px;
       }
-
-      .tabs {
-        border-bottom: 1px solid #333;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        padding-left: 0;
-        margin-bottom: 0;
-        list-style: none;
-      }
-      .tabs a {
-        color: #222;
-        margin-bottom: -1px;
-        background-color: transparent;
-        border: 1px solid transparent;
-        border-top-left-radius: 0.25rem;
-        border-top-right-radius: 0.25rem;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-        display: block;
-        padding: 0.5rem 1rem;
-        text-decoration: none;
-      }
-      .tabs a:first-child {
-        margin-left: 0.75rem;
-      }
-      .tabs a:hover,
-      .tabs a:focus {
-        isolation: isolate;
-        border-color: #666 #666 #333;
-        text-decoration: none;
-      }
-      .tabs a[aria-selected="true"] {
-        color: #000;
-        background-color: #fff;
-        border-color: #333 #333 #fff;
-      }
-      .tabs a[aria-selected="false"] {
-        cursor: pointer;
-      }
       .hidden {
         display: none !important;
       }
@@ -118,8 +78,7 @@
         padding-bottom: 0;
       }
 
-      #cause-table-wrapper,
-      #rei-table-wrapper,
+      #table-wrapper,
       .hierarchy-wrapper {
         max-height: 55vh;
         overflow: auto;
@@ -285,50 +244,147 @@
       .hierarchy-tree {
         padding-left: 0.75rem;
       }
+      /* What's this jumbotron/backdrop */
+      .wt-link {
+        margin-left: 1rem;
+        color: #40b5ff;
+      }
+      .wt-link:focus {
+        text-decoration: none;
+      }
+      .wt-link:hover {
+        text-decoration: underline;
+      }
+      .wt-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        z-index: 9998;
+      }
+      .wt-jumbotron {
+        position: fixed;
+        left: 50%;
+        top: 10%;
+        transform: translateX(-50%);
+        max-width: 900px;
+        width: calc(100% - 3rem);
+        background: linear-gradient(180deg, #fff, #fbfbfd);
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        padding: 1.25rem 1.5rem;
+        display: none;
+        z-index: 9999;
+        border: 1px solid #e6e9ee;
+        color: #002147;
+        line-height: 1.3rem;
+      }
+      .wt-jumbotron h2 {
+        margin: 0.75rem 0 0.25rem 0;
+        font-size: 1.25rem;
+        color: #5324b3;
+        line-height: 1.5rem;
+      }
+      .wt-jumbotron p,
+      .wt-jumbotron ul {
+        margin: 0.5rem 0;
+      }
+      .wt-jumbotron .wt-close {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: transparent;
+        border: 0;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body>
-    <h1>ICD10 Bundle Navigator — SNOMED Summary</h1>
-    <nav class="tabs">
-      <a id="tab-causes" aria-selected="true">Causes</a>
-      <a id="tab-rei" aria-selected="false" style="flex-shrink: 0">
-        REI (risk factor, etiology, impairment, and injury)
-      </a>
-      <div style="width: 100%; display: flex; justify-content: end; margin-right: 12px">
-        <form class="pure-form">
-          Mapping files:
-          <label style="display: inline-block" class="pure-radio"
-            ><input type="radio" name="map-variant" value="both" checked />Either</label
-          >
-          <label style="display: inline-block" class="pure-radio"
-            ><input type="radio" name="map-variant" value="int" />Just international</label
-          >
-          <label style="display: inline-block" class="pure-radio"
-            ><input type="radio" name="map-variant" value="uk" />Just UK</label
-          >
-        </form>
-      </div>
-    </nav>
+    <h1>
+      ICD10 Bundle Navigator — SNOMED Summary
+      <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+    </h1>
+    <!-- What's this jumbotron + backdrop -->
+    <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+    <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
+      <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
+      <p>
+        This tool allows you to explore the Global Burden of Disease (GBD) codelists and their
+        mappings to SNOMED CT codes. It includes two types: Cause and REI (risk factor, etiology,
+        impairment, and injury).
+      </p>
+      <h2>How it works</h2>
+      <p>
+        Select a "bundle" (GBD term for codelist) from the dropdown to view its associated ICD-10
+        codes. The tool then shows you the corresponding SNOMED CT codes that are mapped from those
+        ICD-10 codes, along with statistics about coverage and usage.
+      </p>
+      <p>
+        The SNOMED &gt; ICD-10 mapping files are not designed for automation or for mapping from
+        ICD-10 to SNOMED CT. For example the SNOMED code for "Infection" might map to the ICD-10
+        codes "Post-operative infection". When using this in reverse, a codelist for "Surgical
+        procedure", which might plausibly include an ICD-10 code for "Post-operative infection",
+        would generate a SNOMED codelist incorrectly containing the SNOMED code for "Infection".
+      </p>
+      <p>
+        To mitigate this we map each SNOMED code back to all its ICD-10 codes, and look at the
+        proportion of those that are also in the original bundle. In the above example, the SNOMED
+        code for "Infection" will map to many ICD-10 codes, but only a small minority of which will
+        appear in the original bundle (those related to surgery AND infection). It may be possible
+        to determine a cut-off threshold to automatically exclude certain mappings, if their reverse
+        map proportion is too low.
+      </p>
+      <h2>Views</h2>
+      <p>
+        You can toggle between <strong>Table view</strong> (showing SNOMED codes with detailed
+        statistics) and <strong>Hierarchy view</strong> (showing the parent-child relationships
+        between SNOMED codes in a tree structure).
+      </p>
+      <h2>Mapping variants</h2>
+      <p>The tool supports three mapping file variants:</p>
+      <ul>
+        <li><strong>Either</strong> — Uses both UK and international mapping files</li>
+        <li>
+          <strong>Just international</strong> — Uses only the international SNOMED CT to ICD-10
+          mappings
+        </li>
+        <li><strong>Just UK</strong> — Uses only the UK-specific SNOMED CT to ICD-10 mappings</li>
+      </ul>
+      <p>Changing the variant affects which SNOMED codes are shown for the same ICD-10 codes.</p>
+    </div>
 
-    <section id="panel-causes">
-      <div class="controls">
-        <label class="h2"
-          >Cause
-          <select id="cause-select"></select>
+    <div
+      style="margin: 0.75rem; display: flex; justify-content: space-between; align-items: center"
+    >
+      <div style="display: flex; gap: 1rem; align-items: center">
+        <label class="h2" style="margin: 0">
+          Bundle:
+          <select id="codelist-select"></select>
         </label>
-        <label id="bundle-filter-wrapper" class="h2"
-          >Bundle
-          <select id="bundle-select"></select>
-          <div id="single-bundle-label" class="single-bundle-label"></div>
-        </label>
-        <label class="h2" style="color: white">
+        <label class="h2" style="margin: 0; color: white">
           P
-          <a href="#" id="cause-show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
+          <a href="#" id="show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
         </label>
       </div>
+      <form class="pure-form">
+        Mapping files:
+        <label style="display: inline-block" class="pure-radio"
+          ><input type="radio" name="map-variant" value="both" checked />Either</label
+        >
+        <label style="display: inline-block" class="pure-radio"
+          ><input type="radio" name="map-variant" value="int" />Just international</label
+        >
+        <label style="display: inline-block" class="pure-radio"
+          ><input type="radio" name="map-variant" value="uk" />Just UK</label
+        >
+      </form>
+    </div>
+
+    <section id="panel-main">
       <div style="margin-left: 0.75rem">
         <div
-          id="cause-codelist"
+          id="codelist"
           style="
             display: none;
             margin-top: 0.4rem;
@@ -343,73 +399,22 @@
           "
         ></div>
       </div>
-      <div id="cause-stacked-meter" class="stacked-meter" title="Coverage meter"></div>
+      <div id="stacked-meter" class="stacked-meter" title="Coverage meter"></div>
       <div class="summary-wrapper" style="display: flex; gap: 1rem">
         <div
-          id="cause-summary"
+          id="summary"
           style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
         ></div>
         <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          (<a href="#" id="cause-hide-descendants">Hide descendant codes</a>)
+          (<a href="#" id="hide-descendants">Hide descendant codes</a>)
         </div>
         |
         <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          <a href="#" id="cause-toggle-view">Switch to hierarchy view</a>
+          <a href="#" id="toggle-view">Switch to hierarchy view</a>
         </div>
       </div>
-      <div id="cause-table-wrapper"></div>
-      <div id="cause-hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
-    </section>
-
-    <section id="panel-rei" class="hidden">
-      <div class="controls">
-        <label class="h2"
-          >REI
-          <select id="rei-select"></select>
-        </label>
-        <label id="rei-bundle-filter-wrapper" class="h2"
-          >Bundle
-          <select id="rei-bundle-select"></select>
-          <div id="rei-single-bundle-label" class="single-bundle-label"></div>
-        </label>
-        <label class="h2" style="color: white">
-          P
-          <a href="#" id="rei-show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
-        </label>
-      </div>
-      <div style="margin-left: 0.75rem">
-        <div
-          id="rei-codelist"
-          style="
-            display: none;
-            margin-top: 0.4rem;
-            margin-bottom: 0.4rem;
-            max-height: 160px;
-            overflow: auto;
-            border: 1px solid #ddd;
-            padding: 0.4rem;
-            background: #fafafa;
-            white-space: pre-wrap;
-            font-size: 0.75rem;
-          "
-        ></div>
-      </div>
-      <div id="rei-stacked-meter" class="stacked-meter" title="Coverage meter"></div>
-      <div class="summary-wrapper" style="display: flex; gap: 1rem">
-        <div
-          id="rei-summary"
-          style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
-        ></div>
-        <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          (<a href="#" id="rei-hide-descendants">Hide descendant codes</a>)
-        </div>
-        |
-        <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          <a href="#" id="rei-toggle-view">Switch to hierarchy view</a>
-        </div>
-      </div>
-      <div id="rei-table-wrapper"></div>
-      <div id="rei-hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
+      <div id="table-wrapper"></div>
+      <div id="hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
     </section>
 
     <style>
@@ -497,45 +502,28 @@
         const p = getParams();
         const variant = p.get("variant") || "both";
         return {
-          tab: p.get("tab") || "causes",
-          cause_id: p.get("cause_id") || null,
-          cause_bundle: p.get("cause_bundle") || null,
-          rei_id: p.get("rei_id") || null,
-          rei_bundle: p.get("rei_bundle") || null,
+          id: p.get("id") || null,
+          bundle: p.get("bundle") || null,
           variant,
-          cause_view: normalizeView(p.get("cause_view")),
-          rei_view: normalizeView(p.get("rei_view")),
-          cause_parent: parseBool(p.get("cause_parent")),
-          rei_parent: parseBool(p.get("rei_parent")),
-          cause_collapse: normalizeCollapse(p.get("cause_collapse")),
-          rei_collapse: normalizeCollapse(p.get("rei_collapse")),
-          cause_sort: normalizeSort(p.get("cause_sort")),
-          rei_sort: normalizeSort(p.get("rei_sort")),
+          view: normalizeView(p.get("view")),
+          parent: parseBool(p.get("parent")),
+          collapse: normalizeCollapse(p.get("collapse")),
+          sort: normalizeSort(p.get("sort")),
         };
       }
       function updateURL(partial, push = true) {
         const st = { ...currentState(), ...partial };
         const params = new URLSearchParams();
-        params.set("tab", st.tab);
         params.set("variant", st.variant || "both");
-        if (st.cause_id) params.set("cause_id", st.cause_id);
-        if (st.cause_bundle) params.set("cause_bundle", st.cause_bundle);
-        if (st.rei_id) params.set("rei_id", st.rei_id);
-        if (st.rei_bundle) params.set("rei_bundle", st.rei_bundle);
-        params.set("cause_view", normalizeView(st.cause_view));
-        params.set("rei_view", normalizeView(st.rei_view));
-        if (st.cause_parent) params.set("cause_parent", "1");
-        else params.delete("cause_parent");
-        if (st.rei_parent) params.set("rei_parent", "1");
-        else params.delete("rei_parent");
-        const causeCollapse = normalizeCollapse(st.cause_collapse);
-        if (causeCollapse !== "none") params.set("cause_collapse", causeCollapse);
-        else params.delete("cause_collapse");
-        const reiCollapse = normalizeCollapse(st.rei_collapse);
-        if (reiCollapse !== "none") params.set("rei_collapse", reiCollapse);
-        else params.delete("rei_collapse");
-        params.set("cause_sort", normalizeSort(st.cause_sort));
-        params.set("rei_sort", normalizeSort(st.rei_sort));
+        if (st.id) params.set("id", st.id);
+        if (st.bundle) params.set("bundle", st.bundle);
+        params.set("view", normalizeView(st.view));
+        if (st.parent) params.set("parent", "1");
+        else params.delete("parent");
+        const collapse = normalizeCollapse(st.collapse);
+        if (collapse !== "none") params.set("collapse", collapse);
+        else params.delete("collapse");
+        params.set("sort", normalizeSort(st.sort));
         const newUrl = window.location.pathname + "?" + params.toString();
         if (push) history.pushState(st, "", newUrl);
         else history.replaceState(st, "", newUrl);
@@ -554,29 +542,19 @@
           currentVariant = fallback ? fallback.value : "both";
           st.variant = currentVariant;
         }
-        CONFIG.cause.isHierarchyView = st.cause_view === "hierarchy";
-        CONFIG.rei.isHierarchyView = st.rei_view === "hierarchy";
-        CONFIG.cause.isParentView = !!st.cause_parent;
-        CONFIG.rei.isParentView = !!st.rei_parent;
-        CONFIG.cause.collapseMode = st.cause_collapse || "none";
-        CONFIG.rei.collapseMode = st.rei_collapse || "none";
-        CONFIG.cause.hierarchySort = st.cause_sort || "description";
-        CONFIG.rei.hierarchySort = st.rei_sort || "description";
-        if (st.tab === "rei") showTab("rei", true);
-        else showTab("causes", true);
+        CONFIG.isHierarchyView = st.view === "hierarchy";
+        CONFIG.isParentView = !!st.parent;
+        CONFIG.collapseMode = st.collapse || "none";
+        CONFIG.hierarchySort = st.sort || "description";
         return st;
       }
       window.addEventListener("popstate", () => {
         const st = currentState();
 
-        CONFIG.cause.isHierarchyView = st.cause_view === "hierarchy";
-        CONFIG.rei.isHierarchyView = st.rei_view === "hierarchy";
-        CONFIG.cause.isParentView = !!st.cause_parent;
-        CONFIG.rei.isParentView = !!st.rei_parent;
-        CONFIG.cause.collapseMode = st.cause_collapse || "none";
-        CONFIG.rei.collapseMode = st.rei_collapse || "none";
-        CONFIG.cause.hierarchySort = st.cause_sort || "description";
-        CONFIG.rei.hierarchySort = st.rei_sort || "description";
+        CONFIG.isHierarchyView = st.view === "hierarchy";
+        CONFIG.isParentView = !!st.parent;
+        CONFIG.collapseMode = st.collapse || "none";
+        CONFIG.hierarchySort = st.sort || "description";
 
         if (st.variant && st.variant !== currentVariant) {
           setVariant(st.variant, { pushHistory: false, syncURL: false });
@@ -586,98 +564,35 @@
           if (radio) radio.checked = true;
         }
 
-        if (st.tab === "rei") showTab("rei", true);
-        else showTab("causes", true);
+        let reloaded = false;
 
-        let causeReloaded = false;
-        let reiReloaded = false;
-
-        if (st.cause_id && CONFIG.cause.elements.select) {
-          CONFIG.cause.elements.select.value = String(st.cause_id);
-          load("cause", st.cause_id, true, st.cause_bundle);
-          causeReloaded = true;
-        }
-        if (st.rei_id && CONFIG.rei.elements.select) {
-          CONFIG.rei.elements.select.value = String(st.rei_id);
-          load("rei", st.rei_id, true, st.rei_bundle);
-          reiReloaded = true;
+        if (st.id && CONFIG.elements.select) {
+          CONFIG.elements.select.value = String(st.id);
+          load(st.id, true, st.bundle);
+          reloaded = true;
         }
 
-        if (!causeReloaded && CONFIG.cause.currentData)
-          renderRows("cause", CONFIG.cause.currentData);
-        if (!reiReloaded && CONFIG.rei.currentData) renderRows("rei", CONFIG.rei.currentData);
+        if (!reloaded && CONFIG.currentData) renderRows(CONFIG.currentData);
       });
 
-      const tabCauses = document.getElementById("tab-causes");
-      const tabRei = document.getElementById("tab-rei");
-      const panelCauses = document.getElementById("panel-causes");
-      const panelRei = document.getElementById("panel-rei");
-      function showTab(which, suppressHistory = false) {
-        if (which === "causes") {
-          panelCauses.classList.remove("hidden");
-          panelRei.classList.add("hidden");
-          tabCauses.setAttribute("aria-selected", "true");
-          tabRei.setAttribute("aria-selected", "false");
-          if (!suppressHistory) updateURL({ tab: "causes" }, true);
-        } else {
-          panelRei.classList.remove("hidden");
-          panelCauses.classList.add("hidden");
-          tabRei.setAttribute("aria-selected", "true");
-          tabCauses.setAttribute("aria-selected", "false");
-          if (!suppressHistory) updateURL({ tab: "rei" }, true);
-        }
-        adjustTableHeights();
-      }
-      tabCauses.addEventListener("click", () => showTab("causes"));
-      tabRei.addEventListener("click", () => showTab("rei"));
-
       const CONFIG = {
-        cause: {
-          loaded: false,
-          elements: {
-            select: document.getElementById("cause-select"),
-            bundleSelect: document.getElementById("bundle-select"),
-            bundleFilterWrapper: document.getElementById("bundle-filter-wrapper"),
-            tableWrapper: document.getElementById("cause-table-wrapper"),
-            hierarchyWrapper: document.getElementById("cause-hierarchy-wrapper"),
-            singleBundleLabel: document.getElementById("single-bundle-label"),
-            summary: document.getElementById("cause-summary"),
-            stackedMeter: document.getElementById("cause-stacked-meter"),
-            showCodes: document.getElementById("cause-show-codes"),
-            hideDescendants: document.getElementById("cause-hide-descendants"),
-            toggleView: document.getElementById("cause-toggle-view"),
-            codelist: document.getElementById("cause-codelist"),
-          },
-          currentData: null,
-          isHierarchyView: true,
-          isParentView: false,
-          hierarchySort: "description",
-          nodeClickHandler: null,
-          collapseMode: "none",
+        elements: {
+          select: document.getElementById("codelist-select"),
+          tableWrapper: document.getElementById("table-wrapper"),
+          hierarchyWrapper: document.getElementById("hierarchy-wrapper"),
+          summary: document.getElementById("summary"),
+          stackedMeter: document.getElementById("stacked-meter"),
+          showCodes: document.getElementById("show-codes"),
+          hideDescendants: document.getElementById("hide-descendants"),
+          toggleView: document.getElementById("toggle-view"),
+          codelist: document.getElementById("codelist"),
         },
-        rei: {
-          loaded: false,
-          elements: {
-            select: document.getElementById("rei-select"),
-            bundleSelect: document.getElementById("rei-bundle-select"),
-            bundleFilterWrapper: document.getElementById("rei-bundle-filter-wrapper"),
-            tableWrapper: document.getElementById("rei-table-wrapper"),
-            hierarchyWrapper: document.getElementById("rei-hierarchy-wrapper"),
-            singleBundleLabel: document.getElementById("rei-single-bundle-label"),
-            summary: document.getElementById("rei-summary"),
-            stackedMeter: document.getElementById("rei-stacked-meter"),
-            showCodes: document.getElementById("rei-show-codes"),
-            hideDescendants: document.getElementById("rei-hide-descendants"),
-            toggleView: document.getElementById("rei-toggle-view"),
-            codelist: document.getElementById("rei-codelist"),
-          },
-          currentData: null,
-          isHierarchyView: true,
-          isParentView: false,
-          hierarchySort: "description",
-          nodeClickHandler: null,
-          collapseMode: "none",
-        },
+        currentData: null,
+        isHierarchyView: true,
+        isParentView: false,
+        hierarchySort: "description",
+        nodeClickHandler: null,
+        collapseMode: "none",
       };
 
       // Initial state (parsed early)
@@ -701,18 +616,17 @@
 
         // collect ICD codes used in causes and reis
         const icdSet = new Set();
-        for (const src of ["causes", "reis"]) {
-          const obj = window[src] || {};
-          for (const info of Object.values(obj)) {
-            if (!info.rows) continue;
-            for (const { code } of info.rows) {
-              const n = normalize(code);
-              if (!n) continue;
-              icdSet.add(n);
-              if (n.length === 3) icdSet.add(n + "X");
-            }
+
+        for (const info of Object.values(window.bundles || {})) {
+          if (!info.codes) continue;
+          for (const code of info.codes) {
+            const n = normalize(code);
+            if (!n) continue;
+            icdSet.add(n);
+            if (n.length === 3) icdSet.add(n + "X");
           }
         }
+
         console.log(icdSet.size);
 
         // collect SNOMED codes mapped from these ICD codes across all variants
@@ -752,29 +666,19 @@
       // Calculates available height from viewport minus other page elements.
       function adjustTableHeights() {
         try {
-          const visibleTab = currentState().tab;
           const lastElBottom = document
-            .querySelector(`#panel-${visibleTab} .summary-wrapper`)
+            .querySelector(`#panel-main .summary-wrapper`)
             .getBoundingClientRect().bottom;
           const footerPadding = 24; // small bottom padding
           const used = lastElBottom + footerPadding;
           const avail = Math.max(120, window.innerHeight - used);
           const wrappers = [
-            document.getElementById("cause-table-wrapper"),
-            document.getElementById("rei-table-wrapper"),
-          ];
-          const hierarchyWrappers = [
-            document.getElementById("cause-hierarchy-wrapper"),
-            document.getElementById("rei-hierarchy-wrapper"),
+            document.getElementById("table-wrapper"),
+            document.getElementById("hierarchy-wrapper"),
           ];
           for (const w of wrappers) {
             if (!w) continue;
             w.style.maxHeight = avail + "px";
-          }
-          // Also apply to hierarchy wrappers
-          for (const hw of hierarchyWrappers) {
-            if (!hw) continue;
-            hw.style.maxHeight = avail + "px";
           }
         } catch (e) {
           console.warn("adjustTableHeights failed", e);
@@ -788,172 +692,119 @@
       );
 
       function populateSelectors() {
-        for (const type of ["cause", "rei"]) {
-          const items = Object.entries(window[`${type}s`])
-            .map(([id, info]) => ({
-              [`${type}_id`]: id,
-              [`${type}_name`]: info.name,
-              bundle_count: Object.keys(info.bundles).length,
-              code_count: info.code_count,
-            }))
-            .sort((a, b) => a[`${type}_name`].localeCompare(b[`${type}_name`]));
+        const items = Object.values(window.bundles).sort((a, b) =>
+          a[`gbd_name`].localeCompare(b[`gbd_name`])
+        );
 
-          CONFIG[type].elements.select.innerHTML = items
-            .map((c) => {
-              const bc = c.bundle_count;
-              const bLabel = bc === 1 ? "1 bundle" : `${bc} bundles`;
-              const codeLabel = c.code_count === 1 ? "1 code" : `${c.code_count} codes`;
-              return `<option value="${c[`${type}_id`]}">${
-                c[`${type}_name`]
-              } (${bLabel}, ${codeLabel})</option>`;
-            })
-            .join("");
-          let desired = null;
-          if (initialState[`${type}_id`]) {
-            const match = items.find(
-              (i) => String(i[`${type}_id`]) === String(initialState[`${type}_id`])
-            );
-            if (match) desired = match[`${type}_id`];
-          }
-          if (desired == null && items[0]) desired = items[0][`${type}_id`];
-          if (desired != null) {
-            CONFIG[type].elements.select.value = String(desired);
-            load(type, desired, true, initialState[`${type}_bundle`]);
-          }
-          CONFIG[type].loaded = true;
-
-          CONFIG[type].elements.select.addEventListener("change", () =>
-            load(type, CONFIG[type].elements.select.value)
-          );
-          CONFIG[type].elements.bundleSelect.addEventListener("change", () => {
-            CONFIG[type].isParentView = false;
-            CONFIG[type].collapseMode = "none";
-            renderRows(type, CONFIG[type].currentData);
-            updateURL({
-              variant: currentVariant,
-              [type + "_id"]: CONFIG[type].elements.select.value,
-              [type + "_bundle"]:
-                CONFIG[type].elements.bundleSelect.value === "__ALL__"
-                  ? ""
-                  : CONFIG[type].elements.bundleSelect.value,
-              [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: CONFIG[type].isParentView,
-              [type + "_collapse"]: CONFIG[type].collapseMode,
-              [type + "_sort"]: CONFIG[type].hierarchySort,
-            });
-          });
-
-          // Add toggle view event listener
-          CONFIG[type].elements.toggleView.addEventListener("click", (ev) => {
-            ev.preventDefault();
-            console.log(
-              `[toggle] Clicked toggle for ${type}, current isHierarchyView: ${CONFIG[type].isHierarchyView}`
-            );
-            CONFIG[type].isHierarchyView = !CONFIG[type].isHierarchyView;
-            console.log(`[toggle] New isHierarchyView: ${CONFIG[type].isHierarchyView}`);
-            renderRows(type, CONFIG[type].currentData);
-            updateURL({
-              variant: currentVariant,
-              [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: CONFIG[type].isParentView,
-              [type + "_collapse"]: CONFIG[type].collapseMode,
-              [type + "_sort"]: CONFIG[type].hierarchySort,
-            });
-          });
-
-          // Add parent group event listener
-          CONFIG[type].elements.hierarchyWrapper.addEventListener("click", (ev) => {
-            if (ev.target.id === `${type}-parent-toggle`) {
-              ev.preventDefault();
-              console.log(`[parent] Clicked parent toggle for ${type}`);
-              CONFIG[type].isParentView = !CONFIG[type].isParentView;
-              console.log(`[parent] New isParentView: ${CONFIG[type].isParentView}`);
-              renderRows(type, CONFIG[type].currentData);
-              updateURL({
-                variant: currentVariant,
-                [type + "_parent"]: CONFIG[type].isParentView,
-                [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
-                [type + "_collapse"]: CONFIG[type].collapseMode,
-                [type + "_sort"]: CONFIG[type].hierarchySort,
-              });
-            }
-          });
+        CONFIG.elements.select.innerHTML = items
+          .map((c) => {
+            const codeLabel = c.code_count === 1 ? "1 code" : `${c.code_count} codes`;
+            return `<option value="${c.bundle_id}">${c.gbd_name} | ${c.bundle_name} (${
+              c.type === "cause" ? "Cause" : "Rei"
+            }: ${codeLabel})</option>`;
+          })
+          .join("");
+        let desired = null;
+        if (initialState.id) {
+          const match = items.find((i) => String(i.bundle_id) === String(initialState.id));
+          if (match) desired = match.bundle_id;
         }
+        if (desired == null && items[0]) desired = items[0].bundle_id;
+        if (desired != null) {
+          CONFIG.elements.select.value = String(desired);
+          load(desired, true, initialState.bundle);
+        }
+        CONFIG.loaded = true;
+
+        CONFIG.elements.select.addEventListener("change", () => {
+          load(CONFIG.elements.select.value);
+          CONFIG.isParentView = false;
+          CONFIG.collapseMode = "none";
+          renderRows(CONFIG.currentData);
+          updateURL({
+            variant: currentVariant,
+            ["id"]: CONFIG.elements.select.value,
+            ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+            ["parent"]: CONFIG.isParentView,
+            ["collapse"]: CONFIG.collapseMode,
+            ["sort"]: CONFIG.hierarchySort,
+          });
+        });
+
+        // Add toggle view event listener
+        CONFIG.elements.toggleView.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          console.log(
+            `[toggle] Clicked toggle, current isHierarchyView: ${CONFIG.isHierarchyView}`
+          );
+          CONFIG.isHierarchyView = !CONFIG.isHierarchyView;
+          console.log(`[toggle] New isHierarchyView: ${CONFIG.isHierarchyView}`);
+          renderRows(CONFIG.currentData);
+          updateURL({
+            variant: currentVariant,
+            ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+            ["parent"]: CONFIG.isParentView,
+            ["collapse"]: CONFIG.collapseMode,
+            ["sort"]: CONFIG.hierarchySort,
+          });
+        });
+
+        // Add parent group event listener
+        CONFIG.elements.hierarchyWrapper.addEventListener("click", (ev) => {
+          if (ev.target.id === `parent-toggle`) {
+            ev.preventDefault();
+            console.log(`[parent] Clicked parent toggle`);
+            CONFIG.isParentView = !CONFIG.isParentView;
+            console.log(`[parent] New isParentView: ${CONFIG.isParentView}`);
+            renderRows(CONFIG.currentData);
+            updateURL({
+              variant: currentVariant,
+              ["parent"]: CONFIG.isParentView,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["collapse"]: CONFIG.collapseMode,
+              ["sort"]: CONFIG.hierarchySort,
+            });
+          }
+        });
       }
 
-      function load(type, id, fromPop = false, presetBundle = null) {
-        const bundleSelect = CONFIG[type].elements.bundleSelect;
-        const singleBundleLabel = CONFIG[type].elements.singleBundleLabel;
+      function load(id, fromPop = false, presetBundle = null) {
+        const select = CONFIG.elements.select;
 
-        const data = window[`${type}s`][id];
+        const data = window.bundles[id];
 
-        CONFIG[type].currentData = data;
+        CONFIG.currentData = data;
         if (!fromPop) {
-          CONFIG[type].isParentView = false;
-          CONFIG[type].collapseMode = "none";
-          if (window.hierarchyCollapsedState && window.hierarchyCollapsedState[type]) {
-            window.hierarchyCollapsedState[type] = {};
-          }
-        } else if (!CONFIG[type].collapseMode) {
-          CONFIG[type].collapseMode = "none";
+          CONFIG.isParentView = false;
+          CONFIG.collapseMode = "none";
+          window.hierarchyCollapsedState = {};
+        } else if (!CONFIG.collapseMode) {
+          CONFIG.collapseMode = "none";
         }
-        const bundleKeys =
-          Object.keys(data.bundles).map((b) => ({
-            bundle_id: b,
-            bundle_name: data.bundles[b].bundle_name,
-            code_count: data.bundles[b].code_count,
-          })) || [];
-        if (bundleKeys.length > 1) {
-          bundleSelect.innerHTML =
-            `<option value="__ALL__">All bundles (${bundleKeys.length})</option>` +
-            bundleKeys
-              .map(
-                (b) =>
-                  `<option value="${b.bundle_id}">${b.bundle_name} (${b.code_count} codes)</option>`
-              )
-              .join("");
-          bundleSelect.classList.remove("hidden");
-          singleBundleLabel.classList.add("hidden");
-          if (presetBundle && bundleKeys.some((b) => b.bundle_id === presetBundle))
-            bundleSelect.value = presetBundle;
-          else bundleSelect.value = "__ALL__";
-        } else if (bundleKeys.length === 1) {
-          bundleSelect.classList.add("hidden");
-          bundleSelect.innerHTML = "";
-          singleBundleLabel.textContent = `${bundleKeys[0].bundle_name} (${bundleKeys[0].code_count} codes)`;
-          singleBundleLabel.classList.remove("hidden");
-        } else {
-          bundleSelect.classList.add("hidden");
-          singleBundleLabel.classList.add("hidden");
-        }
-        renderRows(type, data);
+        renderRows(data);
         if (!fromPop) {
           updateURL({
             variant: currentVariant,
-            [type + "_id"]: id,
-            [type + "_bundle"]:
-              bundleSelect.value && bundleSelect.value !== "__ALL__" ? bundleSelect.value : "",
-            [type + "_view"]: CONFIG[type].isHierarchyView ? "hierarchy" : "table",
-            [type + "_parent"]: CONFIG[type].isParentView,
-            [type + "_collapse"]: CONFIG[type].collapseMode,
-            [type + "_sort"]: CONFIG[type].hierarchySort,
+            ["id"]: id,
+            ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+            ["parent"]: CONFIG.isParentView,
+            ["collapse"]: CONFIG.collapseMode,
+            ["sort"]: CONFIG.hierarchySort,
           });
         }
       }
 
-      function renderRows(type, data) {
-        const config = CONFIG[type];
+      function renderRows(data) {
         const {
           tableWrapper,
           hierarchyWrapper,
-          bundleSelect,
           summary,
           codelist,
           showCodes,
           hideDescendants,
           toggleView,
           stackedMeter,
-        } = config.elements;
+        } = CONFIG.elements;
 
         if (!data || !data.rows) {
           tableWrapper.innerHTML = "";
@@ -962,12 +813,12 @@
         }
 
         // Update toggle button text
-        toggleView.textContent = config.isHierarchyView
+        toggleView.textContent = CONFIG.isHierarchyView
           ? "Switch to table view"
           : "Switch to hierarchy view";
 
         // Show/hide appropriate wrapper
-        if (config.isHierarchyView) {
+        if (CONFIG.isHierarchyView) {
           tableWrapper.classList.add("hidden");
           hierarchyWrapper.classList.remove("hidden");
           hideDescendants.parentElement.style.display = "none"; // Hide descendant toggle in hierarchy view
@@ -977,32 +828,22 @@
           hideDescendants.parentElement.style.display = ""; // Show descendant toggle in table view
         }
 
-        if (config.isHierarchyView) {
-          renderHierarchy(type, data);
+        if (CONFIG.isHierarchyView) {
+          renderHierarchy(data);
         } else {
-          renderTable(type, data);
+          renderTable(data);
         }
       }
 
-      function renderTable(type, data) {
-        const {
-          tableWrapper,
-          bundleSelect,
-          summary,
-          codelist,
-          showCodes,
-          hideDescendants,
-          stackedMeter,
-        } = CONFIG[type].elements;
+      function renderTable(data) {
+        const { tableWrapper, summary, codelist, showCodes, hideDescendants, stackedMeter } =
+          CONFIG.elements;
         if (!data || !data.rows) {
           tableWrapper.innerHTML = "";
           return;
         }
-        // New behavior: compute SNOMED summary from selected codelist rows
-        const selectedBundle = bundleSelect.value;
-        const rows = data.rows.filter(
-          (r) => !selectedBundle || selectedBundle === "__ALL__" || r.bundle_id === selectedBundle
-        );
+        // Since we're now showing one bundle per selection, use all rows
+        const rows = data.rows;
         // build normalized ICD set
         function normalize(icd) {
           if (!icd) return "";
@@ -1304,18 +1145,13 @@
         return rootNodes;
       }
 
-      function renderHierarchy(type, data) {
-        console.log(`[renderHierarchy] Starting hierarchy render for ${type}`);
-        const configState = CONFIG[type];
-        const { hierarchyWrapper, bundleSelect, summary, codelist, showCodes, stackedMeter } =
-          configState.elements;
-        const sortOption = configState.hierarchySort || "description";
+      function renderHierarchy(data) {
+        console.log(`[renderHierarchy] Starting hierarchy render`);
+        const { hierarchyWrapper, summary, codelist, showCodes, stackedMeter } = CONFIG.elements;
+        const sortOption = CONFIG.hierarchySort || "description";
 
-        // Get the filtered rows based on bundle selection
-        const selectedBundle = bundleSelect.value;
-        const rows = data.rows.filter(
-          (r) => !selectedBundle || selectedBundle === "__ALL__" || r.bundle_id === selectedBundle
-        );
+        // Use all rows since we're showing one bundle per selection
+        const rows = data.rows;
 
         // Build normalized ICD set
         function normalize(icd) {
@@ -1432,7 +1268,7 @@
         let rootNodes = findRootNodes(codelistSnList);
 
         // Get P_c threshold from input (default 0.5)
-        let thresholdInput = document.getElementById(`${type}-pc-threshold`);
+        let thresholdInput = document.getElementById(`pc-threshold`);
         const pcThreshold = thresholdInput ? parseFloat(thresholdInput.value) || 0.5 : 0.5;
 
         // Find additional parent codes based on P_c threshold (matches Python script logic)
@@ -1476,13 +1312,10 @@
         if (!window.hierarchyCollapsedState) {
           window.hierarchyCollapsedState = {};
         }
-        if (!window.hierarchyCollapsedState[type]) {
-          window.hierarchyCollapsedState[type] = {};
-        }
         // Recalculate roots including the new parent codes
         const allCodes = [...codelistSnList, ...rootAdditions];
         let newRoots = findRootNodes(allCodes);
-        if (configState.isParentView) {
+        if (CONFIG.isParentView) {
           rootNodes = newRoots;
         }
         const newRootCount = newRoots.length;
@@ -1537,7 +1370,7 @@
           }
 
           const currentPath = [...parentPath, code];
-          const pathKey = `${type}|${currentPath.join("|")}`;
+          const pathKey = `${currentPath.join("|")}`;
 
           let baseData;
           if (isInCodelist) {
@@ -1613,7 +1446,7 @@
             children: childNodes,
             hasChildren: childNodes.length > 0,
             pathKey,
-            isCollapsed: window.hierarchyCollapsedState[type][pathKey] || false,
+            isCollapsed: window.hierarchyCollapsedState[pathKey] || false,
           };
         }
 
@@ -1757,22 +1590,22 @@
 
         const hierarchyToolBar = `
           <div class="hierarchy-toolbar">
-            <button id="${type}-parent-toggle" class="pure-button pure-button-primary${
-          newRootCount === originalRootCount ? " pure-button-disabled" : ""
-        }" ${
+            <button id="parent-toggle" class="pure-button pure-button-primary${
+              newRootCount === originalRootCount ? " pure-button-disabled" : ""
+            }" ${
           newRootCount === originalRootCount
             ? 'disabled title="No parent codes meet the threshold"'
             : `title="Show parent codes where ≥${(pcThreshold * 100).toFixed(
                 0
               )}% of their children are in the codelist"`
         }>
-              ${configState.isParentView ? "Revert to original roots" : "Group to possible parents"}
+              ${CONFIG.isParentView ? "Revert to original roots" : "Group to possible parents"}
             </button>
             <label class="h4">
               Parent threshold&nbsp;
               <input
                 type="number"
-                id="${type}-pc-threshold"
+                id="pc-threshold"
                 min="0"
                 max="1"
                 step="0.05"
@@ -1781,8 +1614,8 @@
                 title="Minimum proportion of parent's children required to add parent (0-1)"
               />
             </label>|
-            <button id="${type}-collapse-all" class="pure-button" title="Collapse all">Collapse all</button>
-            <button id="${type}-expand-all" class="pure-button" title="Expand all">Expand all</button>
+            <button id="collapse-all" class="pure-button" title="Collapse all">Collapse all</button>
+            <button id="expand-all" class="pure-button" title="Expand all">Expand all</button>
           </div>
         `;
 
@@ -1791,13 +1624,13 @@
             <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
             <span style="width:170px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
-              <button type="button" id="${type}-children-sort" class="hierarchy-sort-button" title="Toggle sibling sort by % of child terms">% of child terms</button>
+              <button type="button" id="children-sort" class="hierarchy-sort-button" title="Toggle sibling sort by % of child terms">% of child terms</button>
             </span>
             <span style="width:70px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
-              <button type="button" id="${type}-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
+              <button type="button" id="usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage">Usage</button>
             </span>
             <span style="flex:1;margin-left:12px;display:flex;align-items:center;padding-left:20px;">
-              <button type="button" id="${type}-total-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage including descendants">Usage (including descendants)</button>
+              <button type="button" id="total-usage-sort" class="hierarchy-sort-button" title="Toggle sibling sort by usage including descendants">Usage (including descendants)</button>
             </span>
           </div>`;
 
@@ -1812,9 +1645,9 @@
 
         hierarchyWrapper.innerHTML = hierarchyHtml;
 
-        const childrenSortBtn = document.getElementById(`${type}-children-sort`);
-        const usageSortBtn = document.getElementById(`${type}-usage-sort`);
-        const totalSortBtn = document.getElementById(`${type}-total-usage-sort`);
+        const childrenSortBtn = document.getElementById(`children-sort`);
+        const usageSortBtn = document.getElementById(`usage-sort`);
+        const totalSortBtn = document.getElementById(`total-usage-sort`);
         const childrenBaseLabel = "% of child terms";
         const usageBaseLabel = "Usage";
         const totalBaseLabel = "Usage (including descendants)";
@@ -1833,7 +1666,7 @@
         }
 
         function updateSortControls() {
-          const current = configState.hierarchySort || "description";
+          const current = CONFIG.hierarchySort || "description";
           if (childrenSortBtn) {
             let label = childrenBaseLabel;
             if (current === "children-desc") label += " ↓";
@@ -1863,60 +1696,60 @@
         if (childrenSortBtn) {
           childrenSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = configState.hierarchySort || "description";
-            configState.hierarchySort = cycleSortOption(current, "children");
-            renderHierarchy(type, data);
+            const current = CONFIG.hierarchySort || "description";
+            CONFIG.hierarchySort = cycleSortOption(current, "children");
+            renderHierarchy(data);
             updateURL({
               variant: currentVariant,
-              [type + "_sort"]: configState.hierarchySort,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_collapse"]: configState.collapseMode,
+              ["sort"]: CONFIG.hierarchySort,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["collapse"]: CONFIG.collapseMode,
             });
           });
         }
         if (usageSortBtn) {
           usageSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = configState.hierarchySort || "description";
-            configState.hierarchySort = cycleSortOption(current, "usage");
-            renderHierarchy(type, data);
+            const current = CONFIG.hierarchySort || "description";
+            CONFIG.hierarchySort = cycleSortOption(current, "usage");
+            renderHierarchy(data);
             updateURL({
               variant: currentVariant,
-              [type + "_sort"]: configState.hierarchySort,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_collapse"]: configState.collapseMode,
+              ["sort"]: CONFIG.hierarchySort,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["collapse"]: CONFIG.collapseMode,
             });
           });
         }
         if (totalSortBtn) {
           totalSortBtn.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const current = configState.hierarchySort || "description";
-            configState.hierarchySort = cycleSortOption(current, "total");
-            renderHierarchy(type, data);
+            const current = CONFIG.hierarchySort || "description";
+            CONFIG.hierarchySort = cycleSortOption(current, "total");
+            renderHierarchy(data);
             updateURL({
               variant: currentVariant,
-              [type + "_sort"]: configState.hierarchySort,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_collapse"]: configState.collapseMode,
+              ["sort"]: CONFIG.hierarchySort,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["collapse"]: CONFIG.collapseMode,
             });
           });
         }
 
         updateSortControls();
 
-        thresholdInput = document.getElementById(`${type}-pc-threshold`);
+        thresholdInput = document.getElementById("pc-threshold");
         thresholdInput.addEventListener("change", () => {
-          const data = CONFIG[type].currentData;
-          if (data) renderRows(type, data);
+          const data = CONFIG.currentData;
+          if (data) renderRows(data);
         });
 
         // Wire collapse-all / expand-all buttons (operate in-place)
-        const collapseAllBtn = document.getElementById(`${type}-collapse-all`);
-        const expandAllBtn = document.getElementById(`${type}-expand-all`);
+        const collapseAllBtn = document.getElementById("collapse-all");
+        const expandAllBtn = document.getElementById("expand-all");
         function setAllCollapsed(collapsed) {
           const nodes = hierarchyWrapper.querySelectorAll(".hierarchy-node.has-children");
           nodes.forEach((n) => {
@@ -1928,44 +1761,44 @@
             if (next && next.classList.contains("hierarchy-children")) {
               next.style.display = collapsed ? "none" : "";
             }
-            window.hierarchyCollapsedState[type][key] = collapsed;
+            window.hierarchyCollapsedState[key] = collapsed;
           });
         }
-        if (configState.collapseMode === "collapsed") {
+        if (CONFIG.collapseMode === "collapsed") {
           setAllCollapsed(true);
-        } else if (configState.collapseMode === "expanded") {
+        } else if (CONFIG.collapseMode === "expanded") {
           setAllCollapsed(false);
         }
         if (collapseAllBtn)
           collapseAllBtn.onclick = (ev) => {
             ev.preventDefault();
             setAllCollapsed(true);
-            configState.collapseMode = "collapsed";
+            CONFIG.collapseMode = "collapsed";
             updateURL({
               variant: currentVariant,
-              [type + "_collapse"]: configState.collapseMode,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_sort"]: configState.hierarchySort,
+              ["collapse"]: CONFIG.collapseMode,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["sort"]: CONFIG.hierarchySort,
             });
           };
         if (expandAllBtn)
           expandAllBtn.onclick = (ev) => {
             ev.preventDefault();
             setAllCollapsed(false);
-            configState.collapseMode = "expanded";
+            CONFIG.collapseMode = "expanded";
             updateURL({
               variant: currentVariant,
-              [type + "_collapse"]: configState.collapseMode,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_sort"]: configState.hierarchySort,
+              ["collapse"]: CONFIG.collapseMode,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["sort"]: CONFIG.hierarchySort,
             });
           };
 
         // Add click handlers for collapse/expand (remove old listeners first)
-        if (configState.nodeClickHandler) {
-          hierarchyWrapper.removeEventListener("click", configState.nodeClickHandler);
+        if (CONFIG.nodeClickHandler) {
+          hierarchyWrapper.removeEventListener("click", CONFIG.nodeClickHandler);
         }
         const nodeClickHandler = (e) => {
           const node = e.target.closest(".hierarchy-node.has-children");
@@ -1977,15 +1810,15 @@
 
           // Update DOM in-place: toggle class, update state, update toggle icon, show/hide children
           node.classList.toggle("collapsed", newCollapsed);
-          window.hierarchyCollapsedState[type][pathKey] = newCollapsed;
-          if (configState.collapseMode !== "none") {
-            configState.collapseMode = "none";
+          window.hierarchyCollapsedState[pathKey] = newCollapsed;
+          if (CONFIG.collapseMode !== "none") {
+            CONFIG.collapseMode = "none";
             updateURL({
               variant: currentVariant,
-              [type + "_collapse"]: configState.collapseMode,
-              [type + "_view"]: configState.isHierarchyView ? "hierarchy" : "table",
-              [type + "_parent"]: configState.isParentView,
-              [type + "_sort"]: configState.hierarchySort,
+              ["collapse"]: CONFIG.collapseMode,
+              ["view"]: CONFIG.isHierarchyView ? "hierarchy" : "table",
+              ["parent"]: CONFIG.isParentView,
+              ["sort"]: CONFIG.hierarchySort,
             });
           }
 
@@ -1998,7 +1831,7 @@
           }
         };
         hierarchyWrapper.addEventListener("click", nodeClickHandler);
-        configState.nodeClickHandler = nodeClickHandler;
+        CONFIG.nodeClickHandler = nodeClickHandler;
 
         // Update summary and other elements (reuse logic from table view)
         const snCount = codelistRows.length;
@@ -2065,15 +1898,16 @@
         return json;
       }
 
-      function preprocessGBD(obj) {
+      function preprocessGBD(obj, type) {
         const t0 = performance.now();
+        const codelists = {};
         let rowTotal = 0;
         for (const [id, info] of Object.entries(obj)) {
           const displayName = info.name || "";
-          const rows = [];
           const globalCodes = new Set();
           if (info.bundles && typeof info.bundles === "object") {
             for (const [bundleId, bundle] of Object.entries(info.bundles)) {
+              const rows = [];
               const codes = Array.isArray(bundle.cause_codes) ? bundle.cause_codes : [];
               bundle.code_count = codes.length;
               for (const code of codes) {
@@ -2081,20 +1915,30 @@
                 rows.push({ bundle_id: bundleId, code });
                 globalCodes.add(code);
               }
+              if (codelists[bundleId]) {
+                console.warn(`[preprocessGBD] duplicate bundle ID ${bundleId} for ${id}`);
+                continue;
+              }
+              codelists[bundleId] = {
+                gbd_id: id,
+                gbd_name: displayName,
+                bundle_id: bundleId,
+                bundle_name: bundle.bundle_name || "",
+                codes: bundle.cause_codes,
+                code_count: bundle.code_count,
+                type,
+                rows,
+              };
             }
           }
-          info.rows = rows;
           info.code_count = globalCodes.size;
           info.name = displayName;
-          rowTotal += rows.length;
         }
         const t1 = performance.now();
         console.log(
-          `[preprocessGBD] objects=${Object.keys(obj).length} rows=${rowTotal} time ${(
-            t1 - t0
-          ).toFixed(1)}ms`
+          `[preprocessGBD] objects=${Object.keys(obj).length} time ${(t1 - t0).toFixed(1)}ms`
         );
-        return obj;
+        return codelists;
       }
 
       function buildVariantMaps(rawSnomed, rawIcd) {
@@ -2145,8 +1989,7 @@
         window.snomedMap = maps.snomedMap; // backward compatibility for renderRows
         window.icdMap = maps.icdMap;
         console.log(`[variant] switched to ${v}`);
-        if (CONFIG.cause.currentData) renderRows("cause", CONFIG.cause.currentData);
-        if (CONFIG.rei.currentData) renderRows("rei", CONFIG.rei.currentData);
+        if (CONFIG.currentData) renderRows(CONFIG.currentData);
         // adjust table heights after variant switch
         adjustTableHeights();
         if (syncURL) updateURL({ variant: v }, pushHistory);
@@ -2163,8 +2006,9 @@
             fetchJson("/static/snomed-map-to-icd10.json.br"),
             fetchJson("/static/icd10-map-to-snomed.json.br"),
           ]);
-          window.causes = preprocessGBD(rawCauses);
-          window.reis = preprocessGBD(rawReis);
+          window.causes = preprocessGBD(rawCauses, "cause");
+          window.reis = preprocessGBD(rawReis, "rei");
+          window.bundles = { ...window.causes, ...window.reis };
           window.variantMaps = buildVariantMaps(snToIcd.mappings || {}, icdToSn.mappings || {});
 
           await waitUntilReady();
@@ -2194,6 +2038,55 @@
       );
 
       initialLoad();
+    </script>
+    <script>
+      // "What's this" jumbotron behaviour
+      (function () {
+        const openLink = document.getElementById("whats-this-link");
+        const backdrop = document.getElementById("wt-backdrop");
+        const jumbo = document.getElementById("wt-jumbotron");
+        const closeBtn = document.getElementById("wt-close");
+        let lastFocused = null;
+
+        function showJumbotron() {
+          lastFocused = document.activeElement;
+          backdrop.style.display = "block";
+          jumbo.style.display = "block";
+          backdrop.setAttribute("aria-hidden", "false");
+          // move focus into dialog
+          closeBtn.focus();
+        }
+
+        function hideJumbotron() {
+          backdrop.style.display = "none";
+          jumbo.style.display = "none";
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+        }
+
+        openLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          showJumbotron();
+        });
+
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          hideJumbotron();
+        });
+
+        backdrop.addEventListener("click", (e) => {
+          // clicking on backdrop closes
+          if (e.target === backdrop) hideJumbotron();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (jumbo.style.display === "block") {
+              hideJumbotron();
+            }
+          }
+        });
+      })();
     </script>
   </body>
 </html>
