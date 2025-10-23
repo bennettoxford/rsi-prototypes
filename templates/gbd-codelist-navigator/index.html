@@ -26,6 +26,17 @@
         font-size: 1.25rem;
         margin: 0.75rem;
       }
+      h1.page-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .title-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
       .h2 {
         font-size: 1rem;
         margin-top: 0.5rem;
@@ -248,6 +259,7 @@
       .wt-link {
         margin-left: 1rem;
         color: #40b5ff;
+        text-decoration: none;
       }
       .wt-link:focus {
         text-decoration: none;
@@ -301,9 +313,17 @@
     </style>
   </head>
   <body>
-    <h1>
-      ICD10 Bundle Navigator — SNOMED Summary
+    <h1 class="page-title">
+      <span>ICD10 Bundle Navigator — SNOMED Summary</span>
       <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+      <a
+        id="upload-csv-link"
+        href="#"
+        class="wt-link"
+        style="margin-left: auto"
+        title="Upload your own CSV codelists"
+        >Upload CSV</a
+      >
     </h1>
     <!-- What's this jumbotron + backdrop -->
     <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
@@ -313,6 +333,9 @@
         This tool allows you to explore the Global Burden of Disease (GBD) codelists and their
         mappings to SNOMED CT codes. It includes two types: Cause and REI (risk factor, etiology,
         impairment, and injury).
+      </p>
+      <p>
+        <em>You can also upload your own ICD-10 codelists via the link in the top right.</em>
       </p>
       <h2>How it works</h2>
       <p>
@@ -352,6 +375,32 @@
         <li><strong>Just UK</strong> — Uses only the UK-specific SNOMED CT to ICD-10 mappings</li>
       </ul>
       <p>Changing the variant affects which SNOMED codes are shown for the same ICD-10 codes.</p>
+    </div>
+    <!-- Upload CSV popup + backdrop -->
+    <div id="upload-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+    <div
+      id="upload-jumbotron"
+      class="wt-jumbotron"
+      role="dialog"
+      aria-labelledby="upload-title"
+      aria-modal="true"
+      style="max-width: 760px"
+    >
+      <button class="wt-close" id="upload-close" aria-label="Close">✕</button>
+      <h2 id="upload-title">Upload your own ICD-10 codelists (CSV)</h2>
+      <p>
+        You can replace the built‑in GBD codelists by uploading a CSV file. The file should contain
+        at least the following two columns:
+      </p>
+      <ul>
+        <li><strong>name</strong>: human‑readable codelist name</li>
+        <li><strong>code</strong>: an ICD‑10 code (e.g. A00, A00.1, B20)</li>
+      </ul>
+      <div class="pure-form">
+        <label for="upload-file" class="h2" style="margin: 0">Choose CSV file</label>
+        <input type="file" id="upload-file" accept=".csv" style="margin-top: 0.5rem" />
+        <div id="upload-status" style="margin-top: 0.5rem; font-size: 0.9rem"></div>
+      </div>
     </div>
 
     <div
@@ -699,9 +748,11 @@
         CONFIG.elements.select.innerHTML = items
           .map((c) => {
             const codeLabel = c.code_count === 1 ? "1 code" : `${c.code_count} codes`;
-            return `<option value="${c.bundle_id}">${c.gbd_name} | ${c.bundle_name} (${
-              c.type === "cause" ? "Cause" : "Rei"
-            }: ${codeLabel})</option>`;
+            return `<option value="${c.bundle_id}">${c.gbd_name ? `${c.gbd_name} | ` : ""}${
+              c.bundle_name
+            } (${
+              c.type === "cause" ? "Cause: " : c.type === "rei" ? "REI: " : ""
+            }${codeLabel})</option>`;
           })
           .join("");
         let desired = null;
@@ -2038,6 +2089,149 @@
       );
 
       initialLoad();
+
+      // --- Upload CSV integration -------------------------------------------------------------
+      const uploadBtn = document.getElementById("upload-csv-button");
+      const uploadLink = document.getElementById("upload-csv-link");
+      const uploadBackdrop = document.getElementById("upload-backdrop");
+      const uploadModal = document.getElementById("upload-jumbotron");
+      const uploadClose = document.getElementById("upload-close");
+      const uploadInput = document.getElementById("upload-file");
+      const uploadStatus = document.getElementById("upload-status");
+      let uploadLastFocused = null;
+
+      function showUploadModal() {
+        uploadLastFocused = document.activeElement;
+        uploadStatus.textContent = "";
+        uploadStatus.style.color = "#002147";
+        uploadBackdrop.style.display = "block";
+        uploadModal.style.display = "block";
+        uploadBackdrop.setAttribute("aria-hidden", "false");
+        uploadClose.focus();
+      }
+      function hideUploadModal() {
+        uploadBackdrop.style.display = "none";
+        uploadModal.style.display = "none";
+        uploadBackdrop.setAttribute("aria-hidden", "true");
+        if (uploadLastFocused && typeof uploadLastFocused.focus === "function") {
+          uploadLastFocused.focus();
+        }
+      }
+
+      function parseCsvToBundles(csvText) {
+        // Very lightweight CSV parsing (assumes no embedded commas in fields)
+        const lines = csvText
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        if (lines.length === 0) throw new Error("CSV is empty");
+
+        const header = lines[0].split(",").map((h) => h.trim().toLowerCase());
+        const nameIdx = header.indexOf("name");
+        // accept code aliases casually if provided
+        let codeIdx = header.indexOf("code");
+        if (codeIdx === -1) codeIdx = header.indexOf("icd10");
+        if (codeIdx === -1) codeIdx = header.indexOf("icd");
+        if (nameIdx === -1 || codeIdx === -1) {
+          throw new Error("Header must include at least 'name' and 'code' columns");
+        }
+
+        // assign numeric ids if missing, in order names are first seen
+        const nameToAutoId = new Map();
+        let autoCounter = 0;
+
+        // Temporary grouping: id -> { name, codes:Set }
+        const groups = new Map();
+        for (let i = 1; i < lines.length; i++) {
+          const parts = lines[i].split(",").map((p) => p.trim());
+          const rawName = parts[nameIdx] || "";
+          const rawCode = parts[codeIdx] || "";
+          if (!rawCode) continue; // skip rows without a code
+          const code = rawCode.toUpperCase();
+          if (!nameToAutoId.has(rawName)) nameToAutoId.set(rawName, String(++autoCounter));
+          const gid = nameToAutoId.get(rawName);
+
+          if (!groups.has(gid)) groups.set(gid, { name: rawName || gid, codes: new Set() });
+          const g = groups.get(gid);
+          if (g.name && rawName && g.name !== rawName) {
+            // keep first seen name but warn if inconsistent
+            console.warn(`[upload] Conflicting names for id ${gid}: '${g.name}' vs '${rawName}'`);
+          }
+          g.codes.add(code);
+        }
+
+        if (groups.size === 0) throw new Error("No valid rows found in CSV");
+
+        // Build bundles map compatible with existing app structure
+        const bundles = {};
+        for (const [bundleId, { name, codes }] of groups.entries()) {
+          const codeArr = Array.from(codes);
+          bundles[bundleId] = {
+            gbd_id: "custom",
+            gbd_name: "",
+            bundle_id: bundleId,
+            bundle_name: name || bundleId,
+            codes: codeArr,
+            code_count: codeArr.length,
+            type: "custom",
+            rows: codeArr.map((c) => ({ bundle_id: bundleId, code: c })),
+          };
+        }
+        return bundles;
+      }
+
+      async function handleCsvFile(file) {
+        try {
+          uploadStatus.style.color = "#002147";
+          uploadStatus.textContent = "Reading file…";
+          const text = await file.text();
+          const bundles = parseCsvToBundles(text);
+          // Replace current bundles with uploaded ones
+          window.bundles = bundles;
+          // Rebuild dropdown and select first
+          populateSelectors();
+          // Recompute descendants cache for new ICD set
+          precomputeNeededDescendants();
+          uploadStatus.style.color = "#2e7d32";
+          uploadStatus.textContent = `Loaded ${Object.keys(bundles).length} codelist(s).`;
+          // Close after a short delay
+          setTimeout(() => hideUploadModal(), 600);
+        } catch (e) {
+          console.error(e);
+          uploadStatus.style.color = "#c62828";
+          uploadStatus.textContent = e.message || "Failed to load CSV";
+        }
+      }
+
+      if (uploadBtn) {
+        uploadBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showUploadModal();
+        });
+      }
+      if (uploadLink) {
+        uploadLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          showUploadModal();
+        });
+      }
+      if (uploadClose) {
+        uploadClose.addEventListener("click", (e) => {
+          e.preventDefault();
+          hideUploadModal();
+        });
+      }
+      if (uploadBackdrop) {
+        uploadBackdrop.addEventListener("click", (e) => {
+          if (e.target === uploadBackdrop) hideUploadModal();
+        });
+      }
+      if (uploadInput) {
+        uploadInput.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) handleCsvFile(f);
+        });
+      }
     </script>
     <script>
       // "What's this" jumbotron behaviour
