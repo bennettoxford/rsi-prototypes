@@ -305,16 +305,31 @@
                 }
 
                 const [name, seriesType, lineNumber, qmNodeHash, qmNodeNoCodesHash] = variable;
-                const hasLineNumber = Number.isInteger(lineNumber) && lineNumber > 0;
-                const lineFragment = hasLineNumber ? `#L${lineNumber}` : "";
-                const permalink = `https://github.com/${repository}/blob/${sha}/${filename_path}${lineFragment}`;
+
+                // lineNumber may be either an integer (old behaviour) or a tuple [path, line]
+                // If a tuple is provided, use its path for the permalink and the line for the fragment.
+                let filePathForPermalink = filename_path;
+                let resolvedLineNumber = lineNumber;
+                if (Array.isArray(lineNumber) && lineNumber.length >= 2) {
+                  // Expect [path, line]
+                  filePathForPermalink = lineNumber[0];
+                  resolvedLineNumber = lineNumber[1];
+                }
+
+                const hasLineNumber =
+                  Number.isInteger(resolvedLineNumber) && resolvedLineNumber >= 0;
+                const lineFragment = hasLineNumber ? `#L${resolvedLineNumber}` : "";
+                const permalink = `https://github.com/${repository}/blob/${sha}/${filePathForPermalink}${lineFragment}`;
                 const repolink = `https://github.com/${repository}/tree/${sha}`;
+                const displayFilename = filename_path.replace(/^.*[\\/]/, "");
 
                 rows.push({
                   variable: name || "",
                   repository,
-                  filename,
-                  filename_path,
+                  // Use displayFilename derived from any tuple path, otherwise the previously-extracted filename
+                  filename: displayFilename || filename,
+                  // Prefer the path provided in the tuple (filePathForPermalink) so links and UI reference the same file
+                  filename_path: filePathForPermalink,
                   permalink,
                   repolink,
                   qmNodeHash: qmNodeHash ?? null,
