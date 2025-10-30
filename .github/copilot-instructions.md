@@ -13,8 +13,8 @@ Keep suggestions minimal, consistent, and aligned with this structure.
 - `templates/<kebab-name>/index.html` — Namespaced template for the prototype. Other templates may live in the same folder.
 - `templates/prototype_list.html` — Home page listing all discovered prototypes.
 - `scripts/scaffold_prototype.py` — Creates the prototype and template skeleton.
-- `requirements.txt` — Python deps (Flask, gunicorn) for production
-- `requirements-dev.txt` — Python dev dependencies (e.g., dotenv)
+- `pyproject.toml` — Python dependencies for production and dev
+- `uv.lock` — Locked dependency versions for reproducible builds
 
 ## Conventions (important)
 
@@ -24,7 +24,7 @@ Keep suggestions minimal, consistent, and aligned with this structure.
 - Templates: referenced with namespaced paths, e.g. `render_template("hello-world/index.html", ...)`.
 - Metadata: `info.json` must include `name` and `description`.
 - Styling: templates commonly use Tailwind via CDN. Prefer CDN or inline CSS over additional build steps.
-- Dependencies: avoid adding new pip packages unless necessary. If you must, update `requirements-dev.txt` and keep it lean.
+- Dependencies: avoid adding new packages unless necessary. If you must, update `pyproject.toml` and keep it lean.
 - State: do not rely on local filesystem persistence at runtime; deployment is stateless.
 
 ## Do this when adding a new prototype
@@ -76,8 +76,8 @@ def ping():
 ## Running locally
 
 - Use the README for full setup. Typical flow:
-  - `python3 -m venv .venv && source .venv/bin/activate`
-  - `pip install -r requirements-dev.txt`
+  - `uv venv && source .venv/bin/activate`
+  - `uv sync --extra dev`
   - `FLASK_APP=app.py flask run --host=127.0.0.1 --port=5000`
 
 ## Other notes

@@ -4,17 +4,26 @@ Small Flask demo that hosts multiple "prototypes" (mini apps). Each prototype li
 
 ## Initial local setup
 
-1. Create and activate a virtual environment
+1. [Install uv for your system](https://docs.astral.sh/uv/getting-started/installation/)
+
+2. Create and activate a virtual environment
 
 ```bash
-python3 -m venv .venv
+uv venv
 source .venv/bin/activate
 ```
 
-2. Install dependencies
+3. Install dependencies
 
 ```bash
-pip install -r requirements-dev.txt
+uv sync --extra dev
+```
+
+4. Add the pre-commit hook to update `requirements.txt`
+
+```bash
+cp scripts/pre-commit-hook.sh .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
 ```
 
 ## Running the app locally
