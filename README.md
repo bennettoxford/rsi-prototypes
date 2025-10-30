@@ -19,13 +19,6 @@ source .venv/bin/activate
 uv sync --extra dev
 ```
 
-4. Add the pre-commit hook to update `requirements.txt`
-
-```bash
-cp scripts/pre-commit-hook.sh .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit
-```
-
 ## Running the app locally
 
 ```bash
@@ -71,3 +64,4 @@ The scaffold creates:
 
 - Pushes to the `main` branch trigger a deployment to DigitalOcean App Platform.
 - The live site is available at https://dolphin-app-z2vdi.ondigitalocean.app/.
+- DigitalOcean automatically detects `uv.lock` and installs production dependencies only.
