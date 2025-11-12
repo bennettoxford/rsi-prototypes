@@ -4,28 +4,40 @@ Small Flask demo that hosts multiple "prototypes" (mini apps). Each prototype li
 
 ## Initial local setup
 
-1. [Install uv for your system](https://docs.astral.sh/uv/getting-started/installation/)
+1. Install `just`
 
-2. Create and activate a virtual environment
+```sh
+# macOS
+brew install just
 
-```bash
-uv venv
-source .venv/bin/activate
+# Linux
+# Install from https://github.com/casey/just/releases
+
+# Add completion for your shell. E.g. for bash:
+source <(just --completions bash)
 ```
 
-3. Install dependencies
+2. [Install uv for your system](https://docs.astral.sh/uv/getting-started/installation/)
+
+3. Create a virtual environment and install dependencies
 
 ```bash
-uv sync --extra dev
+just devenv
+```
+
+4. Activate the virtual environment
+
+```bash
+source .venv/bin/activate
 ```
 
 ## Running the app locally
 
 ```bash
-FLASK_APP=app.py flask run --host=127.0.0.1 --port=5000
+just run [PORT]
 ```
 
-Open http://127.0.0.1:5000 to see the prototype list. Individual prototypes are available at `/<kebab-name>/`.
+Starts on port 5000 by default. Open http://127.0.0.1:5000 to see the prototype list. Individual prototypes are available at `/<kebab-name>/`.
 
 ## Shared static files and API
 
