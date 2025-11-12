@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EhrQL Codelist Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .sortable th {
+        cursor: pointer;
+        user-select: none;
+      }
+      .sortable th:hover {
+        background-color: #f3f4f6;
+      }
+      .sort-indicator::after {
+        content: " ↕";
+        opacity: 0.3;
+      }
+      .sort-asc::after {
+        content: " ↑";
+        opacity: 1;
+      }
+      .sort-desc::after {
+        content: " ↓";
+        opacity: 1;
+      }
+      .expandable-row {
+        cursor: pointer;
+      }
+      .expandable-row:hover {
+        background-color: #f9fafb;
+      }
+      .expand-icon {
+        transition: transform 0.2s;
+        display: inline-block;
+      }
+      .expand-icon.expanded {
+        transform: rotate(90deg);
+      }
+      .detail-row {
+        display: none;
+        background-color: #f9fafb;
+      }
+      .detail-row.visible {
+        display: table-row;
+      }
+      .nested-table {
+        margin: 1rem;
+        border: 1px solid #e5e7eb;
+      }
+      
+      /* Sub-table styles */
+      .version-row {
+        cursor: pointer;
+      }
+      .version-row:hover {
+        background-color: #f3f4f6;
+      }
+      .version-detail-row {
+        display: none;
+        background-color: #fafafa;
+      }
+      .version-detail-row.visible {
+        display: table-row;
+      }
+      .sub-nested-table {
+        margin: 0.5rem 1rem;
+        border: 1px solid #e5e7eb;
+        background-color: white;
+      }
+      
+      /* Loading spinner styles */
+      .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+      }
+      .spinner {
+        border: 4px solid #f3f4f6;
+        border-top: 4px solid #3b82f6;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .loading-text {
+        margin-top: 1rem;
+        color: #6b7280;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="min-h-screen py-8">
+      <div class="max-w-7xl mx-auto px-4">
+        <header class="mb-8">
+          <h1 class="text-3xl font-bold text-gray-900">EhrQL Codelist Explorer</h1>
+          <p class="text-gray-600 mt-2">Explore codelists, versions, and usage across OpenSAFELY repos</p>
+        </header>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="bg-white rounded-lg shadow">
+          <div class="loading-container">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading codelists and analyzing usage...</div>
+          </div>
+        </div>
+
+        <!-- Main Content (hidden until loaded) -->
+        <div id="mainContent" style="display: none;">
+          <!-- Search & Filters -->
+          <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <div class="space-y-4">
+              <div>
+                <label for="searchInput" class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search for codelists (e.g., 'renal pincer' finds renal codelists in pincer org)..."
+                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Codelists Table -->
+          <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200 sortable">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8"></th>
+                  <th data-sort="hash" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                  Codelist Name
+                </th>
+                <th data-sort="orgUser" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                  Org/User
+                </th>
+                <th data-sort="versions" style="width:140px" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                  # Versions
+                </th>
+                <th data-sort="variables" style="width:150px" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                  # Variables
+                </th>
+                <th data-sort="repos" style="width:120px" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                  # Repos
+                </th>
+              </tr>
+            </thead>
+            <tbody id="codelistsTableBody" class="bg-white divide-y divide-gray-200">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        </div>
+        <!-- End of Main Content -->
+      </div>
+    </div>
+
+      <!-- Jobs Section -->
+      <div id="jobs-section" class="tab-content hidden">
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="p-4 bg-gray-50 border-b border-gray-200">
+            <div class="flex justify-between items-center mb-3">
+              <h2 class="text-lg font-semibold text-gray-900">OpenSAFELY Jobs Data</h2>
+              <span id="jobsFilteredCount" class="text-sm text-gray-600"></span>
+            </div>
+            <div class="flex gap-4">
+              <select id="statusFilter" class="px-3 py-2 border border-gray-300 rounded-md text-sm">
+                <option value="">All Statuses</option>
+                <option value="succeeded">Succeeded</option>
+                <option value="failed">Failed</option>
+                <option value="unknown">Unknown</option>
+              </select>
+              <button id="clearFilters" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-900">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 sortable">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                    data-sort="url"
+                  >
+                    Repository URL
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                    data-sort="sha"
+                  >
+                    SHA
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                    data-sort="created_at"
+                  >
+                    Created
+                  </th>
+                  <th
+                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                    data-sort="_status"
+                  >
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody" class="bg-white divide-y divide-gray-200">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+      // Data storage
+      let codelistsData = []; // Grouped by codelist base slug
+      let jobsData = [];
+      let filteredCodelistsData = [];
+      let sortState = { column: null, direction: null };
+      let expandedRows = new Set();
+      let expandedVersions = new Set(); // Track expanded version rows
+
+      // Load and process data
+      async function loadData() {
+        try {
+          // Load codelists JSON
+          const codelistsResponse = await fetch("/static/ehrql_codelists.json");
+          const codelistsJson = await codelistsResponse.json();
+
+          // Load jobs CSV
+          const jobsResponse = await fetch("/static/All.jobs-data-2025-11-10.18_25_26.csv");
+          const jobsText = await jobsResponse.text();
+          jobsData = parseCSV(jobsText);
+
+          // Build mapping: base_slug -> versions -> version data
+          const codelistsMap = {};
+          
+          // Process signatures (hashes) to extract codelist info
+          if (codelistsJson.signatures) {
+            for (const [hashId, sigData] of Object.entries(codelistsJson.signatures)) {
+              for (const [fileName, variables] of Object.entries(sigData)) {
+                for (const [varName, codelists] of Object.entries(variables)) {
+                  for (const cl of codelists) {
+                    if (Array.isArray(cl) && cl.length > 0 && cl[0]) {
+                      const fullSlug = String(cl[0]);
+                      const parts = fullSlug.split('/').filter(p => p);
+                      
+                      if (parts.length >= 3) {
+                        const baseSlug = '/' + parts.slice(0, -1).join('/');
+                        const tag = parts[parts.length - 1];
+                        
+                        if (!codelistsMap[baseSlug]) {
+                          codelistsMap[baseSlug] = {
+                            baseSlug: baseSlug,
+                            versions: {}
+                          };
+                        }
+                        
+                        if (!codelistsMap[baseSlug].versions[tag]) {
+                          codelistsMap[baseSlug].versions[tag] = {
+                            tag: tag,
+                            fullSlug: fullSlug,
+                            hashes: new Set(),
+                            repos: new Set(),
+                            commits: new Set(),
+                            variables: new Set()
+                          };
+                        }
+                        
+                        codelistsMap[baseSlug].versions[tag].hashes.add(hashId);
+                        codelistsMap[baseSlug].versions[tag].variables.add(varName);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          
+          // Map repos/commits to codelist versions via hashes
+          if (codelistsJson.projects) {
+            for (const [projectName, commits] of Object.entries(codelistsJson.projects)) {
+              for (const [commitSha, hashId] of Object.entries(commits)) {
+                // Find codelists used by this hash
+                if (codelistsJson.signatures && codelistsJson.signatures[hashId]) {
+                  const sigData = codelistsJson.signatures[hashId];
+                  for (const [fileName, variables] of Object.entries(sigData)) {
+                    for (const [varName, codelists] of Object.entries(variables)) {
+                      for (const cl of codelists) {
+                        if (Array.isArray(cl) && cl.length > 0 && cl[0]) {
+                          const fullSlug = String(cl[0]);
+                          const parts = fullSlug.split('/').filter(p => p);
+                          
+                          if (parts.length >= 3) {
+                            const baseSlug = '/' + parts.slice(0, -1).join('/');
+                            const tag = parts[parts.length - 1];
+                            
+                            if (codelistsMap[baseSlug] && codelistsMap[baseSlug].versions[tag]) {
+                              codelistsMap[baseSlug].versions[tag].repos.add(projectName);
+                              codelistsMap[baseSlug].versions[tag].commits.add(commitSha);
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          // Convert to array and calculate aggregate stats
+          codelistsData = Object.values(codelistsMap).map((cl) => {
+            // Calculate all repos and variables across all versions
+            const allRepos = new Set();
+            const allVariables = new Set();
+            const versionsList = [];
+            
+            for (const [tag, versionData] of Object.entries(cl.versions)) {
+              // Convert Sets to Arrays for this version
+              const versionRepos = Array.from(versionData.repos);
+              const versionCommits = Array.from(versionData.commits);
+              const versionVariables = Array.from(versionData.variables);
+              
+              versionRepos.forEach(r => allRepos.add(r));
+              versionVariables.forEach(v => allVariables.add(v));
+              
+              // Calculate job dates for each repo using this version
+              const repoJobData = [];
+              for (const repo of versionRepos) {
+                const repoCommits = versionCommits.filter(commit => {
+                  // Find which commits belong to this repo
+                  // We need to match commits to repos through the projects mapping
+                  return true; // For now, consider all commits (we'll refine this)
+                });
+                
+                const repoCommitsLower = repoCommits.map(c => c.toLowerCase());
+                const repoJobs = jobsData.filter(job => {
+                  const repoPath = job.url.replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
+                  const jobSha = (job.sha || "").toLowerCase();
+                  return repoPath === repo && repoCommitsLower.includes(jobSha);
+                });
+
+                const repoJobDates = repoJobs
+                  .map(job => new Date(job.created_at).getTime())
+                  .filter(ts => !isNaN(ts));
+
+                repoJobData.push({
+                  repo: repo,
+                  firstJobUse: repoJobDates.length > 0 ? new Date(Math.min(...repoJobDates)) : null,
+                  lastJobUse: repoJobDates.length > 0 ? new Date(Math.max(...repoJobDates)) : null,
+                });
+              }
+              
+              // Calculate overall job dates for this specific version
+              const versionCommitsLower = versionCommits.map(c => c.toLowerCase());
+              const matchingJobs = jobsData.filter(job => {
+                const repoPath = job.url.replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
+                const jobSha = (job.sha || "").toLowerCase();
+                return versionRepos.includes(repoPath) && versionCommitsLower.includes(jobSha);
+              });
+
+              const jobDates = matchingJobs
+                .map(job => new Date(job.created_at).getTime())
+                .filter(ts => !isNaN(ts));
+
+              versionsList.push({
+                tag: tag,
+                fullSlug: versionData.fullSlug,
+                repos: versionRepos,
+                repoJobData: repoJobData, // Per-repo job dates
+                commits: versionCommits,
+                variables: versionVariables.length,
+                firstJobUse: jobDates.length > 0 ? new Date(Math.min(...jobDates)) : null,
+                lastJobUse: jobDates.length > 0 ? new Date(Math.max(...jobDates)) : null,
+              });
+            }
+
+            // Parse org/user and codelist name from base slug
+            // Format: /{org_name}/{codelist_name} OR /user/{user_name}/{codelist_name}
+            const slugParts = cl.baseSlug.split('/').filter(p => p);
+            let orgUser = '';
+            let orgUserLink = '';
+            let isUser = false;
+            let codelistName = cl.baseSlug.split('/').pop() || cl.baseSlug;
+            
+            if (slugParts.length >= 2) {
+              if (slugParts[0] === 'user' && slugParts.length >= 3) {
+                // /user/{user_name}/{codelist_name}
+                orgUser = slugParts[1];
+                codelistName = slugParts[2];
+                orgUserLink = `https://www.opencodelists.org/users/${orgUser}/`;
+                isUser = true;
+              } else {
+                // /{org_name}/{codelist_name}
+                orgUser = slugParts[0];
+                codelistName = slugParts[1];
+                orgUserLink = `https://www.opencodelists.org/codelist/${orgUser}/`;
+                isUser = false;
+              }
+            }
+
+            return {
+              baseSlug: cl.baseSlug,
+              name: codelistName,
+              orgUser: orgUser,
+              orgUserLink: orgUserLink,
+              isUser: isUser,
+              versions: versionsList.length,
+              variables: allVariables.size,
+              repos: allRepos.size,
+              versionsList: versionsList,
+            };
+          });
+
+          filteredCodelistsData = [...codelistsData];
+          renderCodelists();
+          
+          // Hide loading indicator and show main content
+          document.getElementById('loadingIndicator').style.display = 'none';
+          document.getElementById('mainContent').style.display = 'block';
+        } catch (error) {
+          console.error("Error loading data:", error);
+          document.getElementById('loadingIndicator').innerHTML = `
+            <div class="loading-container">
+              <div class="text-red-600 text-lg font-semibold">Error loading data</div>
+              <div class="text-gray-600 mt-2">${error.message}</div>
+            </div>
+          `;
+        }
+      }
+
+      // Parse CSV
+      function parseCSV(text) {
+        const lines = text.trim().split("\n");
+        const headers = lines[0].split(",").map((h) => h.replace(/"/g, "").trim());
+        return lines.slice(1).map(line => {
+          const values = line.match(/(".*?"|[^,]+)(?=\s*,|\s*$)/g) || [];
+          const obj = {};
+          headers.forEach((header, i) => {
+            obj[header] = values[i] ? values[i].replace(/^"|"$/g, "").trim() : "";
+          });
+          return obj;
+        });
+      }
+
+      // Render codelists table - generate ALL HTML upfront, toggle visibility with classes
+      function renderCodelists() {
+        const tbody = document.getElementById("codelistsTableBody");
+        tbody.innerHTML = filteredCodelistsData
+          .map((cl) => {
+            // Create org/user link
+            const orgUserCell = cl.orgUser 
+              ? `<a href="${escapeHtml(cl.orgUserLink)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(cl.orgUser)}</a>`
+              : '<span class="text-gray-400">N/A</span>';
+            
+            let mainRow = `
+              <tr class="expandable-row" data-hash="${escapeHtml(cl.baseSlug)}">
+                <td class="px-6 py-4 text-sm text-gray-600">
+                  <span class="expand-icon">▶</span>
+                </td>
+                <td class="px-6 py-4 text-sm font-mono text-gray-900" title="${escapeHtml(cl.baseSlug)}">
+                  ${escapeHtml(cl.name)}
+                </td>
+                <td class="px-6 py-4 text-sm">
+                  ${orgUserCell}
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-600">${cl.versions}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${cl.variables}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${cl.repos}</td>
+              </tr>
+            `;
+
+            // Always render detail row (control visibility with class)
+            const versionRows = cl.versionsList
+              .map((v) => {
+                const versionId = `${cl.baseSlug}|${v.tag}`;
+                
+                // Single repo case: show inline without expansion
+                if (v.repoJobData.length === 1) {
+                  const repoData = v.repoJobData[0];
+                  const firstUse = repoData.firstJobUse 
+                    ? repoData.firstJobUse.toLocaleDateString() 
+                    : "No jobs";
+                  const lastUse = repoData.lastJobUse 
+                    ? repoData.lastJobUse.toLocaleDateString() 
+                    : "No jobs";
+                  
+                  return `
+                    <tr class="version-row">
+                      <td class="px-4 py-2 text-sm">
+                        <span class="font-mono text-gray-700" title="${escapeHtml(v.fullSlug)}">${escapeHtml(v.tag)}</span>
+                      </td>
+                      <td class="px-4 py-2 text-sm text-gray-600">${v.variables}</td>
+                      <td class="px-4 py-2 text-sm text-gray-600">
+                        <a href="https://github.com/${escapeHtml(repoData.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(repoData.repo)}</a>
+                      </td>
+                      <td class="px-4 py-2 text-sm text-gray-600">${firstUse}</td>
+                      <td class="px-4 py-2 text-sm text-gray-600">${lastUse}</td>
+                    </tr>
+                  `;
+                }
+                
+                // Multi-repo case: show expandable
+                const firstUse = v.firstJobUse 
+                  ? v.firstJobUse.toLocaleDateString() 
+                  : "No jobs";
+                const lastUse = v.lastJobUse 
+                  ? v.lastJobUse.toLocaleDateString() 
+                  : "No jobs";
+                
+                let versionRow = `
+                  <tr class="version-row expandable" data-version-id="${escapeHtml(versionId)}">
+                    <td class="px-4 py-2 text-sm">
+                      <span class="expand-icon">▶</span>
+                      <span class="font-mono text-gray-700" title="${escapeHtml(v.fullSlug)}">${escapeHtml(v.tag)}</span>
+                    </td>
+                    <td class="px-4 py-2 text-sm text-gray-600">${v.variables}</td>
+                    <td class="px-4 py-2 text-sm text-gray-600">${v.repoJobData.length} repos</td>
+                    <td class="px-4 py-2 text-sm text-gray-600">${firstUse}</td>
+                    <td class="px-4 py-2 text-sm text-gray-600">${lastUse}</td>
+                  </tr>
+                `;
+                
+                // Always render sub-nested repo table (control visibility with class)
+                const repoRows = v.repoJobData
+                  .map(rd => {
+                    const repoFirstUse = rd.firstJobUse 
+                      ? rd.firstJobUse.toLocaleDateString() 
+                      : "No jobs";
+                    const repoLastUse = rd.lastJobUse 
+                      ? rd.lastJobUse.toLocaleDateString() 
+                      : "No jobs";
+                    
+                    return `
+                      <tr>
+                        <td class="px-3 py-2 text-sm text-gray-600">
+                          <a href="https://github.com/${escapeHtml(rd.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(rd.repo)}</a>
+                        </td>
+                        <td class="px-3 py-2 text-sm text-gray-600">${repoFirstUse}</td>
+                        <td class="px-3 py-2 text-sm text-gray-600">${repoLastUse}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("");
+                
+                versionRow += `
+                  <tr class="version-detail-row" data-version-detail="${escapeHtml(versionId)}">
+                    <td colspan="5" class="px-4 py-2">
+                      <div class="sub-nested-table">
+                        <table class="min-w-full divide-y divide-gray-200">
+                          <thead class="bg-gray-50">
+                            <tr>
+                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">Repo</th>
+                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">First Job Use</th>
+                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">Last Job Use</th>
+                            </tr>
+                          </thead>
+                          <tbody class="bg-white divide-y divide-gray-200">
+                            ${repoRows}
+                          </tbody>
+                        </table>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+                
+                return versionRow;
+              })
+              .join("");
+
+            mainRow += `
+              <tr class="detail-row" data-detail="${escapeHtml(cl.baseSlug)}">
+                <td colspan="6" class="px-6 py-4">
+                  <div class="nested-table">
+                    <table class="min-w-full divide-y divide-gray-200">
+                      <thead class="bg-gray-100">
+                        <tr>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Version/Tag</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase"># Variables</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Repo(s)</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">First Job Use</th>
+                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Last Job Use</th>
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white divide-y divide-gray-200">
+                        ${versionRows}
+                      </tbody>
+                    </table>
+                  </div>
+                </td>
+              </tr>
+            `;
+
+            return mainRow;
+          })
+          .join("");
+
+        // Update visibility based on expanded state
+        updateExpandedStates();
+
+        // Attach click handlers to expandable rows (only once after render)
+        document.querySelectorAll(".expandable-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            const hash = row.dataset.hash;
+            const icon = row.querySelector('.expand-icon');
+            const detailRow = document.querySelector(`.detail-row[data-detail="${hash}"]`);
+            
+            if (expandedRows.has(hash)) {
+              expandedRows.delete(hash);
+              icon.classList.remove('expanded');
+              detailRow.classList.remove('visible');
+            } else {
+              expandedRows.add(hash);
+              icon.classList.add('expanded');
+              detailRow.classList.add('visible');
+            }
+          });
+        });
+        
+        // Attach click handlers to expandable version rows
+        document.querySelectorAll(".version-row.expandable").forEach((row) => {
+          row.addEventListener("click", () => {
+            const versionId = row.dataset.versionId;
+            const icon = row.querySelector('.expand-icon');
+            const detailRow = document.querySelector(`.version-detail-row[data-version-detail="${versionId}"]`);
+            
+            if (expandedVersions.has(versionId)) {
+              expandedVersions.delete(versionId);
+              icon.classList.remove('expanded');
+              detailRow.classList.remove('visible');
+            } else {
+              expandedVersions.add(versionId);
+              icon.classList.add('expanded');
+              detailRow.classList.add('visible');
+            }
+          });
+        });
+      }
+
+      // Update expanded states after rendering (for search/filter)
+      function updateExpandedStates() {
+        // Update main codelist expand icons and detail rows
+        document.querySelectorAll('.expandable-row').forEach((row) => {
+          const hash = row.dataset.hash;
+          const icon = row.querySelector('.expand-icon');
+          const detailRow = document.querySelector(`.detail-row[data-detail="${hash}"]`);
+          
+          if (expandedRows.has(hash)) {
+            icon.classList.add('expanded');
+            detailRow.classList.add('visible');
+          } else {
+            icon.classList.remove('expanded');
+            detailRow.classList.remove('visible');
+          }
+        });
+
+        // Update version expand icons and detail rows
+        document.querySelectorAll('.version-row.expandable').forEach((row) => {
+          const versionId = row.dataset.versionId;
+          const icon = row.querySelector('.expand-icon');
+          const detailRow = document.querySelector(`.version-detail-row[data-version-detail="${versionId}"]`);
+          
+          if (expandedVersions.has(versionId)) {
+            icon.classList.add('expanded');
+            detailRow.classList.add('visible');
+          } else {
+            icon.classList.remove('expanded');
+            detailRow.classList.remove('visible');
+          }
+        });
+      }
+      
+      // Multi-word search functionality
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const searchInput = e.target.value.trim();
+        
+        if (!searchInput) {
+          // If search is empty, show all codelists
+          filteredCodelistsData = [...codelistsData];
+          renderCodelists();
+          return;
+        }
+        
+        // Split search into words and convert to lowercase
+        const searchWords = searchInput.toLowerCase().split(/\s+/).filter(word => word.length > 0);
+        
+        // Filter codelists where ALL search words are found somewhere in the codelist data
+        filteredCodelistsData = codelistsData.filter((cl) => {
+          // Combine all searchable text for this codelist
+          const searchableText = [
+            cl.baseSlug,
+            cl.name,
+            cl.orgUser,
+            ...cl.versionsList.flatMap(v => [v.tag, ...v.repos])
+          ].join(' ').toLowerCase();
+          
+          // Check if ALL search words are present
+          return searchWords.every(word => searchableText.includes(word));
+        });
+        
+        renderCodelists();
+      });
+
+      // Sorting
+      document.querySelectorAll(".sortable th[data-sort]").forEach((header) => {
+        header.addEventListener("click", () => {
+          const column = header.dataset.sort;
+
+          // Determine direction
+          let direction = "asc";
+          if (sortState.column === column && sortState.direction === "asc") {
+            direction = "desc";
+          }
+          sortState = { column, direction };
+
+          // Sort data
+          filteredCodelistsData.sort((a, b) => {
+            let aVal, bVal;
+            
+            // Map column names to actual properties
+            if (column === 'hash') {
+              aVal = a.baseSlug;
+              bVal = b.baseSlug;
+            } else {
+              aVal = a[column];
+              bVal = b[column];
+            }
+
+            // Handle different data types
+            if (typeof aVal === "number" && typeof bVal === "number") {
+              return direction === "asc" ? aVal - bVal : bVal - aVal;
+            }
+
+            aVal = (aVal || "").toString().toLowerCase();
+            bVal = (bVal || "").toString().toLowerCase();
+
+            if (aVal < bVal) return direction === "asc" ? -1 : 1;
+            if (aVal > bVal) return direction === "asc" ? 1 : -1;
+            return 0;
+          });
+
+          // Update UI
+          header.closest("thead").querySelectorAll("th").forEach((th) => {
+            th.classList.remove("sort-asc", "sort-desc");
+          });
+          header.classList.add(direction === "asc" ? "sort-asc" : "sort-desc");
+
+          renderCodelists();
+        });
+      });
+
+      // Escape HTML
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Initialize
+      loadData();
+    </script>
+  </body>
+</html>
+
