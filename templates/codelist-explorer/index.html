@@ -151,7 +151,7 @@
                 <input
                   type="text"
                   id="searchInput"
-                  placeholder="Search for codelists (e.g., 'renal pincer' finds renal codelists in pincer org)..."
+                  placeholder="Search for codelists (by name, coding system, repo, variable name)..."
                   class="w-full px-1 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
@@ -164,7 +164,7 @@
               <thead class="bg-gray-50">
                 <tr>
                   <th class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8"></th>
-                <th data-sort="hash" class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
+                <th data-sort="name" class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
                   Codelist Name
                 </th>
                 <th data-sort="orgUser" class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
@@ -225,7 +225,21 @@
           }));
 
           filteredCodelistsData = [...codelistsData];
+          
+          // Set initial sort by name (ascending)
+          sortState = { column: 'name', direction: 'asc' };
+          filteredCodelistsData.sort((a, b) => {
+            const aVal = (a.name || '').toString().toLowerCase();
+            const bVal = (b.name || '').toString().toLowerCase();
+            if (aVal < bVal) return -1;
+            if (aVal > bVal) return 1;
+            return 0;
+          });
+          
           renderCodelists();
+          
+          // Update UI to show initial sort
+          document.querySelector('th[data-sort="name"]').classList.add('sort-asc');
           
           // Hide loading indicator and show main content
           document.getElementById('loadingIndicator').style.display = 'none';
@@ -585,13 +599,8 @@
             let aVal, bVal;
             
             // Map column names to actual properties
-            if (column === 'hash') {
-              aVal = a.baseSlug;
-              bVal = b.baseSlug;
-            } else {
-              aVal = a[column];
-              bVal = b[column];
-            }
+            aVal = a[column];
+            bVal = b[column];
 
             // Handle different data types
             if (typeof aVal === "number" && typeof bVal === "number") {
