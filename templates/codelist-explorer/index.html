@@ -152,7 +152,7 @@
                   type="text"
                   id="searchInput"
                   placeholder="Search for codelists (e.g., 'renal pincer' finds renal codelists in pincer org)..."
-                  class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  class="w-full px-1 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -535,8 +535,24 @@
               .map((v) => {
                 const versionId = `${cl.baseSlug}|${v.tag}`;
                 
-                // Single repo case: show inline without expansion
-                if (v.repoJobData.length === 1) {
+                // Gather all unique variables across all repos for this version
+                const allVariables = v.repoJobData.flatMap(rd => Array.isArray(rd.variables) ? rd.variables : []);
+                const uniqueVariables = [...new Set(allVariables)];
+                const singleVariable = uniqueVariables.length === 1;
+                
+                // Display for # Variables column: show variable name if single, otherwise count
+                const variablesDisplay = singleVariable && uniqueVariables[0]
+                  ? `<span class="variable-pill">${escapeHtml(uniqueVariables[0])}</span>`
+                  : v.variables;
+                
+                // Format metadata
+                const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : 'N/A';
+                const updatedAt = v.updated_at ? new Date(v.updated_at).toLocaleDateString() : 'N/A';
+                const status = v.status || 'N/A';
+                const codingSystemRelease = v.coding_system_release || 'N/A';
+                
+                // Single repo AND single variable case: show inline without expansion
+                if (v.repoJobData.length === 1 && singleVariable) {
                   const repoData = v.repoJobData[0];
                   const firstUse = repoData.firstJobUse 
                     ? repoData.firstJobUse.toLocaleDateString() 
@@ -545,37 +561,31 @@
                     ? repoData.lastJobUse.toLocaleDateString() 
                     : "No jobs";
                   
-                  // Format metadata
-                  const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : 'N/A';
-                  const updatedAt = v.updated_at ? new Date(v.updated_at).toLocaleDateString() : 'N/A';
-                  const status = v.status || 'N/A';
-                  const codingSystemRelease = v.coding_system_release || 'N/A';
-                  
                   return `
                     <tr class="version-row">
                       <td class="px-2 py-2 text-sm text-gray-600"></td>
-                      <td class="px-4 py-2 text-sm">
+                      <td class="px-1 py-2 text-sm">
                         <span class="font-mono text-gray-700" title="${escapeHtml(v.fullSlug)}">
                           <a class="text-blue-600 hover:underline" href="https://www.opencodelists.org/codelist${escapeHtml(v.fullSlug)}" target="_blank">${escapeHtml(v.tag)}</a>
                         </span>
                       </td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${createdAt}</td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${updatedAt}</td>
-                      <td class="px-4 py-2 text-sm text-gray-600">
+                      <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">${updatedAt}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">
                         <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${escapeHtml(status)}</span>
                       </td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${v.variables}</td>
-                      <td class="px-4 py-2 text-sm text-gray-600">
+                      <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">
                         <a href="https://github.com/${escapeHtml(repoData.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(repoData.repo.split('/').pop())}</a>
                       </td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${firstUse}</td>
-                      <td class="px-4 py-2 text-sm text-gray-600">${lastUse}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">${firstUse}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">${lastUse}</td>
                     </tr>
                   `;
                 }
                 
-                // Multi-repo case: show expandable
+                // Multi-repo OR multi-variable case: show expandable with sub-table
                 const firstUse = v.firstJobUse 
                   ? v.firstJobUse.toLocaleDateString() 
                   : "No jobs";
@@ -583,110 +593,61 @@
                   ? v.lastJobUse.toLocaleDateString() 
                   : "No jobs";
                 
-                // Format metadata
-                const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : 'N/A';
-                const updatedAt = v.updated_at ? new Date(v.updated_at).toLocaleDateString() : 'N/A';
-                const status = v.status || 'N/A';
-                const codingSystemRelease = v.coding_system_release || 'N/A';
-                
                 let versionRow = `
                   <tr class="version-row expandable" data-version-id="${escapeHtml(versionId)}">
                     <td class="px-2 py-2 text-sm text-gray-600">
                       <span class="expand-icon">▶</span>
                     </td>
-                    <td class="px-4 py-2 text-sm">
+                    <td class="px-1 py-2 text-sm">
                       <span class="font-mono text-gray-700" title="${escapeHtml(v.fullSlug)}">
                         <a class="text-blue-600 hover:underline" href="https://www.opencodelists.org/codelist${escapeHtml(v.fullSlug)}" target="_blank">${escapeHtml(v.tag)}</a>
                       </span>
                     </td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${createdAt}</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${updatedAt}</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">
+                    <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${updatedAt}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">
                       <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${escapeHtml(status)}</span>
                     </td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${v.variables}</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${v.repoJobData.length} repos</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${firstUse}</td>
-                    <td class="px-4 py-2 text-sm text-gray-600">${lastUse}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${v.repoJobData.length} repos</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${firstUse}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${lastUse}</td>
                   </tr>
                 `;
                 
-                // Always render sub-nested repo table (control visibility with class)
-                const repoRows = v.repoJobData
-                  .map(rd => {
-                    const repoFirstUse = rd.firstJobUse 
-                      ? rd.firstJobUse.toLocaleDateString() 
-                      : "No jobs";
-                    const repoLastUse = rd.lastJobUse 
-                      ? rd.lastJobUse.toLocaleDateString() 
-                      : "No jobs";
-                    const repoVariables = Array.isArray(rd.variables) ? rd.variables : [];
-                    const repoRowId = `${versionId}|${rd.repo}`;
-                    
-                    if (repoVariables.length > 1) {
-                      const variablePills = repoVariables
-                        .map(varName => `<span class="variable-pill">${escapeHtml(varName)}</span>`)
-                        .join("");
-                      
-                      return `
-                        <tr class="repo-row expandable" data-repo-id="${escapeHtml(repoRowId)}">
-                          <td class="px-3 py-2 text-sm text-gray-600">
-                            <span class="expand-icon">▶</span>
-                            <a href="https://github.com/${escapeHtml(rd.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(rd.repo.split('/').pop())}</a>
-                          </td>
-                          <td class="px-3 py-2 text-sm text-gray-600">${repoVariables.length} variables</td>
-                          <td class="px-3 py-2 text-sm text-gray-600">${repoFirstUse}</td>
-                          <td class="px-3 py-2 text-sm text-gray-600">${repoLastUse}</td>
-                        </tr>
-                        <tr class="repo-detail-row" data-repo-detail="${escapeHtml(repoRowId)}">
-                          <td colspan="4">
-                            <div class="repo-variable-list">
-                              ${variablePills}
-                            </div>
-                          </td>
-                        </tr>
-                      `;
-                    }
-
-                    const variableLabel = repoVariables.length === 1
-                      ? `<span class="variable-pill">${escapeHtml(repoVariables[0])}</span>`
-                      : '<span class="text-gray-400">Unknown variable</span>';
-                    
-                    return `
-                      <tr class="repo-row">
-                        <td class="px-3 py-2 text-sm text-gray-600">
+                // Build detail rows for each repo/variable combination (hidden by default)
+                v.repoJobData.forEach(rd => {
+                  const repoFirstUse = rd.firstJobUse 
+                    ? rd.firstJobUse.toLocaleDateString() 
+                    : "No jobs";
+                  const repoLastUse = rd.lastJobUse 
+                    ? rd.lastJobUse.toLocaleDateString() 
+                    : "No jobs";
+                  const repoVariables = Array.isArray(rd.variables) ? rd.variables : [];
+                  
+                  // Create a row for each variable in this repo
+                  repoVariables.forEach(varName => {
+                    versionRow += `
+                      <tr class="version-detail-row" data-version-detail="${escapeHtml(versionId)}">
+                        <td class="px-2 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600"></td>
+                        <td class="px-1 py-2 text-sm text-gray-600">
+                          <span class="variable-pill">${escapeHtml(varName)}</span>
+                        </td>
+                        <td class="px-1 py-2 text-sm text-gray-600">
                           <a href="https://github.com/${escapeHtml(rd.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(rd.repo.split('/').pop())}</a>
                         </td>
-                        <td class="px-3 py-2 text-sm text-gray-600">${variableLabel}</td>
-                        <td class="px-3 py-2 text-sm text-gray-600">${repoFirstUse}</td>
-                        <td class="px-3 py-2 text-sm text-gray-600">${repoLastUse}</td>
+                        <td class="px-1 py-2 text-sm text-gray-600">${repoFirstUse}</td>
+                        <td class="px-1 py-2 text-sm text-gray-600">${repoLastUse}</td>
                       </tr>
                     `;
-                  })
-                  .join("");
-                
-                versionRow += `
-                  <tr class="version-detail-row" data-version-detail="${escapeHtml(versionId)}">
-                    <td colspan="10">
-                      <div class="sub-nested-table">
-                        <table class="min-w-full divide-y divide-gray-200">
-                          <thead class="bg-gray-50">
-                            <tr>
-                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">Repo</th>
-                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">Variable(s)</th>
-                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">First Job Use</th>
-                              <th class="px-3 py-2 text-left text-xs font-medium text-gray-600 uppercase">Last Job Use</th>
-                            </tr>
-                          </thead>
-                          <tbody class="bg-white divide-y divide-gray-200">
-                            ${repoRows}
-                          </tbody>
-                        </table>
-                      </div>
-                    </td>
-                  </tr>
-                `;
+                  });
+                });
                 
                 return versionRow;
               })
@@ -700,15 +661,15 @@
                       <thead class="bg-gray-100">
                         <tr>
                           <th></th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Version/Tag</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Created</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Updated</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Status</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">System Release</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase"># Variables</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Repo(s)</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">First Job Use</th>
-                          <th class="px-4 py-2 text-left text-xs font-medium text-gray-600 uppercase">Last Job Use</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Version/Tag</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Created</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Updated</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Status</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">System Release</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase"># Variables</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Repo(s)</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">First Job Use</th>
+                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Last Job Use</th>
                         </tr>
                       </thead>
                       <tbody class="bg-white divide-y divide-gray-200">
@@ -752,16 +713,16 @@
             event.stopPropagation();
             const versionId = row.dataset.versionId;
             const icon = row.querySelector('.expand-icon');
-            const detailRow = document.querySelector(`.version-detail-row[data-version-detail="${versionId}"]`);
+            const detailRows = document.querySelectorAll(`.version-detail-row[data-version-detail="${versionId}"]`);
             
             if (expandedVersions.has(versionId)) {
               expandedVersions.delete(versionId);
               icon.classList.remove('expanded');
-              detailRow.classList.remove('visible');
+              detailRows.forEach(dr => dr.classList.remove('visible'));
             } else {
               expandedVersions.add(versionId);
               icon.classList.add('expanded');
-              detailRow.classList.add('visible');
+              detailRows.forEach(dr => dr.classList.add('visible'));
             }
           });
         });
@@ -807,14 +768,14 @@
         document.querySelectorAll('.version-row.expandable').forEach((row) => {
           const versionId = row.dataset.versionId;
           const icon = row.querySelector('.expand-icon');
-          const detailRow = document.querySelector(`.version-detail-row[data-version-detail="${versionId}"]`);
+          const detailRows = document.querySelectorAll(`.version-detail-row[data-version-detail="${versionId}"]`);
           
           if (expandedVersions.has(versionId)) {
             icon.classList.add('expanded');
-            detailRow.classList.add('visible');
+            detailRows.forEach(dr => dr.classList.add('visible'));
           } else {
             icon.classList.remove('expanded');
-            detailRow.classList.remove('visible');
+            detailRows.forEach(dr => dr.classList.remove('visible'));
           }
         });
 
