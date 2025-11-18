@@ -195,281 +195,34 @@
 
     <script>
       // Data storage
-      let codelistsData = []; // Grouped by codelist base slug
-      let jobsData = [];
-      let rsiMetadataMap = {}; // Lookup for version metadata by tag and hash
-      let rsiCodelistMetadata = {}; // Lookup for codelist-level metadata
+      let codelistsData = []; // Preprocessed codelist data
       let filteredCodelistsData = [];
       let sortState = { column: null, direction: null };
       let expandedRows = new Set();
       let expandedVersions = new Set(); // Track expanded version rows
       let expandedRepoRows = new Set(); // Track expanded repo rows in sub tables
 
-      // Load and process data
+      // Load preprocessed data
       async function loadData() {
         try {
-          // Load codelists JSON
-          const codelistsResponse = await fetch("/static/ehrql_codelists.json");
-          const codelistsJson = await codelistsResponse.json();
-
-          // Load RSI metadata
-          const rsiResponse = await fetch("/static/rsi-codelists-analysis.json");
-          const rsiData = await rsiResponse.json();
+          // Load single preprocessed file (Brotli-compressed)
+          const response = await fetch("/static/codelist-explorer-data.json.br");
+          const data = await response.json();
           
-          // Build metadata lookup map by slug, tag, and hash
-          rsiData.forEach(codelist => {
-            const { name, owner, coding_system } = codelist;
-            const normalizedCodelistSlug = (codelist.slug || '').replace(/^\/+|\/+$/g, '');
-            if (normalizedCodelistSlug) {
-              rsiCodelistMetadata[normalizedCodelistSlug] = codelist;
-            }
-            codelist.versions.forEach(version => {
-              // Key by full slug (most reliable)
-              if (version.slug) {
-                rsiMetadataMap[version.slug] = { ...version, name, owner, coding_system };
-              }
-              // Also key by hash for fallback
-              if (version.hash) {
-                rsiMetadataMap[version.hash] = { ...version, name, owner, coding_system };
-              }
-            });
-          });
-
-          // Hard code some known renames:
-          if(!rsiMetadataMap['opensafely/chronic-kidney-disease/2020-04-14']) {
-            rsiMetadataMap['opensafely/chronic-kidney-disease/2020-04-14'] = rsiMetadataMap['opensafely/renal-replacement-therapy/2020-04-14'];
-          }
-
-          // Load jobs CSV
-          const jobsResponse = await fetch("/static/All.jobs-data-2025-11-10.18_25_26.csv");
-          const jobsText = await jobsResponse.text();
-          jobsData = parseCSV(jobsText);
-
-          // Build mapping: base_slug -> versions -> version data
-          const codelistsMap = {};
-          
-          // Process signatures (hashes) to extract codelist info
-          if (codelistsJson.signatures) {
-            for (const [hashId, sigData] of Object.entries(codelistsJson.signatures)) {
-              for (const [fileName, variables] of Object.entries(sigData)) {
-                for (const [varName, codelists] of Object.entries(variables)) {
-                  for (const cl of codelists) {
-                    if (Array.isArray(cl) && cl.length > 0 && cl[0]) {
-                      const fullSlug = String(cl[0]);
-                      const parts = fullSlug.split('/').filter(p => p);
-                      
-                      if (parts.length >= 3) {
-                        const baseSlug = '/' + parts.slice(0, -1).join('/');
-                        const tag = parts[parts.length - 1];
-                        
-                        if (!codelistsMap[baseSlug]) {
-                          codelistsMap[baseSlug] = {
-                            baseSlug: baseSlug,
-                            versions: {}
-                          };
-                        }
-                        
-                        if (!codelistsMap[baseSlug].versions[tag]) {
-                          codelistsMap[baseSlug].versions[tag] = {
-                            tag: tag,
-                            fullSlug: fullSlug,
-                            hashes: new Set(),
-                            repos: new Set(),
-                            commits: new Set(),
-                            variables: new Set(),
-                            repoVariables: {},
-                          };
-                        }
-                        
-                        codelistsMap[baseSlug].versions[tag].hashes.add(hashId);
-                        codelistsMap[baseSlug].versions[tag].variables.add(varName);
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-          
-          // Map repos/commits to codelist versions via hashes
-          if (codelistsJson.projects) {
-            for (const [projectName, commits] of Object.entries(codelistsJson.projects)) {
-              for (const [commitSha, hashId] of Object.entries(commits)) {
-                // Find codelists used by this hash
-                if (codelistsJson.signatures && codelistsJson.signatures[hashId]) {
-                  const sigData = codelistsJson.signatures[hashId];
-                  for (const [fileName, variables] of Object.entries(sigData)) {
-                    for (const [varName, codelists] of Object.entries(variables)) {
-                      for (const cl of codelists) {
-                        if (Array.isArray(cl) && cl.length > 0 && cl[0]) {
-                          const fullSlug = String(cl[0]);
-                          const parts = fullSlug.split('/').filter(p => p);
-                          
-                          if (parts.length >= 3) {
-                            const baseSlug = '/' + parts.slice(0, -1).join('/');
-                            const tag = parts[parts.length - 1];
-                            
-                            if (codelistsMap[baseSlug] && codelistsMap[baseSlug].versions[tag]) {
-                              codelistsMap[baseSlug].versions[tag].repos.add(projectName);
-                              codelistsMap[baseSlug].versions[tag].commits.add(commitSha);
-                              if (!codelistsMap[baseSlug].versions[tag].repoVariables[projectName]) {
-                                codelistsMap[baseSlug].versions[tag].repoVariables[projectName] = new Set();
-                              }
-                              codelistsMap[baseSlug].versions[tag].repoVariables[projectName].add(varName);
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-
-          // Convert to array and calculate aggregate stats
-          codelistsData = Object.values(codelistsMap).map((cl) => {
-            // Calculate all repos and variables across all versions
-            const allRepos = new Set();
-            const allVariables = new Set();
-            const versionsList = [];
-            
-            for (const [tag, versionData] of Object.entries(cl.versions)) {
-              // Convert Sets to Arrays for this version
-              const versionRepos = Array.from(versionData.repos);
-              const versionCommits = Array.from(versionData.commits);
-              const versionVariables = Array.from(versionData.variables);
-              const repoVariablesMap = {};
-              if (versionData.repoVariables) {
-                for (const [repo, variablesSet] of Object.entries(versionData.repoVariables)) {
-                  repoVariablesMap[repo] = Array.from(variablesSet).sort((a, b) =>
-                    a.localeCompare(b)
-                  );
-                }
-              }
-              
-              versionRepos.forEach(r => allRepos.add(r));
-              versionVariables.forEach(v => allVariables.add(v));
-              
-              // Calculate job dates for each repo using this version
-              const repoJobData = [];
-              for (const repo of versionRepos) {
-                const repoCommits = versionCommits.filter(commit => {
-                  // Find which commits belong to this repo
-                  // We need to match commits to repos through the projects mapping
-                  return true; // For now, consider all commits (we'll refine this)
-                });
-                
-                const repoCommitsLower = repoCommits.map(c => c.toLowerCase());
-                const repoJobs = jobsData.filter(job => {
-                  const repoPath = job.url.replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
-                  const jobSha = (job.sha || "").toLowerCase();
-                  return repoPath === repo && repoCommitsLower.includes(jobSha);
-                });
-
-                const repoJobDates = repoJobs
-                  .map(job => new Date(job.created_at).getTime())
-                  .filter(ts => !isNaN(ts));
-
-                repoJobData.push({
-                  repo: repo,
-                  variables: repoVariablesMap[repo] || [],
-                  firstJobUse: repoJobDates.length > 0 ? new Date(Math.min(...repoJobDates)) : null,
-                  lastJobUse: repoJobDates.length > 0 ? new Date(Math.max(...repoJobDates)) : null,
-                });
-              }
-              
-              // Calculate overall job dates for this specific version
-              const versionCommitsLower = versionCommits.map(c => c.toLowerCase());
-              const matchingJobs = jobsData.filter(job => {
-                const repoPath = job.url.replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
-                const jobSha = (job.sha || "").toLowerCase();
-                return versionRepos.includes(repoPath) && versionCommitsLower.includes(jobSha);
-              });
-
-              const jobDates = matchingJobs
-                .map(job => new Date(job.created_at).getTime())
-                .filter(ts => !isNaN(ts));
-
-              // Look up metadata from RSI file
-              // Normalize slug by removing leading/trailing slashes
-              const normalizedSlug = versionData.fullSlug.replace(/^\/+|\/+$/g, '');
-              const metadata = rsiMetadataMap[normalizedSlug] || rsiMetadataMap[versionData.tag] || {};
-
-              versionsList.push({
-                tag: tag,
-                fullSlug: versionData.fullSlug,
-                repos: versionRepos,
-                repoJobData: repoJobData, // Per-repo job dates
-                commits: versionCommits,
-                variables: versionVariables.length,
-                firstJobUse: jobDates.length > 0 ? new Date(Math.min(...jobDates)) : null,
-                lastJobUse: jobDates.length > 0 ? new Date(Math.max(...jobDates)) : null,
-                // RSI metadata
-                created_at: metadata.created_at || null,
-                status: metadata.status || null,
-                coding_system: metadata.coding_system || null,
-                coding_system_release: metadata.coding_system_release || null,
-              });
-            }
-
-            // Parse org/user and codelist name from base slug
-            // Format: /{org_name}/{codelist_name} OR /user/{user_name}/{codelist_name}
-            const slugParts = cl.baseSlug.split('/').filter(p => p);
-            let orgUser = '';
-            let orgUserLink = '';
-            let codelistLink = '';
-            let isUser = false;
-            let codelistName = cl.baseSlug.split('/').pop() || cl.baseSlug;
-            
-            if (slugParts.length >= 2) {
-              if (slugParts[0] === 'user' && slugParts.length >= 3) {
-                // /user/{user_name}/{codelist_name}
-                orgUser = slugParts[1];
-                codelistName = slugParts[2];
-                orgUserLink = `https://www.opencodelists.org/users/${orgUser}/`;
-                codelistLink = `https://www.opencodelists.org/users/${orgUser}/${codelistName}/`;
-                isUser = true;
-              } else {
-                // /{org_name}/{codelist_name}
-                orgUser = slugParts[0];
-                codelistName = slugParts[1];
-                orgUserLink = `https://www.opencodelists.org/codelist/${orgUser}/`;
-                codelistLink = `https://www.opencodelists.org/codelist/${orgUser}/${codelistName}/`;
-                isUser = false;
-              }
-            }
-            
-            const normalizedBaseSlug = cl.baseSlug.replace(/^\/+|\/+$/g, '');
-            const codelistMetadata = rsiCodelistMetadata[normalizedBaseSlug] || {};
-            const metadataOwner = codelistMetadata.owner || '';
-            const codelistDisplayName = codelistMetadata.name || codelistName;
-            const orgDisplayName = isUser
-              ? (metadataOwner || orgUser || 'N/A')
-              : (metadataOwner || orgUser || 'N/A');
-            
-            let codingSystem = codelistMetadata.coding_system || null;
-            if (!codingSystem) {
-              const versionWithCoding = versionsList.find(v => v.coding_system);
-              codingSystem = versionWithCoding ? versionWithCoding.coding_system : null;
-            }
-            const codingSystemDisplay = codingSystem || 'Unknown';
-
-            return {
-              baseSlug: cl.baseSlug,
-              name: codelistDisplayName,
-              orgUser: orgUser,
-              orgUserLink: orgUserLink,
-               orgDisplayName: orgDisplayName,
-              isUser: isUser,
-              codingSystem: codingSystemDisplay,
-              codelistLink: codelistLink,
-              versions: versionsList.length,
-              variables: allVariables.size,
-              repos: allRepos.size,
-              versionsList: versionsList,
-            };
-          });
+          // Convert date strings back to Date objects
+          codelistsData = data.codelists.map(cl => ({
+            ...cl,
+            versionsList: cl.versionsList.map(v => ({
+              ...v,
+              firstJobUse: v.firstJobUse ? new Date(v.firstJobUse) : null,
+              lastJobUse: v.lastJobUse ? new Date(v.lastJobUse) : null,
+              repoJobData: v.repoJobData.map(rd => ({
+                ...rd,
+                firstJobUse: rd.firstJobUse ? new Date(rd.firstJobUse) : null,
+                lastJobUse: rd.lastJobUse ? new Date(rd.lastJobUse) : null,
+              })),
+            })),
+          }));
 
           filteredCodelistsData = [...codelistsData];
           renderCodelists();
@@ -486,20 +239,6 @@
             </div>
           `;
         }
-      }
-
-      // Parse CSV
-      function parseCSV(text) {
-        const lines = text.trim().split("\n");
-        const headers = lines[0].split(",").map((h) => h.replace(/"/g, "").trim());
-        return lines.slice(1).map(line => {
-          const values = line.match(/(".*?"|[^,]+)(?=\s*,|\s*$)/g) || [];
-          const obj = {};
-          headers.forEach((header, i) => {
-            obj[header] = values[i] ? values[i].replace(/^"|"$/g, "").trim() : "";
-          });
-          return obj;
-        });
       }
 
       // Render codelists table - generate ALL HTML upfront, toggle visibility with classes
