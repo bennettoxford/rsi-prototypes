@@ -223,10 +223,13 @@ def process_codelist_data(
         all_repos = set()
         all_variables = set()
 
-        for tag, v in codelist_data["versions"].items():
-            version_repos = list(v["repos"])
-            version_commits = list(v["commits"])
-            version_variables = list(v["variables"])
+        # Iterate versions in sorted order by tag to ensure deterministic output
+        for tag in sorted(codelist_data["versions"].keys()):
+            v = codelist_data["versions"][tag]
+            # Sort lists to ensure deterministic output
+            version_repos = sorted(list(v["repos"]))
+            version_commits = sorted(list(v["commits"]))
+            version_variables = sorted(list(v["variables"]))
 
             all_repos.update(version_repos)
             all_variables.update(version_variables)
@@ -256,6 +259,16 @@ def process_codelist_data(
                         else None,
                     }
                 )
+
+            # Ensure deterministic ordering of repoJobData: by repo, then variables, then first/last job use
+            repo_job_data.sort(
+                key=lambda rd: (
+                    rd.get("repo", ""),
+                    ",".join(rd.get("variables", [])),
+                    rd.get("firstJobUse") or "",
+                    rd.get("lastJobUse") or "",
+                )
+            )
 
             # Calculate overall job dates for this version (from JavaScript lines 397-405)
             matching_job_dates = []
@@ -300,6 +313,7 @@ def process_codelist_data(
                 }
             )
 
+        # Ensure versionsList is sorted by tag (already built in tag order above)
         result_codelists.append(
             {
                 "baseSlug": base_slug,
@@ -318,6 +332,9 @@ def process_codelist_data(
         )
 
     print(f"Processed {len(result_codelists)} codelists")
+
+    # Sort top-level codelists by baseSlug for deterministic ordering
+    result_codelists = sorted(result_codelists, key=lambda cl: cl.get("baseSlug", ""))
 
     return {
         "codelists": result_codelists,
@@ -364,7 +381,7 @@ def main():
 
     # Detect jobs file(s)
     # Look for files matching the export pattern
-    candidates = sorted(script_dir.glob("All.jobs-data*.csv"))
+    candidates = sorted(script_dir.glob("All*jobs-data*.csv"))
 
     if not candidates:
         raise SystemExit(
@@ -387,10 +404,10 @@ def main():
         # Prompt user to pick
         while True:
             choice = input(
-                f"Select the file to use [1-{len(candidates)}] (default {len(candidates)}): "
+                f"Select the file to use [1-{len(candidates)}] (default 1): "
             ).strip()
             if choice == "":
-                jobs_path = candidates[-1]
+                jobs_path = candidates[0]
                 break
             if not choice.isdigit():
                 print("Please enter a number")
@@ -432,7 +449,8 @@ def main():
     uncompressed_path = output_dir / "codelist-explorer-data.json"
     print(f"Writing output JSON to {uncompressed_path}...")
     with open(uncompressed_path, "w") as f:
-        json.dump(result, f, indent=2)
+        # Write readable JSON with stable key ordering for deterministic diffs
+        json.dump(result, f, indent=2, sort_keys=True)
 
     output_size = uncompressed_path.stat().st_size
     print(f"  ✓ Written: {output_size:,} bytes ({output_size / 1024 / 1024:.2f} MB)")
@@ -441,7 +459,8 @@ def main():
     compressed_path = output_dir / "codelist-explorer-data.json.br"
     print(f"Writing Brotli-compressed file to {compressed_path}...")
     # Compress with quality 11 (maximum)
-    json_str = json.dumps(result, separators=(",", ":"))  # Compact JSON
+    # Compact JSON with stable key ordering for deterministic output
+    json_str = json.dumps(result, separators=(",", ":"), sort_keys=True)
     json_bytes = json_str.encode("utf-8")
     compressed = brotli.compress(json_bytes, quality=11)
     with open(compressed_path, "wb") as f:
