@@ -235,6 +235,11 @@
             });
           });
 
+          // Hard code some known renames:
+          if(!rsiMetadataMap['opensafely/chronic-kidney-disease/2020-04-14']) {
+            rsiMetadataMap['opensafely/chronic-kidney-disease/2020-04-14'] = rsiMetadataMap['opensafely/renal-replacement-therapy/2020-04-14'];
+          }
+
           // Load jobs CSV
           const jobsResponse = await fetch("/static/All.jobs-data-2025-11-10.18_25_26.csv");
           const jobsText = await jobsResponse.text();
@@ -389,7 +394,7 @@
               // Look up metadata from RSI file
               // Normalize slug by removing leading/trailing slashes
               const normalizedSlug = versionData.fullSlug.replace(/^\/+|\/+$/g, '');
-              const metadata = rsiMetadataMap[normalizedSlug] || rsiMetadataMap[versionData.hash] || {};
+              const metadata = rsiMetadataMap[normalizedSlug] || rsiMetadataMap[versionData.tag] || {};
 
               versionsList.push({
                 tag: tag,
@@ -402,7 +407,6 @@
                 lastJobUse: jobDates.length > 0 ? new Date(Math.max(...jobDates)) : null,
                 // RSI metadata
                 created_at: metadata.created_at || null,
-                updated_at: metadata.updated_at || null,
                 status: metadata.status || null,
                 coding_system: metadata.coding_system || null,
                 coding_system_release: metadata.coding_system_release || null,
@@ -547,9 +551,11 @@
                 
                 // Format metadata
                 const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : 'N/A';
-                const updatedAt = v.updated_at ? new Date(v.updated_at).toLocaleDateString() : 'N/A';
                 const status = v.status || 'N/A';
                 const codingSystemRelease = v.coding_system_release || 'N/A';
+                // Remove " (valid from ...)" suffix if present
+                const csrMatch = codingSystemRelease.match(/^(.*?)(\s*\(valid from.*\))$/);
+                const codingSystemReleaseClean = csrMatch ? csrMatch[1] : codingSystemRelease;
                 
                 // Single repo AND single variable case: show inline without expansion
                 if (v.repoJobData.length === 1 && singleVariable) {
@@ -570,11 +576,10 @@
                         </span>
                       </td>
                       <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
-                      <td class="px-1 py-2 text-sm text-gray-600">${updatedAt}</td>
                       <td class="px-1 py-2 text-sm text-gray-600">
-                        <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${escapeHtml(status)}</span>
+                        <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-600 text-white' : 'bg-cyan-500 text-white'}">${escapeHtml(status)}</span>
                       </td>
-                      <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemReleaseClean)}</td>
                       <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
                       <td class="px-1 py-2 text-sm text-gray-600">
                         <a href="https://github.com/${escapeHtml(repoData.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(repoData.repo.split('/').pop())}</a>
@@ -604,11 +609,10 @@
                       </span>
                     </td>
                     <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
-                    <td class="px-1 py-2 text-sm text-gray-600">${updatedAt}</td>
                     <td class="px-1 py-2 text-sm text-gray-600">
-                      <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">${escapeHtml(status)}</span>
+                      <span class="px-2 py-1 text-xs font-medium rounded ${status === 'published' ? 'bg-green-600 text-white' : 'bg-cyan-500 text-white'}">${escapeHtml(status)}</span>
                     </td>
-                    <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemRelease)}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemReleaseClean)}</td>
                     <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
                     <td class="px-1 py-2 text-sm text-gray-600">${v.repoJobData.length} repos</td>
                     <td class="px-1 py-2 text-sm text-gray-600">${firstUse}</td>
@@ -663,7 +667,6 @@
                           <th></th>
                           <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Version/Tag</th>
                           <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Created</th>
-                          <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Updated</th>
                           <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">Status</th>
                           <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase">System Release</th>
                           <th class="px-1 py-2 text-left text-xs font-medium text-gray-600 uppercase"># Variables</th>
