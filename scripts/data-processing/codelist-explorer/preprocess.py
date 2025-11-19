@@ -282,7 +282,10 @@ def process_codelist_data(
             normalized_slug = v["fullSlug"].strip("/")
             version_meta = rsi_metadata_map.get(normalized_slug, {})
             if not version_meta:
-                # Fallback to hash lookup
+                # Fallback 1: tag may actually be the version hash (e.g. creatinine-level case)
+                version_meta = rsi_metadata_map.get(tag, {}) or version_meta
+            if not version_meta:
+                # Fallback 2: use first signature hash (legacy behavior)
                 first_hash = next(iter(v["hashes"]), None) if v["hashes"] else None
                 if first_hash:
                     version_meta = rsi_metadata_map.get(first_hash, {})
