@@ -136,16 +136,8 @@
           <p class="text-gray-600 mt-2">Explore codelists, versions, and usage across OpenSAFELY repos</p>
         </header>
 
-        <!-- Loading Indicator -->
-        <div id="loadingIndicator" class="bg-white rounded-lg shadow">
-          <div class="loading-container">
-            <div class="spinner"></div>
-            <div class="loading-text">Loading codelists and analyzing usage...</div>
-          </div>
-        </div>
-
-        <!-- Main Content (hidden until loaded) -->
-        <div id="mainContent" style="display: none;">
+        <!-- Main Content -->
+        <div id="mainContent">
           <!-- Search & View toggle -->
           <div class="bg-white rounded-lg shadow p-6 mb-6">
             <div class="flex gap-4 items-center justify-between">
@@ -178,8 +170,16 @@
             </div>
           </div>
 
+          <!-- Loading Indicator for table area -->
+          <div id="tableLoadingIndicator" class="bg-white rounded-lg shadow">
+            <div class="loading-container">
+              <div class="spinner"></div>
+              <div class="loading-text">Loading codelists and analyzing usage...</div>
+            </div>
+          </div>
+
           <!-- Codelist View Table -->
-          <div id="codelistView" class="bg-white rounded-lg shadow overflow-hidden">
+          <div id="codelistView" class="bg-white rounded-lg shadow overflow-hidden" style="display: none;">
             <table class="min-w-full divide-y divide-gray-200 sortable">
               <thead class="bg-gray-50">
                 <tr>
@@ -254,16 +254,83 @@
     </div>
 
     <script>
+      // Initialize button states immediately based on URL (before any async loading)
+      (function() {
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get('view');
+        const codelistViewBtn = document.getElementById('codelistViewBtn');
+        const repoViewBtn = document.getElementById('repoViewBtn');
+        const searchInput = document.getElementById('searchInput');
+        
+        if (view === 'repo') {
+          codelistViewBtn.className = 'px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500';
+          repoViewBtn.className = 'px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-r-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500';
+          searchInput.placeholder = 'Search repo usage (by repo, codelist, version, variable, status)...';
+        }
+      })();
+    </script>
+
+    <script>
       // Data storage
       let codelistsData = []; // Preprocessed codelist data
       let filteredCodelistsData = [];
       let repoViewData = []; // Flattened repo-centric view
       let filteredRepoViewData = [];
-      let currentView = 'codelist'; // 'codelist' or 'repo'
+      let currentView = getInitialView(); // 'codelist' or 'repo'
       let sortState = { column: null, direction: null };
       let expandedRows = new Set();
       let expandedVersions = new Set(); // Track expanded version rows
       let expandedRepoRows = new Set(); // Track expanded repo rows in sub tables
+
+      const codingSystems = {
+        snomedct: 'SNOMED CT',
+        icd10: 'ICD-10',
+        "dm+d": 'DM+D',
+        dmd: 'DM+D',
+        bnf: 'BNF',
+        ctv3: 'CTV3',
+        opcs4: 'OPCS-4'
+      }
+
+      function getCodingSystemDisplay(name) {
+        return codingSystems[name.toLowerCase()] || name;
+      }
+
+      // Get initial view from URL parameters
+      function getInitialView() {
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get('view');
+        return (view === 'repo') ? 'repo' : 'codelist';
+      }
+
+      // Show loading indicator
+      function showLoading() {
+        document.getElementById('tableLoadingIndicator').style.display = 'block';
+        document.getElementById('codelistView').style.display = 'none';
+        document.getElementById('repoView').style.display = 'none';
+      }
+
+      // Hide loading indicator
+      function hideLoading() {
+        document.getElementById('tableLoadingIndicator').style.display = 'none';
+      }
+
+      // Update URL without page reload
+      function updateURL(view) {
+        const url = new URL(window.location);
+        if (view === 'repo') {
+          url.searchParams.set('view', 'repo');
+        } else {
+          url.searchParams.delete('view');
+        }
+        window.history.pushState({ view }, '', url);
+      }
+
+      // Handle browser back/forward buttons
+      window.addEventListener('popstate', (event) => {
+        const view = event.state?.view || getInitialView();
+        switchToView(view, false); // false = don't push to history again
+      });
 
       // Load preprocessed data
       async function loadData() {
@@ -307,15 +374,17 @@
           // Update UI to show initial sort
           document.querySelector('th[data-sort="name"]').classList.add('sort-asc');
           
-          // Hide loading indicator and show main content
-          document.getElementById('loadingIndicator').style.display = 'none';
-          document.getElementById('mainContent').style.display = 'block';
-          
           // Set up view toggle buttons
           setupViewToggle();
+          
+          // Initialize view based on URL
+          switchToView(currentView, false);
+          
+          // Set initial history state
+          window.history.replaceState({ view: currentView }, '', window.location);
         } catch (error) {
           console.error("Error loading data:", error);
-          document.getElementById('loadingIndicator').innerHTML = `
+          document.getElementById('tableLoadingIndicator').innerHTML = `
             <div class="loading-container">
               <div class="text-red-600 text-lg font-semibold">Error loading data</div>
               <div class="text-gray-600 mt-2">${error.message}</div>
@@ -349,7 +418,7 @@
                 <td class="px-2 py-1 text-sm">
                   ${orgUserCell}
                 </td>
-                <td class="px-2 py-1 text-sm text-gray-600">${escapeHtml(cl.codingSystem || 'Unknown')}</td>
+                <td class="px-2 py-1 text-sm text-gray-600">${escapeHtml(getCodingSystemDisplay(cl.codingSystem) || 'Unknown')}</td>
                 <td class="px-2 py-1 text-sm text-gray-600">${cl.versions}</td>
                 <td class="px-2 py-1 text-sm text-gray-600">${cl.variables}</td>
                 <td class="px-2 py-1 text-sm text-gray-600">${cl.repos}</td>
@@ -634,15 +703,8 @@
                 const csrMatch = systemRelease.match(/^(.*?)(\s*\(valid from.*\))$/);
                 const systemReleaseClean = csrMatch ? csrMatch[1] : systemRelease;
 
-                const codingSystems = {
-                  snomedct: 'SNOMED CT',
-                  icd10: 'ICD-10',
-                  "dm+d": 'DM+D',
-                  bnf: 'BNF',
-                  ctv3: 'CTV3',
-                }
                 const codingSystem = codelist.codingSystem || 'Unknown';
-                const codingSystemDisplay = codingSystems[codingSystem.toLowerCase()] || codingSystem;
+                const codingSystemDisplay = getCodingSystemDisplay(codingSystem);
                 const codingSystemReleaseDisplay = codingSystem === 'Unknown'
                   ? 'Unknown'
                   : (systemReleaseClean !== 'N/A' && systemReleaseClean !== 'unknown' ? `${codingSystemDisplay} ${systemReleaseClean}` : `${codingSystemDisplay}`);
@@ -714,25 +776,47 @@
           .join("");
       }
       
-      // Set up view toggle buttons
-      function setupViewToggle() {
+      // Switch to a specific view (extracted from setupViewToggle)
+      function switchToView(view, updateHistory = true) {
         const codelistViewBtn = document.getElementById('codelistViewBtn');
         const repoViewBtn = document.getElementById('repoViewBtn');
         const codelistView = document.getElementById('codelistView');
         const repoView = document.getElementById('repoView');
         const searchInput = document.getElementById('searchInput');
         
-        codelistViewBtn.addEventListener('click', () => {
-          currentView = 'codelist';
-          codelistView.style.display = 'block';
-          repoView.style.display = 'none';
-          
-          // Update button styles
+        currentView = view;
+        
+        // Show loading immediately
+        showLoading();
+        
+        // Update button styles immediately (so UI feels responsive)
+        if (view === 'codelist') {
           codelistViewBtn.className = 'px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-l-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500';
           repoViewBtn.className = 'px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500';
-          
-          // Update search placeholder
           searchInput.placeholder = 'Search codelists (by name, coding system, repo, variable name)...';
+        } else {
+          codelistViewBtn.className = 'px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500';
+          repoViewBtn.className = 'px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-r-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500';
+          searchInput.placeholder = 'Search repo usage (by repo, codelist, version, variable, status)...';
+        }
+        
+        // Update URL and history immediately
+        if (updateHistory) {
+          updateURL(view);
+        }
+        
+        // Render view asynchronously to allow UI to update
+        setTimeout(() => {
+          if (view === 'codelist') {
+            // Codelist view is already rendered, just show it
+            hideLoading();
+            codelistView.style.display = 'block';
+          } else {
+            // Render repo view (can be slow)
+            renderRepoView();
+            hideLoading();
+            repoView.style.display = 'block';
+          }
           
           // Clear and re-apply search
           const searchValue = searchInput.value;
@@ -740,29 +824,20 @@
           searchInput.dispatchEvent(new Event('input'));
           searchInput.value = searchValue;
           searchInput.dispatchEvent(new Event('input'));
+        }, 0);
+      }
+      
+      // Set up view toggle buttons
+      function setupViewToggle() {
+        const codelistViewBtn = document.getElementById('codelistViewBtn');
+        const repoViewBtn = document.getElementById('repoViewBtn');
+        
+        codelistViewBtn.addEventListener('click', () => {
+          switchToView('codelist');
         });
         
         repoViewBtn.addEventListener('click', () => {
-          currentView = 'repo';
-          codelistView.style.display = 'none';
-          repoView.style.display = 'block';
-          
-          // Update button styles
-          codelistViewBtn.className = 'px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500';
-          repoViewBtn.className = 'px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-r-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500';
-          
-          // Update search placeholder
-          searchInput.placeholder = 'Search repo usage (by repo, codelist, version, variable, status)...';
-          
-          // Render repo view
-          renderRepoView();
-          
-          // Clear and re-apply search
-          const searchValue = searchInput.value;
-          searchInput.value = '';
-          searchInput.dispatchEvent(new Event('input'));
-          searchInput.value = searchValue;
-          searchInput.dispatchEvent(new Event('input'));
+          switchToView('repo');
         });
       }
       
