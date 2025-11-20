@@ -1032,7 +1032,8 @@
               cl.baseSlug,
               cl.name,
               cl.orgUser,
-              ...cl.versionsList.flatMap(v => [v.tag, ...v.repos])
+              cl.codingSystem,
+              ...cl.versionsList.flatMap(v => [v.tag, v.coding_system_release, v.status, ...v.repos])
             ].join(' ').toLowerCase();
             
             // Check if ALL search words are present
