@@ -91,7 +91,7 @@
         display: inline-block;
         background-color: #eef2ff;
         color: #3730a3;
-        border-radius: 9999px;
+        border-radius: 0.375rem;
         padding: 0.125rem 0.5rem;
         font-size: 0.75rem;
         font-weight: 500;
@@ -180,7 +180,7 @@
 
           <!-- Codelist View Table -->
           <div id="codelistView" class="bg-white rounded-lg shadow overflow-hidden" style="display: none;">
-            <table class="min-w-full divide-y divide-gray-200 sortable">
+            <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
               <thead class="bg-gray-50">
                 <tr>
                   <th class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8"></th>
@@ -212,7 +212,7 @@
 
           <!-- Repo View Table -->
           <div id="repoView" class="bg-white rounded-lg shadow overflow-hidden" style="display: none;">
-            <table class="min-w-full divide-y divide-gray-200 sortable">
+            <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
               <thead class="bg-gray-50">
                 <tr>
                   <th data-sort="repo" class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator">
@@ -281,6 +281,7 @@
       let expandedRows = new Set();
       let expandedVersions = new Set(); // Track expanded version rows
       let expandedRepoRows = new Set(); // Track expanded repo rows in sub tables
+      const na = 'N/A';
 
       const codingSystems = {
         snomedct: 'SNOMED CT',
@@ -294,6 +295,30 @@
 
       function getCodingSystemDisplay(name) {
         return codingSystems[name.toLowerCase()] || name;
+      }
+
+      function getStatusDisplay(name) {
+        return name ? name.charAt(0).toUpperCase() + name.slice(1) : na;
+      }
+
+      function getNACell() {
+        return '<span class="px-2 py-1 text-xs font-medium rounded text-nowrap bg-gray-200 text-gray-600">N/A</span>';
+      }
+
+      function getStatusCell(status) {
+        if (['published', 'under review'].indexOf(status) > -1) {
+          return `<span class="px-2 py-1 text-xs font-medium rounded text-nowrap ${status === 'published' ? 'bg-green-600 text-white' : (status === 'under review' ? 'bg-cyan-500 text-white' : 'bg-gray-200 text-gray-600')}">${getStatusDisplay(status)}</span>`;
+        } else {
+          return getNACell();
+        }
+      }
+
+      function getSysReleaseCell(release) {
+        if (release && release !== na) {
+          return `<span class="inline-flex items-center rounded-md bg-yellow-50 border border-yellow-200 px-2 py-1 text-xs font-medium text-yellow-800 inset-ring inset-ring-yellow-600/20">${release}</span>`;
+        } else {
+          return getNACell();
+        }
       }
 
       // Get initial view from URL parameters
@@ -399,7 +424,7 @@
         tbody.innerHTML = filteredCodelistsData
           .map((cl) => {
             // Create org/user link
-            const orgDisplayText = cl.orgDisplayName || cl.orgUser || 'N/A';
+            const orgDisplayText = cl.orgDisplayName || cl.orgUser || na;
             const orgUserCell = cl.orgUserLink
               ? `<a href="${escapeHtml(cl.orgUserLink)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(orgDisplayText)}</a>`
               : `<span class="text-gray-500">${escapeHtml(orgDisplayText)}</span>`;
@@ -441,9 +466,9 @@
                   : v.variables;
                 
                 // Format metadata
-                const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : 'N/A';
-                const status = v.status || 'N/A';
-                const codingSystemRelease = v.coding_system_release || 'N/A';
+                const createdAt = v.created_at ? new Date(v.created_at).toLocaleDateString() : getNACell();
+                const status = v.status || na;
+                const codingSystemRelease = !v.coding_system_release || v.coding_system_release==='unknown' ? na : v.coding_system_release;
                 // Remove " (valid from ...)" suffix if present
                 const csrMatch = codingSystemRelease.match(/^(.*?)(\s*\(valid from.*\))$/);
                 const codingSystemReleaseClean = csrMatch ? csrMatch[1] : codingSystemRelease;
@@ -468,9 +493,11 @@
                       </td>
                       <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
                       <td class="px-1 py-2 text-sm text-gray-600">
-                        <span class="px-2 py-1 text-xs font-medium rounded text-nowrap ${status === 'published' ? 'bg-green-600 text-white' : (status === 'under review' ? 'bg-cyan-500 text-white' : 'bg-gray-300 text-gray-800')}">${escapeHtml(status)}</span>
+                        ${getStatusCell(status)}
                       </td>
-                      <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemReleaseClean)}</td>
+                      <td class="px-1 py-2 text-sm text-gray-600">
+                        ${getSysReleaseCell(codingSystemReleaseClean)}
+                      </td>
                       <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
                       <td class="px-1 py-2 text-sm text-gray-600">
                         <a href="https://github.com/${escapeHtml(repoData.repo)}" target="_blank" class="text-blue-600 hover:underline">${escapeHtml(repoData.repo.split('/').pop())}</a>
@@ -501,9 +528,11 @@
                     </td>
                     <td class="px-1 py-2 text-sm text-gray-600">${createdAt}</td>
                     <td class="px-1 py-2 text-sm text-gray-600">
-                      <span class="px-2 py-1 text-xs font-medium rounded text-nowrap ${status === 'published' ? 'bg-green-600 text-white' : (status === 'under review' ? 'bg-cyan-500 text-white' : 'bg-gray-300 text-gray-800')}">${escapeHtml(status)}</span>
+                      ${getStatusCell(status)}
                     </td>
-                    <td class="px-1 py-2 text-sm text-gray-600">${escapeHtml(codingSystemReleaseClean)}</td>
+                    <td class="px-1 py-2 text-sm text-gray-600">
+                      ${getSysReleaseCell(codingSystemReleaseClean)}
+                    </td>
                     <td class="px-1 py-2 text-sm text-gray-600">${variablesDisplay}</td>
                     <td class="px-1 py-2 text-sm text-gray-600">${v.repoJobData.length} repos</td>
                     <td class="px-1 py-2 text-sm text-gray-600">${firstUse}</td>
@@ -699,7 +728,7 @@
               repoData.variables.forEach(variable => {
                 i++;
                 // Clean up system release (remove "valid from" suffix)
-                const systemRelease = version.coding_system_release || 'N/A';
+                const systemRelease = version.coding_system_release || na;
                 const csrMatch = systemRelease.match(/^(.*?)(\s*\(valid from.*\))$/);
                 const systemReleaseClean = csrMatch ? csrMatch[1] : systemRelease;
 
@@ -707,7 +736,7 @@
                 const codingSystemDisplay = getCodingSystemDisplay(codingSystem);
                 const codingSystemReleaseDisplay = codingSystem === 'Unknown'
                   ? 'Unknown'
-                  : (systemReleaseClean !== 'N/A' && systemReleaseClean !== 'unknown' ? `${codingSystemDisplay} ${systemReleaseClean}` : `${codingSystemDisplay}`);
+                  : (systemReleaseClean !== na && systemReleaseClean !== 'unknown' ? `${codingSystemDisplay} ${systemReleaseClean}` : `${codingSystemDisplay}`);
                 
                 repoViewData.push({
                   repo: repoData.repo,
@@ -716,7 +745,7 @@
                   version: version.tag,
                   versionLink: `https://www.opencodelists.org/codelist${version.fullSlug}`,
                   variable: variable,
-                  status: version.status || 'N/A',
+                  status: version.status || na,
                   systemRelease: codingSystemReleaseDisplay,
                   created: version.created_at ? new Date(version.created_at) : null,
                   firstUse: repoData.firstJobUse,
@@ -745,7 +774,7 @@
         tbody.innerHTML = filteredRepoViewData
           .map((row) => {
             const repoShortName = row.repo.split('/').pop();
-            const createdDate = row.created ? row.created.toLocaleDateString() : 'N/A';
+            const createdDate = row.created ? row.created.toLocaleDateString() : na;
             const firstUseDate = row.firstUse ? row.firstUse.toLocaleDateString() : 'No jobs';
             const lastUseDate = row.lastUse ? row.lastUse.toLocaleDateString() : 'No jobs';
             
@@ -764,7 +793,7 @@
                   <span class="variable-pill">${escapeHtml(row.variable)}</span>
                 </td>
                 <td class="px-2 py-2 text-sm text-gray-600">
-                  <span class="px-2 py-1 text-xs font-medium rounded text-nowrap ${row.status === 'published' ? 'bg-green-600 text-white' : (row.status === 'under review' ? 'bg-cyan-500 text-white' : 'bg-gray-300 text-gray-800')}">${escapeHtml(row.status)}</span>
+                  ${getStatusCell(row.status)}
                 </td>
                 <td class="px-2 py-2 text-sm text-gray-600">${escapeHtml(row.systemRelease)}</td>
                 <td class="px-2 py-2 text-sm text-gray-600">${createdDate}</td>
