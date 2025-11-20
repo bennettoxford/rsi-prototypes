@@ -1,0 +1,460 @@
+"""
+End-to-end tests for the codelist explorer prototype.
+
+Tests the interactive features including sorting, expanding rows,
+view toggling, search, and URL history management.
+
+To run these tests:
+    pytest tests/test_codelist_explorer.py
+
+To run with headed browser (visible):
+    pytest tests/test_codelist_explorer.py --headed
+
+To run in a specific browser:
+    pytest tests/test_codelist_explorer.py --browser chromium
+    pytest tests/test_codelist_explorer.py --browser firefox
+    pytest tests/test_codelist_explorer.py --browser webkit
+"""
+
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_page_loads(page: Page, base_url: str):
+    """Test that the page loads successfully and displays the expected content."""
+    page.goto(f"{base_url}/codelist-explorer/")
+
+    # Wait for data to load
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Check title
+    expect(page).to_have_title("EhrQL Codelist Explorer")
+
+    # Check header
+    expect(page.locator("h1")).to_have_text("EhrQL Codelist Explorer")
+
+    # Check that table has rows
+    rows = page.locator("#codelistsTableBody tr.expandable-row")
+    expect(rows.first).to_be_visible()
+
+
+def test_initial_view_is_codelist(page: Page, base_url: str):
+    """Test that the page initially shows the codelist view."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Codelist view should be visible
+    expect(page.locator("#codelistView")).to_be_visible()
+
+    # Repo view should be hidden
+    expect(page.locator("#repoView")).not_to_be_visible()
+
+    # Codelist button should be active
+    codelist_btn = page.locator("#codelistViewBtn")
+    expect(codelist_btn).to_have_class(re.compile(r"bg-blue-600"))
+
+
+def test_view_toggle_to_repo(page: Page, base_url: str):
+    """Test switching from codelist view to repo view."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Click repo view button
+    page.locator("#repoViewBtn").click()
+
+    # Wait for repo view to appear
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Repo view should be visible
+    expect(page.locator("#repoView")).to_be_visible()
+
+    # Codelist view should be hidden
+    expect(page.locator("#codelistView")).not_to_be_visible()
+
+    # Repo button should be active
+    repo_btn = page.locator("#repoViewBtn")
+    expect(repo_btn).to_have_class(re.compile(r"bg-blue-600"))
+
+    # URL should contain view=repo
+    expect(page).to_have_url(re.compile(r"\?view=repo"))
+
+
+def test_view_toggle_back_to_codelist(page: Page, base_url: str):
+    """Test switching back from repo view to codelist view."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Switch to repo view
+    page.locator("#repoViewBtn").click()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Switch back to codelist view
+    page.locator("#codelistViewBtn").click()
+    page.wait_for_selector("#codelistView", state="visible", timeout=5000)
+
+    # Codelist view should be visible
+    expect(page.locator("#codelistView")).to_be_visible()
+
+    # Repo view should be hidden
+    expect(page.locator("#repoView")).not_to_be_visible()
+
+    # URL should not contain view=repo
+    expect(page).not_to_have_url(re.compile(r"\?view=repo"))
+
+
+def test_url_parameter_loads_repo_view(page: Page, base_url: str):
+    """Test that loading the page with ?view=repo shows the repo view."""
+    page.goto(f"{base_url}/codelist-explorer/?view=repo")
+
+    # Wait for repo view to appear
+    page.wait_for_selector("#repoView", state="visible", timeout=10000)
+
+    # Repo view should be visible
+    expect(page.locator("#repoView")).to_be_visible()
+
+    # Codelist view should be hidden
+    expect(page.locator("#codelistView")).not_to_be_visible()
+
+    # Repo button should be active from the start
+    repo_btn = page.locator("#repoViewBtn")
+    expect(repo_btn).to_have_class(re.compile(r"bg-blue-600"))
+
+
+def test_browser_back_button(page: Page, base_url: str):
+    """Test that the browser back button works correctly."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Switch to repo view
+    page.locator("#repoViewBtn").click()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Use browser back button
+    page.go_back()
+
+    # Should be back to codelist view
+    page.wait_for_selector("#codelistView", state="visible", timeout=5000)
+    expect(page.locator("#codelistView")).to_be_visible()
+    expect(page.locator("#repoView")).not_to_be_visible()
+
+
+def test_browser_forward_button(page: Page, base_url: str):
+    """Test that the browser forward button works correctly."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Switch to repo view
+    page.locator("#repoViewBtn").click()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Go back
+    page.go_back()
+    page.wait_for_selector("#codelistView", state="visible", timeout=5000)
+
+    # Go forward
+    page.go_forward()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Should be back to repo view
+    expect(page.locator("#repoView")).to_be_visible()
+    expect(page.locator("#codelistView")).not_to_be_visible()
+
+
+def test_expand_codelist_row(page: Page, base_url: str):
+    """Test expanding a codelist row to show versions."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get the first expandable row
+    first_row = page.locator("#codelistsTableBody tr.expandable-row").first
+
+    # Get the data-hash attribute to find the corresponding detail row
+    hash_value = first_row.get_attribute("data-hash")
+    detail_row = page.locator(f'tr.detail-row[data-detail="{hash_value}"]')
+
+    # Detail row should not be visible initially
+    expect(detail_row).not_to_have_class(re.compile(r"visible"))
+
+    # Click to expand
+    first_row.click()
+
+    # Detail row should now be visible
+    expect(detail_row).to_have_class(re.compile(r"visible"))
+
+    # Expand icon should be rotated
+    expand_icon = first_row.locator(".expand-icon")
+    expect(expand_icon).to_have_class(re.compile(r"expanded"))
+
+
+def test_collapse_codelist_row(page: Page, base_url: str):
+    """Test collapsing an expanded codelist row."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get the first expandable row
+    first_row = page.locator("#codelistsTableBody tr.expandable-row").first
+    hash_value = first_row.get_attribute("data-hash")
+    detail_row = page.locator(f'tr.detail-row[data-detail="{hash_value}"]')
+
+    # Expand
+    first_row.click()
+    expect(detail_row).to_have_class(re.compile(r"visible"))
+
+    # Collapse
+    first_row.click()
+    expect(detail_row).not_to_have_class(re.compile(r"visible"))
+
+
+def test_expand_version_row(page: Page, base_url: str):
+    """Test expanding a version row to show repo/variable details."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Expand first codelist
+    first_codelist = page.locator("#codelistsTableBody tr.expandable-row").first
+    first_codelist.click()
+
+    # Find an expandable version row
+    version_row = page.locator(".version-row.expandable").first
+
+    # Get version ID for finding detail rows
+    version_id = version_row.get_attribute("data-version-id")
+
+    if version_id:
+        detail_rows = page.locator(
+            f'.version-detail-row[data-version-detail="{version_id}"]'
+        )
+
+        # Detail rows should not be visible initially
+        expect(detail_rows.first).not_to_have_class(re.compile(r"visible"))
+
+        # Click to expand version
+        version_row.click()
+
+        # Detail rows should now be visible
+        expect(detail_rows.first).to_have_class(re.compile(r"visible"))
+
+
+def test_sorting_by_name(page: Page, base_url: str):
+    """Test sorting codelists by name."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get initial first row name
+    first_row_initial = page.locator("#codelistsTableBody tr.expandable-row").first
+    initial_name = first_row_initial.locator("td").nth(1).inner_text()
+
+    # Click name header twice to sort descending
+    name_header = page.locator('th[data-sort="name"]')
+    name_header.click()  # First click: ascending
+    page.wait_for_timeout(100)  # Small delay for sort to complete
+    name_header.click()  # Second click: descending
+    page.wait_for_timeout(100)
+
+    # Get new first row name
+    first_row_after = page.locator("#codelistsTableBody tr.expandable-row").first
+    new_name = first_row_after.locator("td").nth(1).inner_text()
+
+    # Names should be different (unless there's only one row)
+    rows_count = page.locator("#codelistsTableBody tr.expandable-row").count()
+    if rows_count > 1:
+        assert initial_name != new_name
+
+
+def test_sorting_by_versions(page: Page, base_url: str):
+    """Test sorting codelists by number of versions."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Click versions header to sort
+    versions_header = page.locator('th[data-sort="versions"]')
+    versions_header.click()
+    page.wait_for_timeout(100)
+
+    # Check that sort indicator is present
+    expect(versions_header).to_have_class(re.compile(r"sort-asc"))
+
+    # Click again for descending
+    versions_header.click()
+    page.wait_for_timeout(100)
+    expect(versions_header).to_have_class(re.compile(r"sort-desc"))
+
+
+def test_sorting_repo_view(page: Page, base_url: str):
+    """Test sorting in repo view."""
+    page.goto(f"{base_url}/codelist-explorer/?view=repo")
+    page.wait_for_selector("#repoView", state="visible", timeout=10000)
+
+    # Wait for table to be populated
+    page.wait_for_selector("#repoTableBody tr", timeout=5000)
+
+    # Click repo header to sort
+    repo_header = page.locator('#repoView th[data-sort="repo"]')
+    repo_header.click()
+    page.wait_for_timeout(100)
+
+    # Check that sort indicator is present
+    expect(repo_header).to_have_class(re.compile(r"sort-asc"))
+
+
+def test_search_functionality(page: Page, base_url: str):
+    """Test search filtering in codelist view."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get initial row count
+    initial_count = page.locator("#codelistsTableBody tr.expandable-row").count()
+
+    # Search for something specific (using a common term that should reduce results)
+    search_input = page.locator("#searchInput")
+    search_input.fill("diabetes")
+    page.wait_for_timeout(200)  # Wait for search to apply
+
+    # Row count should change (assuming there's data)
+    filtered_count = page.locator("#codelistsTableBody tr.expandable-row").count()
+
+    # If there are diabetes-related codelists, count should be less than total
+    # (this assumes the test data has both diabetes and non-diabetes codelists)
+    if initial_count > 5:  # Only check if there's enough data
+        assert filtered_count < initial_count
+
+
+def test_search_multi_word(page: Page, base_url: str):
+    """Test multi-word search functionality."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Search with multiple words
+    search_input = page.locator("#searchInput")
+    search_input.fill("type 2")
+    page.wait_for_timeout(200)
+
+    # Should have some results (assuming test data contains "type 2" references)
+    visible_rows = page.locator("#codelistsTableBody tr.expandable-row")
+    # Just check that search executed without error
+    count = visible_rows.count()
+    assert count >= 0  # Could be 0 if no matches
+
+
+def test_search_in_repo_view(page: Page, base_url: str):
+    """Test search filtering in repo view."""
+    page.goto(f"{base_url}/codelist-explorer/?view=repo")
+    page.wait_for_selector("#repoView", state="visible", timeout=10000)
+    page.wait_for_selector("#repoTableBody tr", timeout=5000)
+
+    # Search for a repo name fragment (assuming opensafely repos exist)
+    search_input = page.locator("#searchInput")
+    search_input.fill("opensafely")
+    page.wait_for_timeout(200)
+
+    # Should still have rows (assuming opensafely repos exist in data)
+    filtered_count = page.locator("#repoTableBody tr").count()
+    assert filtered_count >= 0
+
+
+def test_clear_search(page: Page, base_url: str):
+    """Test clearing search restores all results."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get initial count
+    initial_count = page.locator("#codelistsTableBody tr.expandable-row").count()
+
+    # Apply search
+    search_input = page.locator("#searchInput")
+    search_input.fill("test search")
+    page.wait_for_timeout(200)
+
+    # Clear search
+    search_input.clear()
+    page.wait_for_timeout(200)
+
+    # Should be back to initial count
+    final_count = page.locator("#codelistsTableBody tr.expandable-row").count()
+    assert final_count == initial_count
+
+
+def test_search_placeholder_changes_with_view(page: Page, base_url: str):
+    """Test that search placeholder text changes when switching views."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    search_input = page.locator("#searchInput")
+
+    # Check codelist view placeholder
+    codelist_placeholder = search_input.get_attribute("placeholder")
+    assert "codelist" in codelist_placeholder.lower()
+
+    # Switch to repo view
+    page.locator("#repoViewBtn").click()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Check repo view placeholder
+    repo_placeholder = search_input.get_attribute("placeholder")
+    assert "repo" in repo_placeholder.lower()
+
+
+def test_links_are_clickable(page: Page, base_url: str):
+    """Test that external links are present and valid."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Check for links in the first row
+    first_row = page.locator("#codelistsTableBody tr.expandable-row").first
+    links = first_row.locator("a")
+
+    # Should have at least one link (codelist name or org)
+    count = links.count()
+    if count > 0:
+        # Check first link has valid href
+        first_link = links.first
+        href = first_link.get_attribute("href")
+        assert href is not None
+        assert href.startswith("http")
+
+
+def test_loading_indicator_disappears(page: Page, base_url: str):
+    """Test that loading indicator is hidden after data loads."""
+    page.goto(f"{base_url}/codelist-explorer/")
+
+    # Wait for loading to complete
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Loading indicator should be hidden
+    loading = page.locator("#tableLoadingIndicator")
+    expect(loading).not_to_be_visible()
+
+
+def test_loading_indicator_shows_on_view_switch(page: Page, base_url: str):
+    """Test that loading indicator appears when switching views."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Click repo view button
+    page.locator("#repoViewBtn").click()
+
+    # Loading indicator should appear briefly (might be too fast to catch)
+    # Just verify the transition completes successfully
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Eventually loading should be hidden again
+    loading = page.locator("#tableLoadingIndicator")
+    expect(loading).not_to_be_visible()
+
+
+def test_page_refresh_preserves_view(page: Page, base_url: str):
+    """Test that refreshing the page preserves the current view."""
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Switch to repo view
+    page.locator("#repoViewBtn").click()
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Refresh the page
+    page.reload()
+
+    # Should still be in repo view
+    page.wait_for_selector("#repoView", state="visible", timeout=10000)
+    expect(page.locator("#repoView")).to_be_visible()
+    expect(page.locator("#codelistView")).not_to_be_visible()

@@ -72,6 +72,14 @@ The scaffold creates:
 - `prototypes/<kebab-name>/routes.py` — blueprint that renders `"<kebab-name>/index.html"`
 - `templates/<kebab-name>/index.html` — placeholder template
 
+## Running Tests
+
+```bash
+just test
+```
+
+This automatically starts the Flask server, runs the tests, and stops the server when done.
+
 ## Deployment
 
 - Pushes to the `main` branch trigger a deployment to DigitalOcean App Platform.
