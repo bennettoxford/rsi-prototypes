@@ -244,12 +244,10 @@ def test_sorting_by_name(page: Page, base_url: str):
     first_row_initial = page.locator("#codelistsTableBody tr.expandable-row").first
     initial_name = first_row_initial.locator("td").nth(1).inner_text()
 
-    # Click name header twice to sort descending
+    # Click name header once to sort descending
     name_header = page.locator('th[data-sort="name"]')
-    name_header.click()  # First click: ascending
+    name_header.click()  # First click: descending
     page.wait_for_timeout(100)  # Small delay for sort to complete
-    name_header.click()  # Second click: descending
-    page.wait_for_timeout(100)
 
     # Get new first row name
     first_row_after = page.locator("#codelistsTableBody tr.expandable-row").first
