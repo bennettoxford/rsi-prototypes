@@ -133,15 +133,109 @@
         overflow: hidden;
         text-wrap: nowrap;
       }
+      /* What's this jumbotron/backdrop */
+      .wt-link {
+        margin-left: 1rem;
+        font-size: 2rem;
+        color: #40b5ff;
+        text-decoration: none;
+      }
+      .wt-link:focus {
+        text-decoration: none;
+      }
+      .wt-link:hover {
+        text-decoration: underline;
+      }
+      .wt-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        z-index: 9998;
+      }
+      .wt-jumbotron {
+        position: fixed;
+        left: 50%;
+        top: 10%;
+        transform: translateX(-50%);
+        max-width: 900px;
+        width: calc(100% - 3rem);
+        background: linear-gradient(180deg, #fff, #fbfbfd);
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        padding: 1.25rem 1.5rem;
+        display: none;
+        z-index: 9999;
+        border: 1px solid #e6e9ee;
+        color: #002147;
+        line-height: 1.3rem;
+      }
+      .wt-jumbotron h2 {
+        margin: 0.75rem 0 0.25rem 0;
+        font-size: 1.25rem;
+        color: #5324b3;
+        line-height: 1.5rem;
+      }
+      .wt-jumbotron p,
+      .wt-jumbotron ul {
+        margin: 0.5rem 0;
+      }
+      .wt-jumbotron .wt-close {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: transparent;
+        border: 0;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
     </style>
   </head>
   <body class="bg-gray-50">
     <div class="min-h-screen py-8">
       <div class="max-w-10xl mx-auto px-4">
         <header class="mb-8">
-          <h1 class="text-3xl font-bold text-gray-900">EhrQL Codelist Explorer</h1>
-          <p class="text-gray-600 mt-2">Explore codelists, versions, and usage across OpenSAFELY repos</p>
+          <h1 class="text-3xl font-bold text-gray-900">
+            EhrQL Codelist Explorer
+            <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+          </h1>
+          <p class="text-gray-600 mt-2">
+            Explore codelists, versions, and usage across OpenSAFELY repos
+            <span id="data-extracted-date" class="text-sm italic"></span>
+          </p>
         </header>
+
+        <!-- What's this jumbotron + backdrop -->
+        <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+        <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
+          <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
+          <p>
+            This tool allows you to explore the codelists used by OpenSAFELY studies.
+            It shows which codelists are being used, their versions, status, and which variables and repositories reference them.
+            The data was extracted on <strong id="wt-datestamp">2025-10-10</strong>.
+          </p>
+          <h2>Two Views</h2>
+          <p>
+            <strong>Codelist View:</strong> Groups information by codelist, showing all versions, the variables that use them,
+            and the repositories where they appear. Expand any row to see the version in use in OpenSAFELY.
+          </p>
+          <p>
+            <strong>Repo View:</strong> A flattened table showing every ehrQL variable used in OpenSAFELY and the associated codelist version.
+            Useful for filtering and sorting by repository, variable name and codelist name.
+          </p>
+          <h2>Features</h2>
+          <ul style="padding-left: 1.5rem;">
+            <li><strong>Search:</strong> Filter by codelist name, coding system, repository, or variable name</li>
+            <li><strong>Sort:</strong> Click any column header to sort ascending/descending</li>
+            <li><strong>Expand/Collapse:</strong> Click rows in Codelist view to see version details and repository usage</li>
+            <li><strong>Links:</strong> Direct links to OpenCodelists and GitHub repositories</li>
+          </ul>
+          <h2>Data Source</h2>
+          <p>
+            Data is extracted from OpenCodelists and cross-referenced with job execution data from OpenSAFELY repositories.
+            This includes publication status, coding system releases, and usage timestamps to help identify active vs. deprecated codelists.
+          </p>
+        </div>
 
         <!-- Main Content -->
         <div id="mainContent">
@@ -288,7 +382,8 @@
       let repoViewData = []; // Flattened repo-centric view
       let filteredRepoViewData = [];
       let currentView = getInitialView(); // 'codelist' or 'repo'
-      let sortState = { column: null, direction: null };
+      let codelistSortState = { column: null, direction: null };
+      let repoSortState = { column: null, direction: null };
       let expandedRows = new Set();
       let expandedVersions = new Set(); // Track expanded version rows
       let expandedRepoRows = new Set(); // Track expanded repo rows in sub tables
@@ -305,12 +400,6 @@
           clearTimeout(timeout);
           timeout = setTimeout(later, wait);
         };
-      }
-
-      function scheduleRender(renderFn) {
-        requestAnimationFrame(() => {
-          renderFn();
-        });
       }
 
       // Cache for rendered content (avoid re-rendering codelist view when toggling)
@@ -366,6 +455,25 @@
         return (view === 'repo') ? 'repo' : 'codelist';
       }
 
+      // Get sort state from URL parameters
+      function getSortStateFromURL(view) {
+        const params = new URLSearchParams(window.location.search);
+        if (view === 'codelist') {
+          const column = params.get('cSort');
+          const direction = params.get('cDir');
+          if (column && direction) {
+            return { column, direction };
+          }
+        } else {
+          const column = params.get('rSort');
+          const direction = params.get('rDir');
+          if (column && direction) {
+            return { column, direction };
+          }
+        }
+        return null;
+      }
+
       // Show loading indicator
       function showLoading() {
         document.getElementById('tableLoadingIndicator').style.display = 'block';
@@ -379,19 +487,64 @@
       }
 
       // Update URL without page reload
-      function updateURL(view) {
+      function updateURL(view, sortColumn = null, sortDirection = null) {
         const url = new URL(window.location);
         if (view === 'repo') {
           url.searchParams.set('view', 'repo');
         } else {
           url.searchParams.delete('view');
         }
-        window.history.pushState({ view }, '', url);
+        
+        // Update sort parameters for current view
+        if (view === 'codelist') {
+          if (sortColumn && sortDirection) {
+            url.searchParams.set('cSort', sortColumn);
+            url.searchParams.set('cDir', sortDirection);
+          }
+          // Keep repo sort params (don't delete them)
+        } else {
+          if (sortColumn && sortDirection) {
+            url.searchParams.set('rSort', sortColumn);
+            url.searchParams.set('rDir', sortDirection);
+          }
+          // Keep codelist sort params (don't delete them)
+        }
+        
+        window.history.pushState({ view, sortColumn, sortDirection }, '', url);
       }
 
       // Handle browser back/forward buttons
       window.addEventListener('popstate', (event) => {
         const view = event.state?.view || getInitialView();
+        
+        // Restore sort state from URL for both views
+        const codelistSortFromURL = getSortStateFromURL('codelist');
+        const repoSortFromURL = getSortStateFromURL('repo');
+        
+        if (codelistSortFromURL) {
+          codelistSortState = codelistSortFromURL;
+          // Apply sort to codelist data
+          filteredCodelistsData.sort((a, b) => {
+            const aVal = (a[codelistSortState.column] || '').toString().toLowerCase();
+            const bVal = (b[codelistSortState.column] || '').toString().toLowerCase();
+            if (aVal < bVal) return codelistSortState.direction === 'asc' ? -1 : 1;
+            if (aVal > bVal) return codelistSortState.direction === 'asc' ? 1 : -1;
+            return 0;
+          });
+        }
+        
+        if (repoSortFromURL) {
+          repoSortState = repoSortFromURL;
+          // Apply sort to repo data
+          filteredRepoData.sort((a, b) => {
+            const aVal = (a[repoSortState.column] || '').toString().toLowerCase();
+            const bVal = (b[repoSortState.column] || '').toString().toLowerCase();
+            if (aVal < bVal) return repoSortState.direction === 'asc' ? -1 : 1;
+            if (aVal > bVal) return repoSortState.direction === 'asc' ? 1 : -1;
+            return 0;
+          });
+        }
+        
         switchToView(view, false); // false = don't push to history again
       });
 
@@ -401,6 +554,11 @@
           // Load single preprocessed file (Brotli-compressed)
           const response = await fetch("/static/codelist-explorer-data.json.br");
           const data = await response.json();
+
+          const generated_date = data.generated_at.split(" ")[0];
+          const generated_string = `(data extracted on ${data.generated_at})`;
+          document.getElementById("wt-datestamp").textContent = generated_date;
+          document.getElementById("data-extracted-date").textContent = generated_string;
           
           // Convert date strings back to Date objects
           codelistsData = data.codelists.map(cl => ({
@@ -422,20 +580,30 @@
           // Build repo view data (flatten to repo-variable level)
           buildRepoViewData();
           
-          // Set initial sort by name (ascending)
-          sortState = { column: 'name', direction: 'asc' };
+          // Check URL for sort state, otherwise default to name ascending
+          const urlSortState = getSortStateFromURL('codelist');
+          if (urlSortState) {
+            codelistSortState = urlSortState;
+          } else {
+            codelistSortState = { column: 'name', direction: 'asc' };
+          }
+          
+          // Apply initial sort for codelist view
           filteredCodelistsData.sort((a, b) => {
-            const aVal = (a.name || '').toString().toLowerCase();
-            const bVal = (b.name || '').toString().toLowerCase();
-            if (aVal < bVal) return -1;
-            if (aVal > bVal) return 1;
+            const aVal = (a[codelistSortState.column] || '').toString().toLowerCase();
+            const bVal = (b[codelistSortState.column] || '').toString().toLowerCase();
+            if (aVal < bVal) return codelistSortState.direction === 'asc' ? -1 : 1;
+            if (aVal > bVal) return codelistSortState.direction === 'asc' ? 1 : -1;
             return 0;
           });
           
           renderCodelists();
           
           // Update UI to show initial sort
-          document.querySelector('th[data-sort="name"]').classList.add('sort-asc');
+          const initialSortHeader = document.querySelector(`#codelistView th[data-sort="${codelistSortState.column}"]`);
+          if (initialSortHeader) {
+            initialSortHeader.classList.add(codelistSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+          }
           
           // Set up view toggle buttons
           setupViewToggle();
@@ -935,9 +1103,10 @@
           searchInput.placeholder = 'Search repo usage (by repo, codelist, version, variable, status)...';
         }
         
-        // Update URL and history immediately
+        // Update URL and history immediately, preserving current sort state
         if (updateHistory) {
-          updateURL(view);
+          const sortState = view === 'codelist' ? codelistSortState : repoSortState;
+          updateURL(view, sortState.column, sortState.direction);
         }
         
         // Render view asynchronously to allow UI to update
@@ -946,11 +1115,33 @@
             // Codelist view is already rendered, just show it
             hideLoading();
             codelistView.style.display = 'block';
+            
+            // Restore sort indicator for codelist view
+            codelistView.querySelectorAll('th').forEach(th => {
+              th.classList.remove('sort-asc', 'sort-desc');
+            });
+            if (codelistSortState.column) {
+              const header = codelistView.querySelector(`th[data-sort="${codelistSortState.column}"]`);
+              if (header) {
+                header.classList.add(codelistSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+              }
+            }
           } else {
             // Render repo view (can be slow)
             renderRepoView();
             hideLoading();
             repoView.style.display = 'block';
+            
+            // Restore sort indicator for repo view
+            repoView.querySelectorAll('th').forEach(th => {
+              th.classList.remove('sort-asc', 'sort-desc');
+            });
+            if (repoSortState.column) {
+              const header = repoView.querySelector(`th[data-sort="${repoSortState.column}"]`);
+              if (header) {
+                header.classList.add(repoSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+              }
+            }
           }
           
           // Clear and re-apply search
@@ -991,8 +1182,8 @@
             }
             
             // If search is empty, show all codelists BUT maintain current sort
-            const currentSortColumn = sortState.column;
-            const currentSortDirection = sortState.direction;
+            const currentSortColumn = codelistSortState.column;
+            const currentSortDirection = codelistSortState.direction;
             
             filteredCodelistsData = [...codelistsData];
             
@@ -1015,7 +1206,7 @@
               });
             }
             
-            scheduleRender(() => renderCodelists());
+            renderCodelists();
             return;
           }
           
@@ -1040,11 +1231,44 @@
             return searchWords.every(word => searchableText.includes(word));
           });
           
-          scheduleRender(() => renderCodelists());
+          renderCodelists();
         } else {
           // Repo view search
           if (!searchInput) {
+            // Reset to all data BUT maintain current sort
+            const currentSortColumn = repoSortState.column;
+            const currentSortDirection = repoSortState.direction;
+            
             filteredRepoViewData = [...repoViewData];
+            
+            // Re-apply current sort
+            if (currentSortColumn) {
+              filteredRepoViewData.sort((a, b) => {
+                let aVal = a[currentSortColumn];
+                let bVal = b[currentSortColumn];
+
+                // Handle dates
+                if (aVal instanceof Date && bVal instanceof Date) {
+                  return currentSortDirection === "asc" ? aVal - bVal : bVal - aVal;
+                }
+                
+                // Handle one or both being null for dates
+                if ((currentSortColumn === 'created' || currentSortColumn === 'firstUse' || currentSortColumn === 'lastUse')) {
+                  if (!aVal && !bVal) return 0;
+                  if (!aVal) return currentSortDirection === "asc" ? 1 : -1;
+                  if (!bVal) return currentSortDirection === "asc" ? -1 : 1;
+                  return currentSortDirection === "asc" ? aVal - bVal : bVal - aVal;
+                }
+
+                aVal = (aVal || "").toString().toLowerCase();
+                bVal = (bVal || "").toString().toLowerCase();
+
+                if (aVal < bVal) return currentSortDirection === "asc" ? -1 : 1;
+                if (aVal > bVal) return currentSortDirection === "asc" ? 1 : -1;
+                return 0;
+              });
+            }
+            
             scheduleRender(() => renderRepoView());
             return;
           }
@@ -1070,15 +1294,26 @@
         header.addEventListener("click", () => {
           const column = header.dataset.sort;
 
-          console.log('[SORT] Click on column:', column, 'Current sortState:', sortState);
+          // Use the appropriate sort state for current view
+          const currentSortState = currentView === 'codelist' ? codelistSortState : repoSortState;
+          console.log('[SORT] Click on column:', column, 'Current sortState:', currentSortState);
 
           // Determine direction
           let direction = "asc";
-          if (sortState.column === column && sortState.direction === "asc") {
+          if (currentSortState.column === column && currentSortState.direction === "asc") {
             direction = "desc";
           }
           console.log('[SORT] New direction:', direction);
-          sortState = { column, direction };
+          
+          // Update the appropriate sort state
+          if (currentView === 'codelist') {
+            codelistSortState = { column, direction };
+          } else {
+            repoSortState = { column, direction };
+          }
+          
+          // Update URL with sort state
+          updateURL(currentView, column, direction);
 
           if (currentView === 'codelist') {
             // Invalidate cache when sorting
@@ -1110,7 +1345,7 @@
             console.log('[SORT] After sort, first 3 items:', filteredCodelistsData.slice(0, 3).map(x => ({ name: x.name, [column]: x[column] })));
             console.log('[SORT] Calling renderCodelists()');
             
-            scheduleRender(() => renderCodelists());
+            renderCodelists();
           } else {
             // Sort repo view data
             filteredRepoViewData.sort((a, b) => {
@@ -1140,7 +1375,7 @@
               return 0;
             });
             
-            scheduleRender(() => renderRepoView());
+            renderRepoView();
           }
 
           // Update UI
@@ -1160,6 +1395,55 @@
 
       // Initialize
       loadData();
+    </script>
+    <script>
+      // "What's this" jumbotron behaviour
+      (function () {
+        const openLink = document.getElementById("whats-this-link");
+        const backdrop = document.getElementById("wt-backdrop");
+        const jumbo = document.getElementById("wt-jumbotron");
+        const closeBtn = document.getElementById("wt-close");
+        let lastFocused = null;
+
+        function showJumbotron() {
+          lastFocused = document.activeElement;
+          backdrop.style.display = "block";
+          jumbo.style.display = "block";
+          backdrop.setAttribute("aria-hidden", "false");
+          // move focus into dialog
+          closeBtn.focus();
+        }
+
+        function hideJumbotron() {
+          backdrop.style.display = "none";
+          jumbo.style.display = "none";
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+        }
+
+        openLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          showJumbotron();
+        });
+
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          hideJumbotron();
+        });
+
+        backdrop.addEventListener("click", (e) => {
+          // clicking on backdrop closes
+          if (e.target === backdrop) hideJumbotron();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (jumbo.style.display === "block") {
+              hideJumbotron();
+            }
+          }
+        });
+      })();
     </script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 # Justfile for rsi-prototypes
 # Usage:
 #   just devenv        # create (if needed) and open a shell with .venv activated
-#   just run PORT=5000  # run the Flask app
+#   just run     # run the Flask app
 #   just test          # run tests (automatically starts/stops server)
 
 _check_venv:
@@ -39,31 +39,41 @@ clean:
 devenv: _check_venv
   uv sync --inexact --extra dev || true
 
-run PORT="5000": devenv
-  FLASK_APP=app.py flask run --host=127.0.0.1 --port={{PORT}}
-
-test PORT="5000": devenv
+run: devenv
   #!/usr/bin/env bash
   set -e
+  if [ -z "$PORT" ]; then
+    PORT="5000"
+  fi
+  echo "Starting Flask server on port $PORT..."
+  FLASK_APP=app.py flask run --host=127.0.0.1 --port=$PORT
+
+test *args: devenv
+  #!/usr/bin/env bash
+  set -e
+
+  if [ -z "$PORT" ]; then
+    PORT="5001"
+  fi
   
   # Check if Flask server is already running on the specified port
   SERVER_RUNNING=0
-  if lsof -i :{{PORT}} > /dev/null 2>&1; then
-    echo "Server already running on port {{PORT}}, restarting..."
+  if lsof -i :$PORT > /dev/null 2>&1; then
+    echo "Server already running on port $PORT, restarting..."
     # Kill the existing server
-    kill $(lsof -t -i :{{PORT}}) 2>/dev/null || true
+    kill $(lsof -t -i :$PORT) 2>/dev/null || true
     sleep 1
   fi
   
   # Start Flask server in background
-  echo "Starting Flask server on port {{PORT}}..."
-  FLASK_APP=app.py flask run --host=127.0.0.1 --port={{PORT}} > /tmp/flask-test.log 2>&1 &
+  echo "Starting Flask server on port $PORT..."
+  FLASK_APP=app.py flask run --host=127.0.0.1 --port=$PORT > /tmp/flask-test.log 2>&1 &
   FLASK_PID=$!
   
   # Wait for server to be ready
   echo "Waiting for server to start..."
   for i in {1..10}; do
-    if lsof -i :{{PORT}} > /dev/null 2>&1; then
+    if lsof -i :$PORT > /dev/null 2>&1; then
       echo "Server ready!"
       break
     fi
@@ -71,20 +81,20 @@ test PORT="5000": devenv
   done
   
   # Verify server is actually running
-  if ! lsof -i :{{PORT}} > /dev/null 2>&1; then
+  if ! lsof -i :$PORT > /dev/null 2>&1; then
     echo "Error: Server failed to start. Check /tmp/flask-test.log for details."
     exit 1
   fi
   
   # Run tests
   echo "Running tests..."
-  pytest tests/test_codelist_explorer.py -v || TEST_EXIT=$?
+  pytest tests/test_codelist_explorer.py -v --base-url="http://127.0.0.1:$PORT" {{ args }} || TEST_EXIT=$?
   
   # Cleanup: kill the Flask server we started
   echo "Stopping Flask server (PID: $FLASK_PID)..."
   kill $FLASK_PID 2>/dev/null || true
   # Also kill by port in case PID changed
-  kill $(lsof -t -i :{{PORT}}) 2>/dev/null || true
+  kill $(lsof -t -i :$PORT) 2>/dev/null || true
   
   # Exit with test result code
   exit ${TEST_EXIT:-0}

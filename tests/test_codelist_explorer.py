@@ -17,6 +17,7 @@ To run in a specific browser:
 """
 
 import re
+import time
 from playwright.sync_api import Page, expect
 
 
@@ -31,7 +32,9 @@ def test_page_loads(page: Page, base_url: str):
     expect(page).to_have_title("EhrQL Codelist Explorer")
 
     # Check header
-    expect(page.locator("h1")).to_have_text("EhrQL Codelist Explorer")
+    header = page.locator("h1")
+    expect(header).to_contain_text("EhrQL Codelist Explorer")
+    expect(header).to_contain_text("What's this?")
 
     # Check that table has rows
     rows = page.locator("#codelistsTableBody tr.expandable-row")
@@ -456,3 +459,126 @@ def test_page_refresh_preserves_view(page: Page, base_url: str):
     page.wait_for_selector("#repoView", state="visible", timeout=10000)
     expect(page.locator("#repoView")).to_be_visible()
     expect(page.locator("#codelistView")).not_to_be_visible()
+
+
+def test_repo_view_sort_persists_when_switching_views(page: Page, base_url: str):
+    """
+    Test that repo view sort state is preserved when switching to codelist view and back.
+
+    Bug: When navigating from repo view (with sort applied) to codelist view and back,
+    the sort order is briefly correct before being changed to a different order.
+
+    Steps:
+    1. Navigate to repo view
+    2. Sort by system release (should show CTV3 at top)
+    3. Switch to codelist view
+    4. Switch back to repo view
+    5. Verify that system release sort is still applied (CTV3 still at top)
+    """
+    # Navigate to codelist view first, then switch to repo view
+    # (this matches typical user flow and ensures repo view is rendered)
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Switch to repo view
+    repo_view_btn = page.locator("#repoViewBtn")
+    repo_view_btn.click()
+
+    # Wait for repo view to be visible and clusterize to render rows
+    page.wait_for_selector("#repoView", state="visible", timeout=10000)
+    # Wait for clusterize to populate the table
+    page.wait_for_selector("#repoTableBody tr", timeout=10000)
+    expect(page.locator("#repoTableBody")).to_have_css(
+        "counter-increment", "clusterize-counter 0"
+    )
+    page.wait_for_timeout(100)
+
+    # Get the index of the "System release" column
+    system_release_index = page.locator(
+        "#repoView th[data-sort='systemRelease']"
+    ).evaluate("el => Array.from(el.parentNode.children).indexOf(el)")
+
+    # Click on "System release" column header to sort
+    system_release_header = page.locator("#repoView th[data-sort='systemRelease']")
+    expect(system_release_header).not_to_contain_class("sort-asc")
+    system_release_header.click()
+
+    # Check that sort indicator is present
+    expect(system_release_header).to_contain_class("sort-asc")
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')}: Clicked system release header.")
+
+    # page.wait_for_timeout(100)
+
+    print(
+        f"{time.strftime('%Y-%m-%d %H:%M:%S')}: Clusterize finished rendering sorted data."
+    )
+
+    # Get the first few rows from clusterize (they're inside .clusterize-content)
+    first_rows = page.locator("#repoTableBody tr").all()[:5]
+
+    # Check that the first 5 rows contain CTV3 in the system release column
+    for i in range(min(5, len(first_rows))):
+        sys_release = (
+            first_rows[i].locator("td").nth(system_release_index).text_content()
+        )
+        assert "CTV3" in sys_release, f"Expected CTV3 in row {i}, got: {sys_release}"
+
+    # Switch to codelist view
+    codelist_view_btn = page.locator("#codelistViewBtn")
+    codelist_view_btn.click()
+
+    # Wait for codelist view to be visible
+    page.wait_for_selector("#codelistView", state="visible", timeout=5000)
+    expect(page.locator("#repoView")).not_to_be_visible()
+
+    # Switch back to repo view
+    repo_view_btn.click()
+
+    # Wait for repo view to be visible
+    page.wait_for_selector("#repoView", state="visible", timeout=5000)
+
+    # Immediately check the order (before any potential re-sort)
+
+    # Get the first few rows again from clusterize
+    rows_after_switch = page.locator("#repoTableBody tr").all()[:5]
+
+    # Capture the system release column first 5 rows order after switch
+    after_switch_system_releases = []
+    for i in range(min(5, len(rows_after_switch))):
+        sys_release = (
+            rows_after_switch[i].locator("td").nth(system_release_index).text_content()
+        )
+        after_switch_system_releases.append(sys_release.strip())
+
+    print(f"After switch system releases: {after_switch_system_releases}")
+
+    # Wait a bit longer to see if order changes (this is the bug)
+    page.wait_for_timeout(1000)
+
+    # Get the rows again after waiting
+    rows_after_delay = page.locator("#repoTableBody tr").all()[:5]
+
+    after_delay_system_releases = []
+    for i in range(min(5, len(rows_after_delay))):
+        sys_release = (
+            rows_after_delay[i].locator("td").nth(system_release_index).text_content()
+        )
+        after_delay_system_releases.append(sys_release.strip())
+
+    print(f"After delay system releases: {after_delay_system_releases}")
+
+    # The bug: the order should remain the same, but it changes
+    assert after_switch_system_releases == after_delay_system_releases, (
+        f"Sort order changed after view switch! After switch: {after_switch_system_releases}, After delay: {after_delay_system_releases}"
+    )
+
+    # Also verify that system release sort indicator is still visible
+    expect(system_release_header).to_have_class(re.compile(r"sort-(asc|desc)"))
+
+    # And verify CTV3 is still at the top
+    first_row_after = (
+        rows_after_delay[0].locator("td").nth(system_release_index).text_content()
+    )
+    assert "CTV3" in first_row_after, (
+        f"Expected CTV3 in first row after switch, got: {first_row_after}"
+    )

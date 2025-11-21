@@ -5,9 +5,9 @@ from playwright.sync_api import Page
 
 
 @pytest.fixture(scope="session")
-def base_url():
+def base_url(request):
     """Base URL for the application. Override with --base-url option."""
-    return "http://127.0.0.1:5000"
+    return request.config.getoption("--base-url", default="http://127.0.0.1:5000")
 
 
 @pytest.fixture
