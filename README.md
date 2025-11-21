@@ -34,7 +34,11 @@ source .venv/bin/activate
 ## Running the app locally
 
 ```bash
-just run [PORT]
+# Run on default port 5000
+just run
+
+# To run on a different port, e.g. 5001:
+PORT=5001 just run
 ```
 
 Starts on port 5000 by default. Open http://127.0.0.1:5000 to see the prototype list. Individual prototypes are available at `/<kebab-name>/`.
@@ -75,7 +79,11 @@ The scaffold creates:
 ## Running Tests
 
 ```bash
+# Starts the server (port 5001), runs tests, then stops the server
 just test
+
+# To specify a different port for the server
+PORT=5002 just test
 ```
 
 This automatically starts the Flask server, runs the tests, and stops the server when done.

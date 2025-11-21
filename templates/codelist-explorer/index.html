@@ -580,6 +580,9 @@
           // Build repo view data (flatten to repo-variable level)
           buildRepoViewData();
           
+          // Get initial search value (browser may have cached it)
+          const initialSearchValue = document.getElementById('searchInput').value.trim();
+          
           // Check URL for sort state, otherwise default to name ascending
           const urlSortState = getSortStateFromURL('codelist');
           if (urlSortState) {
@@ -588,28 +591,98 @@
             codelistSortState = { column: 'name', direction: 'asc' };
           }
           
-          // Apply initial sort for codelist view
+          // Also get repo view sort state from URL if present
+          const repoUrlSortState = getSortStateFromURL('repo');
+          if (repoUrlSortState) {
+            repoSortState = repoUrlSortState;
+          }
+          
+          // Apply initial sort for codelist view (use same logic as sort handler)
           filteredCodelistsData.sort((a, b) => {
-            const aVal = (a[codelistSortState.column] || '').toString().toLowerCase();
-            const bVal = (b[codelistSortState.column] || '').toString().toLowerCase();
+            let aVal = a[codelistSortState.column];
+            let bVal = b[codelistSortState.column];
+            
+            // Handle different data types
+            if (typeof aVal === "number" && typeof bVal === "number") {
+              return codelistSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+            }
+            
+            aVal = (aVal || "").toString().toLowerCase();
+            bVal = (bVal || "").toString().toLowerCase();
+            
             if (aVal < bVal) return codelistSortState.direction === 'asc' ? -1 : 1;
             if (aVal > bVal) return codelistSortState.direction === 'asc' ? 1 : -1;
             return 0;
           });
           
-          renderCodelists();
-          
-          // Update UI to show initial sort
-          const initialSortHeader = document.querySelector(`#codelistView th[data-sort="${codelistSortState.column}"]`);
-          if (initialSortHeader) {
-            initialSortHeader.classList.add(codelistSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+          // Apply initial search filter if browser has cached a search value
+          if (initialSearchValue) {
+            const searchWords = initialSearchValue.toLowerCase().split(/\s+/).filter(word => word.length > 0);
+            filteredCodelistsData = filteredCodelistsData.filter((cl) => {
+              // Combine all searchable text for this codelist
+              const searchableText = [
+                cl.baseSlug,
+                cl.name,
+                cl.orgUser,
+                cl.codingSystem,
+                ...cl.versionsList.flatMap(v => [v.tag, v.coding_system_release, v.status, ...v.repos])
+              ].join(' ').toLowerCase();
+              
+              // Check if ALL search words are present
+              return searchWords.every(word => searchableText.includes(word));
+            });
           }
+          
+          // Apply initial sort and search for repo view as well
+          if (repoSortState.column) {
+            filteredRepoViewData.sort((a, b) => {
+              let aVal = a[repoSortState.column];
+              let bVal = b[repoSortState.column];
+
+              // Handle dates
+              if (aVal instanceof Date && bVal instanceof Date) {
+                return repoSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+              }
+              
+              // Handle one or both being null for dates
+              if ((repoSortState.column === 'created' || repoSortState.column === 'firstUse' || repoSortState.column === 'lastUse')) {
+                if (!aVal && !bVal) return 0;
+                if (!aVal) return repoSortState.direction === "asc" ? 1 : -1;
+                if (!bVal) return repoSortState.direction === "asc" ? -1 : 1;
+                return repoSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+              }
+
+              aVal = (aVal || "").toString().toLowerCase();
+              bVal = (bVal || "").toString().toLowerCase();
+
+              if (aVal < bVal) return repoSortState.direction === "asc" ? -1 : 1;
+              if (aVal > bVal) return repoSortState.direction === "asc" ? 1 : -1;
+              return 0;
+            });
+          }
+          
+          // Apply initial search to repo view
+          if (initialSearchValue) {
+            const searchWords = initialSearchValue.toLowerCase().split(/\s+/).filter(word => word.length > 0);
+            filteredRepoViewData = filteredRepoViewData.filter((row) => {
+              return searchWords.every(word => row.searchText.includes(word));
+            });
+          }
+          
+          // DON'T render yet - wait until view is shown to avoid Clusterize rendering issues
+          // renderCodelists();
+          
+          // Update UI to show initial sort (but don't add classes yet - wait for switchToView)
+          // const initialSortHeader = document.querySelector(`#codelistView th[data-sort="${codelistSortState.column}"]`);
+          // if (initialSortHeader) {
+          //   initialSortHeader.classList.add(codelistSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+          // }
           
           // Set up view toggle buttons
           setupViewToggle();
           
-          // Initialize view based on URL
-          switchToView(currentView, false);
+          // Initialize view based on URL (skip search reapply to avoid flash of unsorted content)
+          switchToView(currentView, false, true);
           
           // Set initial history state
           window.history.replaceState({ view: currentView }, '', window.location);
@@ -1080,7 +1153,7 @@
       }
       
       // Switch to a specific view (extracted from setupViewToggle)
-      function switchToView(view, updateHistory = true) {
+      function switchToView(view, updateHistory = true, skipSearchReapply = false) {
         const codelistViewBtn = document.getElementById('codelistViewBtn');
         const repoViewBtn = document.getElementById('repoViewBtn');
         const codelistView = document.getElementById('codelistView');
@@ -1112,7 +1185,8 @@
         // Render view asynchronously to allow UI to update
         setTimeout(() => {
           if (view === 'codelist') {
-            // Codelist view is already rendered, just show it
+            // Show the view first, then render Clusterize
+            // This ensures Clusterize initializes with visible parent element
             hideLoading();
             codelistView.style.display = 'block';
             
@@ -1126,6 +1200,9 @@
                 header.classList.add(codelistSortState.direction === 'asc' ? 'sort-asc' : 'sort-desc');
               }
             }
+            
+            // Now render Clusterize with the view visible
+            renderCodelists();
           } else {
             // Render repo view (can be slow)
             renderRepoView();
@@ -1144,12 +1221,14 @@
             }
           }
           
-          // Clear and re-apply search
-          const searchValue = searchInput.value;
-          searchInput.value = '';
-          searchInput.dispatchEvent(new Event('input'));
-          searchInput.value = searchValue;
-          searchInput.dispatchEvent(new Event('input'));
+          // Clear and re-apply search (skip on initial page load to avoid flash of unsorted content)
+          if (!skipSearchReapply) {
+            const searchValue = searchInput.value;
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.value = searchValue;
+            searchInput.dispatchEvent(new Event('input'));
+          }
         }, 0);
       }
       
@@ -1269,7 +1348,7 @@
               });
             }
             
-            scheduleRender(() => renderRepoView());
+            renderRepoView();
             return;
           }
           
@@ -1279,7 +1358,7 @@
             return searchWords.every(word => row.searchText.includes(word));
           });
           
-          scheduleRender(() => renderRepoView());
+          renderRepoView();
         }
       }, 150); // 150ms debounce delay
       

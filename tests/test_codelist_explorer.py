@@ -582,3 +582,86 @@ def test_repo_view_sort_persists_when_switching_views(page: Page, base_url: str)
     assert "CTV3" in first_row_after, (
         f"Expected CTV3 in first row after switch, got: {first_row_after}"
     )
+
+
+def test_codelist_sort_persists_after_refresh(page: Page, base_url: str):
+    """
+    Test that codelist view sort state persists after page refresh without flashing unsorted content.
+
+    Bug: When the page is sorted and then refreshed, there's a flash of unsorted content
+    before the sort is reapplied.
+
+    Steps:
+    1. Load codelist view
+    2. Sort by variables (descending)
+    3. Capture first row
+    4. Refresh the page
+    5. Verify sort is applied immediately without flash of unsorted content
+    """
+    page.goto(f"{base_url}/codelist-explorer/")
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Get the index of the "# Variables" column
+    variables_index = page.locator("#codelistView th[data-sort='variables']").evaluate(
+        "el => Array.from(el.parentNode.children).indexOf(el)"
+    )
+
+    # Click on "# Variables" column header to sort ascending first
+    variables_header = page.locator("#codelistView th[data-sort='variables']")
+    variables_header.click()
+    expect(variables_header).to_have_class(re.compile(r"sort-asc"))
+
+    # Click again to sort descending (highest variables first)
+    variables_header.click()
+    expect(variables_header).to_have_class(re.compile(r"sort-desc"))
+
+    # Wait for sort to apply
+    page.wait_for_timeout(200)
+
+    # Get the first row's variable count after sorting
+    first_row_before = page.locator("#codelistsTableBody tr.expandable-row").first
+    variables_before = (
+        first_row_before.locator("td").nth(variables_index).text_content()
+    )
+
+    print(f"Variables count in first row before refresh: {variables_before}")
+
+    # Refresh the page
+    page.reload()
+
+    # Wait for the view to be visible
+    page.wait_for_selector("#codelistView", state="visible", timeout=10000)
+
+    # Immediately check the first row - it should have the sorted order right away
+    # without a flash of unsorted content
+    first_row_after = page.locator("#codelistsTableBody tr.expandable-row").first
+    variables_immediately_after = (
+        first_row_after.locator("td").nth(variables_index).text_content()
+    )
+
+    print(
+        f"Variables count in first row immediately after refresh: {variables_immediately_after}"
+    )
+
+    # The sort should be maintained from the URL parameter
+    expect(variables_header).to_have_class(re.compile(r"sort-desc"))
+
+    # The first row should have the same variable count (highest)
+    assert variables_before == variables_immediately_after, (
+        f"Flash of unsorted content detected! Expected {variables_before} but got {variables_immediately_after}"
+    )
+
+    # Wait a bit to see if content changes (the bug)
+    page.wait_for_timeout(500)
+
+    # Check again - should still be the same
+    first_row_delayed = page.locator("#codelistsTableBody tr.expandable-row").first
+    variables_delayed = (
+        first_row_delayed.locator("td").nth(variables_index).text_content()
+    )
+
+    print(f"Variables count in first row after delay: {variables_delayed}")
+
+    assert variables_immediately_after == variables_delayed, (
+        f"Sort order changed after delay! Immediately: {variables_immediately_after}, After delay: {variables_delayed}"
+    )
