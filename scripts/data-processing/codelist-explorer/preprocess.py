@@ -341,7 +341,7 @@ def process_codelist_data(
 
     return {
         "codelists": result_codelists,
-        "generated_at": datetime.now().isoformat(),
+        "generated_at": codelists_json["generated_at"],
         "stats": {
             "total_codelists": len(result_codelists),
             "total_versions": sum(cl["versions"] for cl in result_codelists),
