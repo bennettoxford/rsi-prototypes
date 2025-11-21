@@ -523,10 +523,19 @@
         
         if (codelistSortFromURL) {
           codelistSortState = codelistSortFromURL;
-          // Apply sort to codelist data
+          // Apply sort to codelist data (same logic as initial load)
           filteredCodelistsData.sort((a, b) => {
-            const aVal = (a[codelistSortState.column] || '').toString().toLowerCase();
-            const bVal = (b[codelistSortState.column] || '').toString().toLowerCase();
+            let aVal = a[codelistSortState.column];
+            let bVal = b[codelistSortState.column];
+            
+            // Handle different data types
+            if (typeof aVal === "number" && typeof bVal === "number") {
+              return codelistSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+            }
+            
+            aVal = (aVal || "").toString().toLowerCase();
+            bVal = (bVal || "").toString().toLowerCase();
+            
             if (aVal < bVal) return codelistSortState.direction === 'asc' ? -1 : 1;
             if (aVal > bVal) return codelistSortState.direction === 'asc' ? 1 : -1;
             return 0;
@@ -535,12 +544,29 @@
         
         if (repoSortFromURL) {
           repoSortState = repoSortFromURL;
-          // Apply sort to repo data
-          filteredRepoData.sort((a, b) => {
-            const aVal = (a[repoSortState.column] || '').toString().toLowerCase();
-            const bVal = (b[repoSortState.column] || '').toString().toLowerCase();
-            if (aVal < bVal) return repoSortState.direction === 'asc' ? -1 : 1;
-            if (aVal > bVal) return repoSortState.direction === 'asc' ? 1 : -1;
+          // Apply sort to repo data (same logic as initial load)
+          filteredRepoViewData.sort((a, b) => {
+            let aVal = a[repoSortState.column];
+            let bVal = b[repoSortState.column];
+
+            // Handle dates
+            if (aVal instanceof Date && bVal instanceof Date) {
+              return repoSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+            }
+            
+            // Handle one or both being null for dates
+            if ((repoSortState.column === 'created' || repoSortState.column === 'firstUse' || repoSortState.column === 'lastUse')) {
+              if (!aVal && !bVal) return 0;
+              if (!aVal) return repoSortState.direction === "asc" ? 1 : -1;
+              if (!bVal) return repoSortState.direction === "asc" ? -1 : 1;
+              return repoSortState.direction === "asc" ? aVal - bVal : bVal - aVal;
+            }
+
+            aVal = (aVal || "").toString().toLowerCase();
+            bVal = (bVal || "").toString().toLowerCase();
+
+            if (aVal < bVal) return repoSortState.direction === "asc" ? -1 : 1;
+            if (aVal > bVal) return repoSortState.direction === "asc" ? 1 : -1;
             return 0;
           });
         }
