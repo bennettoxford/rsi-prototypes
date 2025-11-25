@@ -56,6 +56,7 @@
       // Local client-side map (attempt to load decompressed JSON; fallback displays errors)
       let snomedMap = null;
       let snomedRelationships = null;
+      let snomedUsage = null;
 
       function escapeHtml(s) {
         return String(s)
@@ -98,9 +99,24 @@
         }
       }
 
-      // Load both definitions and relationships in parallel
+      async function loadUsage() {
+        const url = "/static/snomed_usage.json.br";
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Failed to fetch snomed usage: " + res.status);
+          const data = await res.json();
+          snomedUsage = data;
+        } catch (err) {
+          // non-fatal — usage data is optional
+          console.warn("Could not load usage data:", err.message);
+          snomedUsage = null;
+        }
+      }
+
+      // Load definitions, relationships, and usage in parallel
       loadSnomed();
       loadRelationships();
+      loadUsage();
 
       // Local lookup button
       document.getElementById("lookup").addEventListener("click", () => {
@@ -209,26 +225,67 @@
               if (!j.ok || !j.results) {
                 out.textContent = "API returned unexpected response";
               } else {
-                // render lines
-                const activeLines = parts
+                // Build data arrays for tables
+                const activeData = parts
                   .map((code) => {
                     const v = j.results[code];
-                    if (v && !v.active) return false; // skip inactive
-                    return v ? `${code}: ${v.term}` : `${code}: not found`;
+                    if (!v || !v.active) return null;
+                    const usageDisplay = snomedUsage && snomedUsage[code] ? snomedUsage[code] : 0;
+                    let usage = usageDisplay;
+                    if (usageDisplay === "<5") usage = "3";
+                    return { code, term: v.term, usage, usageDisplay };
                   })
                   .filter(Boolean);
-                const inactiveLines = parts
+
+                const inactiveData = parts
                   .map((code) => {
                     const v = j.results[code];
-                    if (v && v.active) return false; // skip active
-                    return v ? `${code}: ${v.term}` : `${code}: not found`;
+                    if (!v || v.active) return null;
+                    const usage = snomedUsage && snomedUsage[code] ? snomedUsage[code] : 0;
+                    let usageDisplay = "";
+                    if (usage === 0) usageDisplay = "0";
+                    else if (usage < 5) usageDisplay = "<5";
+                    else usageDisplay = usage.toLocaleString();
+                    return { code, term: v.term, usage, usageDisplay };
                   })
                   .filter(Boolean);
 
                 // Summary and tabs
                 const totalCount = parts.length;
-                const activeCount = activeLines.length;
-                const inactiveCount = inactiveLines.length;
+                const activeCount = activeData.length;
+                const inactiveCount = inactiveData.length;
+
+                // Helper to render sortable table
+                function renderTable(data, tableId) {
+                  if (data.length === 0) {
+                    return '<div class="text-gray-500 italic">No codes</div>';
+                  }
+                  const rows = data
+                    .map(
+                      (row) =>
+                        `<tr class="border-b border-gray-200 hover:bg-gray-50">
+                      <td class="py-2 px-3">${escapeHtml(row.code)}</td>
+                      <td class="py-2 px-3">${escapeHtml(row.term)}</td>
+                      <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
+                    </tr>`
+                    )
+                    .join("");
+
+                  return `
+                    <table class="w-full text-sm" id="${tableId}">
+                      <thead>
+                        <tr class="border-b-2 border-gray-300 bg-gray-50">
+                          <th class="py-2 px-3 text-left">Code</th>
+                          <th class="py-2 px-3 text-left">Description</th>
+                          <th class="py-2 px-3 text-right cursor-pointer hover:bg-gray-100" data-col="usage" data-dir="desc">
+                            Usage <span class="sort-indicator">▼</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>${rows}</tbody>
+                    </table>
+                  `;
+                }
 
                 out.innerHTML = `
                   <div class="mb-3 text-sm text-gray-600">
@@ -247,24 +304,73 @@
                     </div>
                   </div>
                   <div id="panel-active" role="tabpanel" class="mt-3">
-                    ${
-                      activeLines.length > 0
-                        ? activeLines
-                            .map((l) => `<div class="py-1">${escapeHtml(l)}</div>`)
-                            .join("")
-                        : '<div class="text-gray-500 italic">No active codes</div>'
-                    }
+                    ${renderTable(activeData, "table-active")}
                   </div>
                   <div id="panel-inactive" role="tabpanel" class="mt-3 hidden">
-                    ${
-                      inactiveLines.length > 0
-                        ? inactiveLines
-                            .map((l) => `<div class="py-1 text-gray-600">${escapeHtml(l)}</div>`)
-                            .join("")
-                        : '<div class="text-gray-500 italic">No inactive codes</div>'
-                    }
+                    ${renderTable(inactiveData, "table-inactive")}
                   </div>
                 `;
+
+                // Store data for sorting
+                window.apiActiveData = activeData;
+                window.apiInactiveData = inactiveData;
+
+                // Add sorting functionality
+                function attachSortHandlers(tableId, dataKey) {
+                  const table = document.getElementById(tableId);
+                  if (!table) return;
+
+                  const headers = table.querySelectorAll("th[data-col]");
+                  headers.forEach((th) => {
+                    th.addEventListener("click", () => {
+                      const col = th.dataset.col;
+                      const currentDir = th.dataset.dir;
+                      const newDir = currentDir === "asc" ? "desc" : "asc";
+
+                      // Update header
+                      th.dataset.dir = newDir;
+                      th.querySelector(".sort-indicator").textContent =
+                        newDir === "asc" ? "▲" : "▼";
+
+                      // Sort data - always numeric comparison for usage
+                      const data = window[dataKey];
+                      data.sort((a, b) => {
+                        return newDir === "asc" ? a.usage - b.usage : b.usage - a.usage;
+                      });
+
+                      // Re-render table body
+                      const tbody = table.querySelector("tbody");
+                      tbody.innerHTML = data
+                        .map(
+                          (row) =>
+                            `<tr class="border-b border-gray-200 hover:bg-gray-50">
+                          <td class="py-2 px-3">${escapeHtml(row.code)}</td>
+                          <td class="py-2 px-3">${escapeHtml(row.term)}</td>
+                          <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
+                        </tr>`
+                        )
+                        .join("");
+                    });
+                  });
+
+                  // Initial sort by usage descending
+                  const data = window[dataKey];
+                  data.sort((a, b) => b.usage - a.usage);
+                  const tbody = table.querySelector("tbody");
+                  tbody.innerHTML = data
+                    .map(
+                      (row) =>
+                        `<tr class="border-b border-gray-200 hover:bg-gray-50">
+                      <td class="py-2 px-3">${escapeHtml(row.code)}</td>
+                      <td class="py-2 px-3">${escapeHtml(row.term)}</td>
+                      <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
+                    </tr>`
+                    )
+                    .join("");
+                }
+
+                attachSortHandlers("table-active", "apiActiveData");
+                attachSortHandlers("table-inactive", "apiInactiveData");
 
                 // Add tab switching logic
                 const tabActive = document.getElementById("tab-active");
