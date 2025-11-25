@@ -98,7 +98,11 @@ function getUsage(code) {
  */
 function getDescription(code) {
   ensureReadySync();
-  return _state.descriptions.data.conceptTerms[code] || "";
+  return (
+    _state.descriptions.data.conceptTerms[code] ||
+    _state.descriptions.data.inactiveConceptTerms[code] ||
+    ""
+  );
 }
 
 /**

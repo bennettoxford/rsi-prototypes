@@ -58,7 +58,18 @@ def snomed_batch_lookup():
         return jsonify({"ok": False, "error": "Expected a list of strings"}), 400
 
     s_defs = _load_snomed_definitions()
-    results = {code: s_defs["conceptTerms"].get(code, False) for code in data}
+    # return the definition and active status for each code
+    # return is a dict of code -> {"term": str, "active": bool} or None if not found
+    results = {
+        code: {
+            "term": s_defs["conceptTerms"].get(code)
+            or s_defs["inactiveConceptTerms"].get(code),
+            "active": code in s_defs["conceptTerms"],
+        }
+        for code in data
+    }
+    #
+    # results = {code: s_defs["conceptTerms"].get(code, False) for code in data}
 
     return jsonify(
         {
@@ -83,8 +94,22 @@ def snomed_lookup(code: str):
                 "ok": True,
                 "conceptId": code,
                 "term": term,
+                "active": True,
                 "snomedVersion": s_defs["version"],
                 "releaseDate": s_defs["releaseDate"],
             }
         )
+    else:
+        term = s_defs["inactiveConceptTerms"].get(code)
+        if term:
+            return jsonify(
+                {
+                    "ok": True,
+                    "conceptId": code,
+                    "term": term,
+                    "active": False,
+                    "snomedVersion": s_defs["version"],
+                    "releaseDate": s_defs["releaseDate"],
+                }
+            )
     return jsonify({"ok": False, "error": "not found"}), 404

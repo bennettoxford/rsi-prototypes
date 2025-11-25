@@ -132,7 +132,10 @@ def get_children(snomed_code, relationships):
 
 def get_description(snomed_code, descriptions):
     """Get the description for a SNOMED code."""
-    return descriptions.get("conceptTerms", {}).get(snomed_code, "")
+    # Either in "conceptTerms" or "inactiveConceptTerms"
+    return descriptions.get("conceptTerms", {}).get(
+        snomed_code, ""
+    ) or descriptions.get("inactiveConceptTerms", {}).get(snomed_code, "")
 
 
 def get_all_ancestors(snomed_code, relationships, memo=None):

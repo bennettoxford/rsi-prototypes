@@ -73,6 +73,7 @@
           if (!res.ok) throw new Error("Failed to fetch snomed data: " + res.status);
           const data = await res.json();
           snomedMap = data.conceptTerms;
+          snomedInactiveMap = data.inactiveConceptTerms;
           document.getElementById("status").textContent = "SNOMED data loaded.";
           setTimeout(() => {
             document.getElementById("status").textContent = "";
@@ -107,13 +108,13 @@
         const out = document.getElementById("result");
         if (!code) return (out.textContent = "Enter a concept id");
         if (!snomedMap) return (out.textContent = "SNOMED data not loaded yet");
-        const term = snomedMap[code];
-        if (term) {
+        const termObj = snomedMap[code] || snomedInactiveMap[code] || null;
+        const isActive = snomedMap[code] ? true : false;
+        if (termObj) {
           // render term and relationships if available
-          let html = `<div class="px-3"><strong>${code}:</strong> ${String(term).replace(
-            /</g,
-            "&lt;"
-          )}</div>`;
+          let html = `<div class="px-3 ${
+            isActive ? "" : "italic text-gray-600"
+          }"><strong>${code}:</strong> ${String(termObj).replace(/</g, "&lt;")}</div>`;
           if (snomedRelationships && snomedRelationships[code]) {
             const rel = snomedRelationships[code];
             const parents = Array.isArray(rel.parents) ? rel.parents : rel.parent || [];
@@ -166,12 +167,8 @@
         out.textContent = "";
         if (!raw) return (out.textContent = "Enter one or more concept ids");
 
-        // Split on comma, ignore empty tokens
-        const parts = raw
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
-
+        // Match any contiguous numeric strings of length at least 6
+        const parts = raw.match(/\d{6,}/g) || [];
         try {
           status.textContent = "Querying API...";
           if (parts.length === 1) {
@@ -213,11 +210,93 @@
                 out.textContent = "API returned unexpected response";
               } else {
                 // render lines
-                const lines = parts.map((code) => {
-                  const v = j.results[code];
-                  return v ? `${code}: ${v}` : `${code}: not found`;
+                const activeLines = parts
+                  .map((code) => {
+                    const v = j.results[code];
+                    if (v && !v.active) return false; // skip inactive
+                    return v ? `${code}: ${v.term}` : `${code}: not found`;
+                  })
+                  .filter(Boolean);
+                const inactiveLines = parts
+                  .map((code) => {
+                    const v = j.results[code];
+                    if (v && v.active) return false; // skip active
+                    return v ? `${code}: ${v.term}` : `${code}: not found`;
+                  })
+                  .filter(Boolean);
+
+                // Summary and tabs
+                const totalCount = parts.length;
+                const activeCount = activeLines.length;
+                const inactiveCount = inactiveLines.length;
+
+                out.innerHTML = `
+                  <div class="mb-3 text-sm text-gray-600">
+                    ${totalCount} code${
+                  totalCount !== 1 ? "s" : ""
+                } (${activeCount} active, ${inactiveCount} inactive)
+                  </div>
+                  <div class="border-b border-gray-200">
+                    <div class="flex gap-2" role="tablist">
+                      <button id="tab-active" role="tab" aria-selected="true" class="px-4 py-2 border-b-2 border-sky-600 text-sky-600 font-medium">
+                        Active (${activeCount})
+                      </button>
+                      <button id="tab-inactive" role="tab" aria-selected="false" class="px-4 py-2 border-b-2 border-transparent text-gray-600 hover:text-gray-800">
+                        Inactive (${inactiveCount})
+                      </button>
+                    </div>
+                  </div>
+                  <div id="panel-active" role="tabpanel" class="mt-3">
+                    ${
+                      activeLines.length > 0
+                        ? activeLines
+                            .map((l) => `<div class="py-1">${escapeHtml(l)}</div>`)
+                            .join("")
+                        : '<div class="text-gray-500 italic">No active codes</div>'
+                    }
+                  </div>
+                  <div id="panel-inactive" role="tabpanel" class="mt-3 hidden">
+                    ${
+                      inactiveLines.length > 0
+                        ? inactiveLines
+                            .map((l) => `<div class="py-1 text-gray-600">${escapeHtml(l)}</div>`)
+                            .join("")
+                        : '<div class="text-gray-500 italic">No inactive codes</div>'
+                    }
+                  </div>
+                `;
+
+                // Add tab switching logic
+                const tabActive = document.getElementById("tab-active");
+                const tabInactive = document.getElementById("tab-inactive");
+                const panelActive = document.getElementById("panel-active");
+                const panelInactive = document.getElementById("panel-inactive");
+
+                tabActive.addEventListener("click", () => {
+                  tabActive.classList.add("border-sky-600", "text-sky-600", "font-medium");
+                  tabActive.classList.remove("border-transparent", "text-gray-600");
+                  tabActive.setAttribute("aria-selected", "true");
+
+                  tabInactive.classList.remove("border-sky-600", "text-sky-600", "font-medium");
+                  tabInactive.classList.add("border-transparent", "text-gray-600");
+                  tabInactive.setAttribute("aria-selected", "false");
+
+                  panelActive.classList.remove("hidden");
+                  panelInactive.classList.add("hidden");
                 });
-                out.innerHTML = lines.map((l) => `<div>${l}</div>`).join("");
+
+                tabInactive.addEventListener("click", () => {
+                  tabInactive.classList.add("border-sky-600", "text-sky-600", "font-medium");
+                  tabInactive.classList.remove("border-transparent", "text-gray-600");
+                  tabInactive.setAttribute("aria-selected", "true");
+
+                  tabActive.classList.remove("border-sky-600", "text-sky-600", "font-medium");
+                  tabActive.classList.add("border-transparent", "text-gray-600");
+                  tabActive.setAttribute("aria-selected", "false");
+
+                  panelInactive.classList.remove("hidden");
+                  panelActive.classList.add("hidden");
+                });
               }
             }
           }
