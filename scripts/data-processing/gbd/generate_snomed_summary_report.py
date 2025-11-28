@@ -211,7 +211,7 @@ def generate_report():
     codes_in_bundles = sum(1 for code in all_codes if bundle_counts.get(code, 0) > 0)
     codes_with_usage = sum(1 for code in all_codes if usage_map.get(code, 0) > 0)
 
-    print(f"\nSummary statistics:")
+    print("\nSummary statistics:")
     print(f"  Total codes: {len(all_codes)}")
     print(
         f"  Codes in GBD bundles: {codes_in_bundles} ({codes_in_bundles / len(all_codes) * 100:.1f}%)"

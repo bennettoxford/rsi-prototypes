@@ -98,3 +98,8 @@ test *args: devenv
   
   # Exit with test result code
   exit ${TEST_EXIT:-0}
+
+fix:
+    uv run ruff check --fix .
+    uv run ruff format .
+
