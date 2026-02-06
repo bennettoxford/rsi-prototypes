@@ -381,45 +381,7 @@ def main():
     print("Loading source files...")
     codelists_path = script_dir / "ehrql_codelists.json"
     rsi_path = script_dir / "rsi-codelists-analysis.json"
-
-    # Detect jobs file(s)
-    # Look for files matching the export pattern
-    candidates = sorted(script_dir.glob("All*jobs-data*.csv"))
-
-    if not candidates:
-        raise SystemExit(
-            "No jobs CSV files found matching 'All.jobs-data*.csv' in data directory"
-        )
-
-    if len(candidates) == 1:
-        jobs_path = candidates[0]
-    else:
-        # Multiple candidates found
-        print("Multiple jobs CSV files found:")
-        for i, p in enumerate(candidates, start=1):
-            try:
-                mtime = datetime.fromtimestamp(p.stat().st_mtime).isoformat()
-            except Exception:
-                mtime = "unknown"
-            size_mb = p.stat().st_size / 1024 / 1024
-            print(f"  {i}) {p.name} — {size_mb:.2f} MB — modified: {mtime}")
-
-        # Prompt user to pick
-        while True:
-            choice = input(
-                f"Select the file to use [1-{len(candidates)}] (default 1): "
-            ).strip()
-            if choice == "":
-                jobs_path = candidates[0]
-                break
-            if not choice.isdigit():
-                print("Please enter a number")
-                continue
-            idx = int(choice)
-            if 1 <= idx <= len(candidates):
-                jobs_path = candidates[idx - 1]
-                break
-            print("Choice out of range")
+    jobs_path = script_dir / "all_jobs.csv"
 
     with open(codelists_path, "r") as f:
         codelists_json = json.load(f)
