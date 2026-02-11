@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenSAFELY Codelist Audit</title>
+    <style>
+      :root {
+        --good: #2e7d32;
+        --warn: #f9a825;
+        --error: #c62828;
+        --bg: #f7f9fb;
+        --card: #ffffff;
+        --text: #1f2933;
+        --muted: #292d33;
+        --width: 1100px;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      header {
+        background: #0f172a;
+        color: white;
+        padding: 1.5rem 2rem;
+      }
+
+      header h1 {
+        max-width: var(--width);
+        margin: 0 auto 0.25rem;
+        font-size: 1.75rem;
+      }
+
+      header p {
+        max-width: var(--width);
+        margin: 0 auto;
+        color: #cbd5f5;
+        font-size: 0.95rem;
+      }
+
+      main {
+        max-width: var(--width);
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      .good {
+        color: var(--good);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      .error {
+        color: var(--error);
+      }
+
+      section {
+        margin-bottom: 1.5rem;
+      }
+
+      details,
+      .panel {
+        background: var(--card);
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 0.75rem 1rem;
+      }
+
+      summary,
+      .panel-heading {
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        list-style: none;
+      }
+
+      .panel-heading {
+        margin: 0 0 0.75rem 0;
+        cursor: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 0.9rem;
+      }
+
+      th:nth-child(1),
+      td:nth-child(1) {
+        padding-left: 0;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .problem-row td:nth-child(1) {
+        width: 110px;
+        text-align: left;
+        padding: 0.2rem 0.2rem;
+        padding-left: 0;
+      }
+
+      .status-pill {
+        display: inline-block;
+        padding: 0.4rem 0.65rem;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .problem-row.error-row .status-pill {
+        background: var(--error);
+        color: white;
+      }
+
+      .problem-row.warn-row .status-pill {
+        background: var(--warn);
+        color: #333;
+      }
+
+      .problem-row.good-row .status-pill {
+        background: var(--good);
+        color: white;
+      }
+
+      .problem-row td:nth-child(2) {
+        padding: 0.1rem 0.3rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .problem-row td:nth-child(3) {
+        text-align: right;
+        padding: 0.2rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        background-repeat: no-repeat;
+        background-position: left;
+        position: relative;
+        min-width: 100px;
+      }
+
+      .problem-row.error-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--error) 0%,
+          var(--error) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--error);
+      }
+
+      .problem-row.warn-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--warn) 0%,
+          var(--warn) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--warn);
+      }
+
+      .problem-row.good-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--good) 0%,
+          var(--good) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: white;
+      }
+
+      .issue {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .number-pill {
+        background: #b3addf;
+        color: #000;
+        padding: 0.2rem 0.5rem;
+        font-size: 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        border-radius: 999px;
+        letter-spacing: 0.3px;
+        margin-left: 0.3rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding: 1rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Codelist Quality Report</h1>
+      <p>
+        Project: opensafely/fake-github-repo · Generated:
+        <span id="generated-date">2026-02-10</span>
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <details open>
+          <summary>How to interpret this report</summary>
+          <p class="issue">
+            This report summarises automated checks applied to the codelists used in this study. The
+            checks are intended to highlight potential issues that may require review, but they do
+            not assess clinical appropriateness or study validity.
+          </p>
+          <p class="issue">
+            An <span style="color: var(--error); font-weight: 700">ERROR</span> indicates a codelist
+            that is very unlikely to behave as intended (for example, matching no events at all in
+            the data) and should be reviewed before results are published.
+          </p>
+          <p class="issue">
+            <span style="color: #f07100; font-weight: 700">WARNINGs</span> highlight situations
+            where a codelist may be out of date or incomplete. These are not necessarily problems,
+            but you may want to review the suggested actions to determine whether updating the
+            codelist would be appropriate for your study.
+          </p>
+          <p class="issue">
+            Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
+            passed all the automated checks. This does not guarantee that they are correct, only
+            that the codelist does not have any of the specific issues that we check for. You should
+            still review all codelists to ensure they are appropriate for your study.
+          </p>
+          <p class="issue">
+            Ultimately, responsibility for codelist selection and interpretation rests with the
+            study authors. This report should be used as a guide to support review, not as a
+            substitute for clinical or methodological judgement.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="panel">
+          <h2 class="panel-heading">Codelist summary</h2>
+          <p class="issue">This project uses 49 codelists in total.</p>
+          <table style="width: 100%; max-width: 700px">
+            <tr class="problem-row error-row" style="--bar-width: 2.38%">
+              <td><span class="status-pill">ERROR</span></td>
+              <td>No events</td>
+              <td>1</td>
+            </tr>
+            <tr class="problem-row warn-row" style="--bar-width: 7.14%">
+              <td><span class="status-pill">WARNING</span></td>
+              <td>Newer version available</td>
+              <td>3</td>
+            </tr>
+            <tr class="problem-row warn-row" style="--bar-width: 4.76%">
+              <td><span class="status-pill">WARNING</span></td>
+              <td>Potentially missing codes</td>
+              <td>2</td>
+            </tr>
+            <tr class="problem-row warn-row" style="--bar-width: 2.38%">
+              <td><span class="status-pill">WARNING</span></td>
+              <td>Inline codelists</td>
+              <td>1</td>
+            </tr>
+            <tr class="problem-row good-row" style="--bar-width: 100%">
+              <td><span class="status-pill">GOOD</span></td>
+              <td>No issues found</td>
+              <td>42</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <details open id="no-events">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--error); color: white; margin-right: 0.5rem"
+              >ERROR</span
+            >No events <span class="number-pill">1</span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by the
+            NHS. None of the codes in this codelist appear in that data for any year. This strongly
+            suggests a problem with the codelist. However there are potentially situations where
+            this would occur:
+          </p>
+          <ul class="issue">
+            <li>
+              The codelist is for a sensitive clinical concept. In this case the data may be present
+              in the OpenSAFELY backend, but redacted from the public data
+            </li>
+            <li>
+              The codelist is for a new concept and is not in the publised data because of the lag
+              between entry and publication
+            </li>
+            <li>
+              The codelist is specifically designed to capture codes that you do not expect to
+              appear in the data
+            </li>
+          </ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/"
+                    >opensafely-cancer-excluding-lung-and-haematological-snomed</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details>
+          <summary id="newer-version">
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Newer version available <span class="number-pill">3</span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            Newer versions of these codelists are available on OpenCodelists. There may be valid
+            reasons for using an older version, but it is probably worth reviewing the changes in
+            the newer version to check whether they are relevant to your study and whether you
+            should consider updating.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>Newer version</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/"
+                    >Asthma diagnosis (v1)</a
+                  >
+                </td>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/"
+                    >v2.5</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
+                    >ethnicity (SNOMED) - 2e641f61</a
+                  >
+                </td>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
+                    >22911876</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
+                    >opensafely-haematological-cancer-snomed</a
+                  >
+                </td>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
+                    >2020-04-15</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details>
+          <summary id="missing-codes">
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Potentially missing codes <span class="number-pill warn">2</span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists were created using the OpenCodelists builder tool, which identifies
+            codes based on keyword searches and hierarchical relationships. All codes returned must
+            be included or excluded - they cannot remain unresolved. When these codelists were
+            created, this was the case, but if you rerun the searches against the most recent
+            version of the coding system then there will be unresolved codes.
+          </p>
+          <p class="issue">
+            You should consider reviewing recent additions to the coding system and decide whether
+            any should be incorporated into the codelist.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
+                    >primis-covid19-vacc-uptake-diab</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
+                    >opensafely-lung-cancer-snomed</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details>
+          <summary id="inline-codelists">
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Inline codelists <span class="number-pill warn">1</span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists were created using the OpenCodelists builder tool, which identifies
+            codes based on keyword searches and hierarchical relationships. All codes returned must
+            be included or excluded - they cannot remain unresolved. When these codelists were
+            created, this was the case, but if you rerun the searches against the most recent
+            version of the coding system then there will be unresolved codes.
+          </p>
+          <p class="issue">
+            You should consider reviewing recent additions to the coding system and decide whether
+            any should be incorporated into the codelist.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
+                    >primis-covid19-vacc-uptake-diab</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+              <tr>
+                <td>
+                  <a
+                    href="https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
+                    >opensafely-lung-cancer-snomed</a
+                  >
+                </td>
+                <td>SNOMED CT</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details>
+          <summary id="good">
+            <span
+              class="status-pill"
+              style="background: var(--good); color: white; margin-right: 0.5rem"
+              >GOOD</span
+            >Good codelists <span class="number-pill">46</span>
+          </summary>
+          <p class="issue" style="margin-top: 0.75rem">
+            These codelists passed all automated checks. Expand only if you need to inspect them
+            individually.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>bmi-measurements</td>
+                <td>SNOMED</td>
+              </tr>
+              <tr>
+                <td>sex</td>
+                <td>CTV3</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+    </main>
+
+    <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
+
+    <script>
+      // Set the generated date to the current date
+      document.getElementById("generated-date").textContent = new Date()
+        .toISOString()
+        .split("T")[0];
+    </script>
+  </body>
+</html>

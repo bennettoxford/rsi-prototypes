@@ -1,0 +1,4 @@
+{
+  "name": "Codelist audit",
+  "description": "Finds and displays possible problems with the codelists used in a project"
+}
