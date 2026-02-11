@@ -61,7 +61,7 @@ Use the provided scaffold script to create a new prototype and its namespaced te
 Interactive
 
 ```bash
-./scripts/scaffold_prototype.py
+just create
 ```
 
 Non-interactive

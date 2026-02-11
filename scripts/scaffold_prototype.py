@@ -18,7 +18,9 @@ import re
 from pathlib import Path
 from typing import Optional, Tuple
 
-name_help_text = "Display name (e.g. 'Code navigator', 'ICD10 SNOMED converter')"
+name_help_text = (
+    "Enter the name to display (e.g. 'Code navigator', 'ICD10 SNOMED converter')"
+)
 
 
 def to_kebab(s: str) -> str:
@@ -134,7 +136,7 @@ def main() -> None:
     if args.description:
         desc = args.description
     else:
-        desc = input("Short description: ").strip()
+        desc = input("Enter a short description: ").strip()
 
     while True:
         ok, kebab, reason = make_scaffold(display, desc)
