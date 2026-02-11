@@ -35,6 +35,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -47,11 +48,11 @@
           "created_at": "2020-11-06 00:00:00+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/ardens/creatinine-level/1d46314c/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "creatinine_date",
@@ -821,7 +822,7 @@
           ],
           "status": "published",
           "tag": "20250912",
-          "updated_at": "2026-02-02 23:46:13.723009+00:00",
+          "updated_at": "2026-02-09 23:43:32.073275+00:00",
           "variables": 6
         }
       ]
@@ -877,7 +878,7 @@
           ],
           "status": "published",
           "tag": "7ae90c65",
-          "updated_at": "2026-02-02 23:46:17.792368+00:00",
+          "updated_at": "2026-02-09 23:43:36.500285+00:00",
           "variables": 3
         }
       ]
@@ -1219,6 +1220,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -1231,11 +1233,11 @@
           "created_at": "2024-12-24 12:43:42.132144+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/c19haemcan_cod/4d423796/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "haem_ca_after_date",
@@ -1682,6 +1684,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -1694,11 +1697,11 @@
           "created_at": "2024-12-24 12:43:24.219967+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/chd_cod/0f32f87c/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "chd_after_date",
@@ -2254,6 +2257,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -2266,11 +2270,11 @@
           "created_at": "2024-12-24 12:43:38.300781+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/ckdatrisk2_cod/4529f7b4/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ckd_after_date",
@@ -2743,6 +2747,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -2755,11 +2760,11 @@
           "created_at": "2024-12-24 12:43:35.885480+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/copd_cod/3a5ef7dc/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "copd_after_date",
@@ -3328,6 +3333,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -3340,11 +3346,11 @@
           "created_at": "2024-12-24 12:43:08.611957+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/dem_cod/21b792ed/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "dem_after_date",
@@ -3442,6 +3448,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -3454,11 +3461,11 @@
           "created_at": "2024-12-24 12:43:20.060597+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/depr_cod/477e1261/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "depr_after_date",
@@ -3641,6 +3648,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -3653,11 +3661,11 @@
           "created_at": "2024-12-24 12:43:38.689044+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/dmtype2audit_cod/130b114a/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "dm_after_date",
@@ -3710,6 +3718,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -3722,11 +3731,11 @@
           "created_at": "2024-12-24 12:43:20.397476+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/ff_cod/7c4fb8c1/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "frac_after_date",
@@ -5300,6 +5309,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -5312,11 +5322,11 @@
           "created_at": "2024-12-24 12:42:36.356561+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/interstitial-lung-disease-codes/40949454/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ild_after_date",
@@ -5431,6 +5441,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -5443,11 +5454,11 @@
           "created_at": "2024-12-24 12:42:24.821496+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/lung-cancer-codes/76f3a1d2/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "lung_ca_after_date",
@@ -5652,6 +5663,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -5664,11 +5676,11 @@
           "created_at": "2024-12-24 12:43:43.241317+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/osteo_cod/1dd61122/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "osteop_after_date",
@@ -6665,6 +6677,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -6677,11 +6690,11 @@
           "created_at": "2024-12-24 12:42:47.533930+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/solid-cancer-diagnosis-codes/7cb7c707/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "solid_ca_after_date",
@@ -6734,6 +6747,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -6746,11 +6760,11 @@
           "created_at": "2024-12-24 12:43:05.258972+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/strk_cod/78779ff3/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "cva_after_date",
@@ -6803,6 +6817,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -6815,11 +6830,11 @@
           "created_at": "2024-12-24 12:43:13.015284+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/nhsd-primary-care-domain-refsets/tia_cod/1625df86/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "cva_after_date",
@@ -8066,7 +8081,7 @@
           ],
           "status": "under review",
           "tag": "526d9f5f",
-          "updated_at": "2026-02-02 23:45:48.928838+00:00",
+          "updated_at": "2026-02-09 23:43:05.784161+00:00",
           "variables": 15
         }
       ]
@@ -8555,7 +8570,7 @@
           ],
           "status": "published",
           "tag": "44292c02",
-          "updated_at": "2026-02-02 23:45:48.953188+00:00",
+          "updated_at": "2026-02-10 12:25:53.233833+00:00",
           "variables": 18
         }
       ]
@@ -11002,7 +11017,7 @@
           ],
           "status": "published",
           "tag": "0a044c49",
-          "updated_at": "2026-02-04 01:17:43.633937+00:00",
+          "updated_at": "2026-02-09 23:42:53.620320+00:00",
           "variables": 2
         },
         {
@@ -11030,7 +11045,7 @@
           ],
           "status": "published",
           "tag": "2020-05-19",
-          "updated_at": "2026-02-04 01:17:43.633937+00:00",
+          "updated_at": "2026-02-09 23:42:53.620320+00:00",
           "variables": 1
         }
       ]
@@ -11163,7 +11178,7 @@
           ],
           "status": "published",
           "tag": "2020-05-19",
-          "updated_at": "2026-02-02 23:45:37.485492+00:00",
+          "updated_at": "2026-02-11 00:11:00.850162+00:00",
           "variables": 1
         },
         {
@@ -11192,7 +11207,7 @@
           ],
           "status": "published",
           "tag": "3ed5f2a9",
-          "updated_at": "2026-02-02 23:45:37.485492+00:00",
+          "updated_at": "2026-02-11 00:11:00.850162+00:00",
           "variables": 2
         }
       ]
@@ -11314,7 +11329,7 @@
           ],
           "status": "published",
           "tag": "2020-07-16",
-          "updated_at": "2026-02-04 12:04:36.610715+00:00",
+          "updated_at": "2026-02-10 11:16:39.173723+00:00",
           "variables": 7
         }
       ]
@@ -13213,7 +13228,7 @@
           ],
           "status": "published",
           "tag": "78f0ddfe",
-          "updated_at": "2026-02-05 18:50:30.380907+00:00",
+          "updated_at": "2026-02-09 23:42:56.678819+00:00",
           "variables": 2
         }
       ]
@@ -13257,7 +13272,7 @@
           ],
           "status": "published",
           "tag": "5a9825d4",
-          "updated_at": "2026-02-05 18:35:10.478737+00:00",
+          "updated_at": "2026-02-09 23:42:53.983098+00:00",
           "variables": 2
         }
       ]
@@ -18043,7 +18058,7 @@
           ],
           "status": "published",
           "tag": "4c961cc9",
-          "updated_at": "2026-02-02 23:45:41.021062+00:00",
+          "updated_at": "2026-02-10 18:18:30.095843+00:00",
           "variables": 5
         }
       ]
@@ -18592,7 +18607,7 @@
           ],
           "status": "published",
           "tag": "20b7de09",
-          "updated_at": "2026-02-02 23:46:00.823965+00:00",
+          "updated_at": "2026-02-09 23:43:19.073666+00:00",
           "variables": 2
         },
         {
@@ -18625,7 +18640,7 @@
           ],
           "status": "published",
           "tag": "6eef4ab8",
-          "updated_at": "2026-02-02 23:46:00.862691+00:00",
+          "updated_at": "2026-02-10 13:57:46.679209+00:00",
           "variables": 2
         }
       ]
@@ -18997,7 +19012,7 @@
           ],
           "status": "published",
           "tag": "32e73c2e",
-          "updated_at": "2026-02-02 23:45:59.477087+00:00",
+          "updated_at": "2026-02-09 23:43:17.823699+00:00",
           "variables": 5
         }
       ]
@@ -19253,7 +19268,7 @@
           "created_at": "2024-01-10 15:12:47.367985+00:00",
           "firstJobUse": "2024-09-20T09:05:43",
           "fullSlug": "/opensafely/covid-19-identification-primary-care/2f7731a6/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -19266,7 +19281,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "covid_primary_appt",
@@ -19802,7 +19817,7 @@
           "created_at": "2020-06-03 00:00:00+00:00",
           "firstJobUse": "2022-10-24T17:59:57",
           "fullSlug": "/opensafely/covid-identification/2020-06-03/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2022-10-24T17:59:57",
@@ -19862,7 +19877,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "covid_admission_date",
@@ -24662,6 +24677,7 @@
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
             "a45a5689438194c460427f73045cf825f94a6336",
             "a5677f55318aa84bc1b338d03a3157eebaf6fbfc",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "a7becfb5c155f4d65b1c10026486d809b01cfabc",
             "acbbced9ff54ba2eae413d01db84659ca76c25e8",
             "ae7ad521ccac00bd6b0da6a628d149dc452c3338",
@@ -24719,6 +24735,7 @@
             "f787ce3786d3bfc8c99a0f2a1feaae9ebbaba37d",
             "f8afb833e03af411a1342b5cb39d2839e62ce878",
             "f9688f1358ad876365f7ccda484f64204915ffbf",
+            "fa6af18ee7da704a4a5cc54cf0ab9e7a894478c6",
             "fc298800a6f934bf33474f9fc00156dc84b4cbd7",
             "fc974d82df398a7e005e4ea879f03d9f66816d1b",
             "fd032773c5d886db797979ead31cdc9097572e8a",
@@ -24729,7 +24746,7 @@
           "created_at": "2024-10-21 12:09:35.471630+00:00",
           "firstJobUse": "2024-12-19T15:53:21",
           "fullSlug": "/opensafely/ethnicity-snomed-0removed/22911876/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2026-02-02T13:54:52",
@@ -24741,7 +24758,7 @@
             },
             {
               "firstJobUse": "2024-12-19T15:53:21",
-              "lastJobUse": "2026-02-06T09:15:05",
+              "lastJobUse": "2026-02-09T10:18:30",
               "repo": "opensafely/covid-vaccine-history",
               "variables": [
                 "ethnicity16",
@@ -24782,7 +24799,7 @@
             },
             {
               "firstJobUse": "2025-07-18T14:31:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ethnicity"
@@ -24818,7 +24835,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "ethnicity16",
@@ -26380,7 +26397,7 @@
           ],
           "status": "published",
           "tag": "0c207c6f",
-          "updated_at": "2026-02-03 20:43:01.412221+00:00",
+          "updated_at": "2026-02-09 23:43:07.378117+00:00",
           "variables": 2
         }
       ]
@@ -27782,7 +27799,7 @@
           ],
           "status": "published",
           "tag": "78768925",
-          "updated_at": "2026-02-02 23:45:50.284874+00:00",
+          "updated_at": "2026-02-10 09:55:15.934418+00:00",
           "variables": 2
         }
       ]
@@ -27842,7 +27859,7 @@
           ],
           "status": "under review",
           "tag": "44885cb2",
-          "updated_at": "2026-02-02 23:45:51.612028+00:00",
+          "updated_at": "2026-02-09 23:43:09.003075+00:00",
           "variables": 3
         }
       ]
@@ -28427,6 +28444,7 @@
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
             "a60b5ffa56f74f3cbf9b543b1f79c33028d16525",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "aabbb958dad70eb135377c0a6ab73794a2bf8d3a",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
@@ -28442,7 +28460,7 @@
           "created_at": "2020-06-15 00:00:00+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/hydroxychloroquine/4c53b277/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2023-10-04T20:18:00",
@@ -28455,7 +28473,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "hcq_last_date",
@@ -28470,7 +28488,7 @@
           ],
           "status": "published",
           "tag": "4c53b277",
-          "updated_at": "2026-02-05 04:44:43.733397+00:00",
+          "updated_at": "2026-02-09 23:42:54.681655+00:00",
           "variables": 3
         }
       ]
@@ -28574,7 +28592,7 @@
           ],
           "status": "published",
           "tag": "252fefa4",
-          "updated_at": "2026-02-03 02:47:23.934674+00:00",
+          "updated_at": "2026-02-09 23:43:07.336099+00:00",
           "variables": 2
         }
       ]
@@ -29250,7 +29268,7 @@
           ],
           "status": "published",
           "tag": "4bf6af63",
-          "updated_at": "2026-02-02 23:45:59.454316+00:00",
+          "updated_at": "2026-02-10 09:50:10.327946+00:00",
           "variables": 2
         }
       ]
@@ -29294,11 +29312,11 @@
           "created_at": "2024-01-23 14:43:39.717550+00:00",
           "firstJobUse": "2025-10-28T10:38:41",
           "fullSlug": "/opensafely/influenza-identification-primary-care/2b370a92/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "flu_primary_date",
@@ -29670,7 +29688,7 @@
           "created_at": "2023-11-24 11:47:21.798406+00:00",
           "firstJobUse": "2024-09-20T09:05:43",
           "fullSlug": "/opensafely/influenza-identification-secondary-care/3cfe5a71/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -29685,7 +29703,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "flu_admission_date",
@@ -29830,7 +29848,7 @@
           ],
           "status": "published",
           "tag": "2020-04-26",
-          "updated_at": "2026-02-02 23:45:36.372494+00:00",
+          "updated_at": "2026-02-09 23:42:52.531062+00:00",
           "variables": 12
         }
       ]
@@ -30094,6 +30112,7 @@
             "a60b5ffa56f74f3cbf9b543b1f79c33028d16525",
             "a70b87af4e523a0c519f631d954fa4f996699a81",
             "a76b130f4aaa279f4cc0779070a132b0bbfb199c",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "aabbb958dad70eb135377c0a6ab73794a2bf8d3a",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b1245963fdccb9245354b77eae02e1d8d79a1982",
@@ -30119,7 +30138,7 @@
           "created_at": "2021-03-06 13:14:22.348213+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/leflunomide-dmd/1765d120/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-03-15T17:47:54",
@@ -30144,7 +30163,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "lef_last_date",
@@ -30160,7 +30179,7 @@
           ],
           "status": "published",
           "tag": "1765d120",
-          "updated_at": "2026-02-04 02:19:19.360402+00:00",
+          "updated_at": "2026-02-09 23:42:56.764817+00:00",
           "variables": 8
         }
       ]
@@ -30264,7 +30283,7 @@
           ],
           "status": "published",
           "tag": "40f222cf",
-          "updated_at": "2026-02-06 01:00:06.591943+00:00",
+          "updated_at": "2026-02-09 23:43:07.421359+00:00",
           "variables": 2
         }
       ]
@@ -31754,7 +31773,7 @@
           ],
           "status": "published",
           "tag": "6546eab5",
-          "updated_at": "2026-02-06 00:41:57.111728+00:00",
+          "updated_at": "2026-02-09 23:42:56.856747+00:00",
           "variables": 3
         }
       ]
@@ -31799,6 +31818,7 @@
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
             "a60b5ffa56f74f3cbf9b543b1f79c33028d16525",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "aabbb958dad70eb135377c0a6ab73794a2bf8d3a",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
@@ -31814,7 +31834,7 @@
           "created_at": "2021-03-06 13:43:56.660650+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/methotrexate-injectable/3328044b/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2023-10-04T20:18:00",
@@ -31827,7 +31847,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "methotrexate_inj_count",
@@ -31842,7 +31862,7 @@
           ],
           "status": "published",
           "tag": "3328044b",
-          "updated_at": "2026-02-04 00:44:50.862410+00:00",
+          "updated_at": "2026-02-09 23:42:56.936425+00:00",
           "variables": 3
         }
       ]
@@ -31887,6 +31907,7 @@
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
             "a60b5ffa56f74f3cbf9b543b1f79c33028d16525",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "aabbb958dad70eb135377c0a6ab73794a2bf8d3a",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
@@ -31902,7 +31923,7 @@
           "created_at": "2021-04-01 12:39:37.660665+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/methotrexate-oral/041a8320/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2023-10-04T20:18:00",
@@ -31915,7 +31936,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "methotrexate_oral_count",
@@ -31930,7 +31951,7 @@
           ],
           "status": "published",
           "tag": "041a8320",
-          "updated_at": "2026-02-02 23:45:40.509519+00:00",
+          "updated_at": "2026-02-09 23:42:56.637447+00:00",
           "variables": 5
         }
       ]
@@ -31973,7 +31994,7 @@
           ],
           "status": "published",
           "tag": "1e051e13",
-          "updated_at": "2026-02-02 23:46:00.656698+00:00",
+          "updated_at": "2026-02-09 23:43:18.920664+00:00",
           "variables": 1
         }
       ]
@@ -32105,7 +32126,7 @@
           ],
           "status": "published",
           "tag": "4c1b3c89",
-          "updated_at": "2026-02-05 14:50:44.036044+00:00",
+          "updated_at": "2026-02-09 23:42:57.173788+00:00",
           "variables": 3
         }
       ]
@@ -32267,7 +32288,7 @@
           ],
           "status": "published",
           "tag": "1185fc5b",
-          "updated_at": "2026-02-02 23:45:50.231793+00:00",
+          "updated_at": "2026-02-09 23:43:07.510242+00:00",
           "variables": 3
         }
       ]
@@ -32321,7 +32342,7 @@
           ],
           "status": "published",
           "tag": "30754455",
-          "updated_at": "2026-02-04 08:00:40.409529+00:00",
+          "updated_at": "2026-02-09 23:42:56.721852+00:00",
           "variables": 2
         }
       ]
@@ -33283,7 +33304,7 @@
           ],
           "status": "under review",
           "tag": "3fe99055",
-          "updated_at": "2026-02-02 23:45:38.172628+00:00",
+          "updated_at": "2026-02-09 23:42:54.481160+00:00",
           "variables": 3
         }
       ]
@@ -34152,7 +34173,7 @@
           ],
           "status": "published",
           "tag": "2a956f90",
-          "updated_at": "2026-02-02 23:45:50.177543+00:00",
+          "updated_at": "2026-02-09 23:43:07.466756+00:00",
           "variables": 2
         }
       ]
@@ -34914,7 +34935,7 @@
           ],
           "status": "published",
           "tag": "3bbcc6a2",
-          "updated_at": "2026-02-02 23:45:59.828530+00:00",
+          "updated_at": "2026-02-09 23:43:18.148592+00:00",
           "variables": 3
         }
       ]
@@ -34969,7 +34990,7 @@
           ],
           "status": "published",
           "tag": "01a266b4",
-          "updated_at": "2026-02-03 16:32:50.936826+00:00",
+          "updated_at": "2026-02-09 23:43:20.255304+00:00",
           "variables": 3
         }
       ]
@@ -37814,7 +37835,7 @@
           ],
           "status": "published",
           "tag": "210e3123",
-          "updated_at": "2026-02-02 23:45:59.426248+00:00",
+          "updated_at": "2026-02-09 23:43:17.780175+00:00",
           "variables": 3
         },
         {
@@ -38027,7 +38048,7 @@
           ],
           "status": "published",
           "tag": "65062298",
-          "updated_at": "2026-02-02 23:45:59.370017+00:00",
+          "updated_at": "2026-02-09 23:43:17.718562+00:00",
           "variables": 2
         }
       ]
@@ -38283,7 +38304,7 @@
           "created_at": "2024-02-21 09:42:10.140216+00:00",
           "firstJobUse": "2024-09-20T09:05:43",
           "fullSlug": "/opensafely/rsv-identification-primary-care/47b6884f/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -38296,7 +38317,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "rsv_primary_date",
@@ -38631,7 +38652,7 @@
           "created_at": "2023-11-24 11:44:28.621215+00:00",
           "firstJobUse": "2024-09-20T09:05:43",
           "fullSlug": "/opensafely/rsv-identification-secondary-care/560dcda6/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -38646,7 +38667,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "rsv_sc_date",
@@ -39339,6 +39360,7 @@
             "a751e47a00fac96ec94e5868c101c96dbe10ef7b",
             "a76aba08f57a667ec4e8f69d374b4d832d067945",
             "a77e68e7ddfc2b13d4cb8f5b35a2d64a982e0cda",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "a7f5322b1f182cbba60059b57fc2d90c97857ebf",
             "a81729e1c22aeb0b924cb858045b03f4d7e47466",
             "a8387b72b740db7c4f1315d163dbee4ecaaac4fa",
@@ -39476,7 +39498,7 @@
           "created_at": "2020-04-29 00:00:00+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/smoking-clear/2020-04-29/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -39499,7 +39521,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ever_smoked",
@@ -40883,6 +40905,7 @@
             "a60b5ffa56f74f3cbf9b543b1f79c33028d16525",
             "a70b87af4e523a0c519f631d954fa4f996699a81",
             "a76b130f4aaa279f4cc0779070a132b0bbfb199c",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "aabbb958dad70eb135377c0a6ab73794a2bf8d3a",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b1245963fdccb9245354b77eae02e1d8d79a1982",
@@ -40908,7 +40931,7 @@
           "created_at": "2021-03-06 13:50:53.135499+00:00",
           "firstJobUse": "2023-10-04T20:18:00",
           "fullSlug": "/opensafely/sulfasalazine-oral-dmd/1a189116/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-03-15T17:47:54",
@@ -40933,7 +40956,7 @@
             },
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ssz_last_date",
@@ -40949,7 +40972,7 @@
           ],
           "status": "published",
           "tag": "1a189116",
-          "updated_at": "2026-02-05 04:29:12.520840+00:00",
+          "updated_at": "2026-02-09 23:42:56.976869+00:00",
           "variables": 8
         }
       ]
@@ -43796,7 +43819,7 @@
           ],
           "status": "published",
           "tag": "3a4a83ad",
-          "updated_at": "2026-02-03 19:42:08.803893+00:00",
+          "updated_at": "2026-02-09 23:42:58.359256+00:00",
           "variables": 4
         }
       ]
@@ -43843,7 +43866,7 @@
           ],
           "status": "published",
           "tag": "560cb6d8",
-          "updated_at": "2026-02-02 23:45:42.422969+00:00",
+          "updated_at": "2026-02-10 12:06:27.616629+00:00",
           "variables": 4
         }
       ]
@@ -43888,7 +43911,7 @@
           ],
           "status": "published",
           "tag": "58bf76ce",
-          "updated_at": "2026-02-02 23:45:42.782220+00:00",
+          "updated_at": "2026-02-09 23:42:59.057942+00:00",
           "variables": 2
         }
       ]
@@ -43933,7 +43956,7 @@
           ],
           "status": "published",
           "tag": "26a09064",
-          "updated_at": "2026-02-02 23:45:42.909871+00:00",
+          "updated_at": "2026-02-09 23:42:59.177858+00:00",
           "variables": 2
         }
       ]
@@ -43978,7 +44001,7 @@
           ],
           "status": "published",
           "tag": "71ceea03",
-          "updated_at": "2026-02-02 23:45:42.724193+00:00",
+          "updated_at": "2026-02-09 23:42:59.000718+00:00",
           "variables": 2
         }
       ]
@@ -44132,7 +44155,7 @@
           ],
           "status": "published",
           "tag": "213b1078",
-          "updated_at": "2026-02-04 09:40:00.578567+00:00",
+          "updated_at": "2026-02-09 23:42:58.455088+00:00",
           "variables": 6
         }
       ]
@@ -44448,7 +44471,7 @@
           ],
           "status": "published",
           "tag": "6f1c2a0d",
-          "updated_at": "2026-02-05 13:04:52.297788+00:00",
+          "updated_at": "2026-02-09 23:42:58.578184+00:00",
           "variables": 4
         }
       ]
@@ -44541,7 +44564,7 @@
           ],
           "status": "published",
           "tag": "082b9d43",
-          "updated_at": "2026-02-02 23:45:42.309386+00:00",
+          "updated_at": "2026-02-09 23:42:58.530507+00:00",
           "variables": 5
         }
       ]
@@ -44586,7 +44609,7 @@
           ],
           "status": "published",
           "tag": "0ade5d39",
-          "updated_at": "2026-02-02 23:45:42.676620+00:00",
+          "updated_at": "2026-02-09 23:42:58.954761+00:00",
           "variables": 2
         }
       ]
@@ -44635,7 +44658,7 @@
           ],
           "status": "published",
           "tag": "23edd06e",
-          "updated_at": "2026-02-02 23:45:42.608990+00:00",
+          "updated_at": "2026-02-10 07:42:35.750880+00:00",
           "variables": 6
         }
       ]
@@ -44680,7 +44703,7 @@
           ],
           "status": "published",
           "tag": "3fb00399",
-          "updated_at": "2026-02-02 23:45:42.847074+00:00",
+          "updated_at": "2026-02-09 23:42:59.114215+00:00",
           "variables": 2
         }
       ]
@@ -44782,7 +44805,7 @@
           ],
           "status": "published",
           "tag": "3cfd43a3",
-          "updated_at": "2026-02-05 17:10:05.853438+00:00",
+          "updated_at": "2026-02-09 23:42:58.710014+00:00",
           "variables": 11
         }
       ]
@@ -45776,7 +45799,7 @@
           ],
           "status": "published",
           "tag": "v1",
-          "updated_at": "2026-02-05 02:17:57.986668+00:00",
+          "updated_at": "2026-02-09 23:42:55.756865+00:00",
           "variables": 2
         }
       ]
@@ -45827,7 +45850,7 @@
           ],
           "status": "published",
           "tag": "v2.4",
-          "updated_at": "2026-02-02 23:45:51.022277+00:00",
+          "updated_at": "2026-02-09 23:43:08.308803+00:00",
           "variables": 3
         },
         {
@@ -46137,7 +46160,7 @@
           ],
           "status": "published",
           "tag": "v2.5",
-          "updated_at": "2026-02-04 04:01:02.887580+00:00",
+          "updated_at": "2026-02-09 23:43:08.358025+00:00",
           "variables": 3
         }
       ]
@@ -46188,7 +46211,7 @@
           ],
           "status": "published",
           "tag": "v2.4",
-          "updated_at": "2026-02-02 23:45:51.110262+00:00",
+          "updated_at": "2026-02-09 23:43:08.417382+00:00",
           "variables": 3
         },
         {
@@ -46498,7 +46521,7 @@
           ],
           "status": "published",
           "tag": "v2.5",
-          "updated_at": "2026-02-05 22:57:18.746592+00:00",
+          "updated_at": "2026-02-09 23:43:08.446699+00:00",
           "variables": 3
         }
       ]
@@ -46896,7 +46919,7 @@
           "created_at": "2024-01-03 14:39:08.741447+00:00",
           "firstJobUse": "2024-09-20T09:05:43",
           "fullSlug": "/primis-covid19-vacc-uptake/bmi/v2.5/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2024-09-20T09:05:43",
@@ -46908,7 +46931,7 @@
             },
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "bmi",
@@ -51917,7 +51940,7 @@
           ],
           "status": "published",
           "tag": "v1",
-          "updated_at": "2026-02-02 23:45:39.676819+00:00",
+          "updated_at": "2026-02-09 23:42:55.882588+00:00",
           "variables": 2
         },
         {
@@ -51952,7 +51975,7 @@
           ],
           "status": "published",
           "tag": "v2.4",
-          "updated_at": "2026-02-03 15:27:05.157381+00:00",
+          "updated_at": "2026-02-09 23:42:56.074014+00:00",
           "variables": 2
         },
         {
@@ -52260,7 +52283,7 @@
           ],
           "status": "published",
           "tag": "v2.5",
-          "updated_at": "2026-02-05 11:40:27.582991+00:00",
+          "updated_at": "2026-02-10 02:26:05.592202+00:00",
           "variables": 1
         }
       ]
@@ -55352,7 +55375,7 @@
           ],
           "status": "published",
           "tag": "59d39fe1",
-          "updated_at": "2026-02-04 07:18:23.081920+00:00",
+          "updated_at": "2026-02-09 23:43:20.735323+00:00",
           "variables": 7
         }
       ]
@@ -57793,6 +57816,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "35.2.0 (valid from 2022-11-30)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "0586eacacc1f9a805139a47df826ed9d08399871",
             "07c62f9c65dca03d5a5ba32d26979ce07fe92a61",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
@@ -57843,11 +57867,11 @@
           "created_at": "2023-02-23 15:01:56.698098+00:00",
           "firstJobUse": "2024-11-13T14:30:16",
           "fullSlug": "/user/VickiPalin/pregnancy_edc_snomed/7d28b2e3/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-08-12T11:06:39",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -57982,6 +58006,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "35.2.0 (valid from 2022-11-30)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "0586eacacc1f9a805139a47df826ed9d08399871",
             "07c62f9c65dca03d5a5ba32d26979ce07fe92a61",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
@@ -58032,11 +58057,11 @@
           "created_at": "2023-02-23 15:02:15.190350+00:00",
           "firstJobUse": "2024-11-13T14:30:16",
           "fullSlug": "/user/VickiPalin/pregnancy_edd_snomed/64193fae/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-08-12T11:06:39",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -58171,6 +58196,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "35.5.0 (valid from 2023-02-22)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "0586eacacc1f9a805139a47df826ed9d08399871",
             "07c62f9c65dca03d5a5ba32d26979ce07fe92a61",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
@@ -58221,11 +58247,11 @@
           "created_at": "2023-03-01 12:25:08.882612+00:00",
           "firstJobUse": "2024-11-13T14:30:16",
           "fullSlug": "/user/VickiPalin/pregnancy_lmp_snomed/06664b9e/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-08-12T11:06:39",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -59710,11 +59736,11 @@
           "created_at": "2025-05-02 21:04:42.730314+00:00",
           "firstJobUse": "2025-10-28T10:38:41",
           "fullSlug": "/user/YaminaB/migration-status/47586e6d/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "migrant"
@@ -59822,7 +59848,7 @@
           ],
           "status": "published",
           "tag": "4790e45b",
-          "updated_at": "2026-02-02 23:46:01.274301+00:00",
+          "updated_at": "2026-02-10 17:57:00.305974+00:00",
           "variables": 5
         }
       ]
@@ -59884,7 +59910,7 @@
           ],
           "status": "under review",
           "tag": "67cccb56",
-          "updated_at": "2026-02-02 23:46:10.701601+00:00",
+          "updated_at": "2026-02-09 23:43:29.393267+00:00",
           "variables": 2
         }
       ]
@@ -60261,7 +60287,7 @@
           ],
           "status": "under review",
           "tag": "4ebd5821",
-          "updated_at": "2026-02-02 23:46:10.736040+00:00",
+          "updated_at": "2026-02-09 23:43:29.425715+00:00",
           "variables": 2
         }
       ]
@@ -60323,7 +60349,7 @@
           ],
           "status": "under review",
           "tag": "038efe82",
-          "updated_at": "2026-02-02 23:46:10.831921+00:00",
+          "updated_at": "2026-02-09 23:43:29.509497+00:00",
           "variables": 2
         }
       ]
@@ -60385,7 +60411,7 @@
           ],
           "status": "under review",
           "tag": "1c9e71b7",
-          "updated_at": "2026-02-02 23:46:10.802153+00:00",
+          "updated_at": "2026-02-09 23:43:29.476618+00:00",
           "variables": 2
         }
       ]
@@ -60447,7 +60473,7 @@
           ],
           "status": "under review",
           "tag": "35ade4ec",
-          "updated_at": "2026-02-02 23:46:10.770887+00:00",
+          "updated_at": "2026-02-09 23:43:29.452369+00:00",
           "variables": 2
         }
       ]
@@ -60509,7 +60535,7 @@
           ],
           "status": "under review",
           "tag": "51701817",
-          "updated_at": "2026-02-02 23:46:10.907209+00:00",
+          "updated_at": "2026-02-09 23:43:29.571469+00:00",
           "variables": 2
         }
       ]
@@ -60571,7 +60597,7 @@
           ],
           "status": "under review",
           "tag": "6a7f8b4c",
-          "updated_at": "2026-02-02 23:46:10.862704+00:00",
+          "updated_at": "2026-02-09 23:43:29.536134+00:00",
           "variables": 2
         }
       ]
@@ -60621,7 +60647,7 @@
           ],
           "status": "under review",
           "tag": "4914e27c",
-          "updated_at": "2026-02-02 23:46:01.475351+00:00",
+          "updated_at": "2026-02-09 23:43:19.706957+00:00",
           "variables": 2
         }
       ]
@@ -60948,7 +60974,7 @@
           ],
           "status": "under review",
           "tag": "7c628abb",
-          "updated_at": "2026-02-02 23:46:01.297652+00:00",
+          "updated_at": "2026-02-09 23:43:19.571300+00:00",
           "variables": 5
         }
       ]
@@ -61044,7 +61070,7 @@
           ],
           "status": "under review",
           "tag": "79afcac5",
-          "updated_at": "2026-02-02 23:46:01.253736+00:00",
+          "updated_at": "2026-02-09 23:43:19.527724+00:00",
           "variables": 5
         }
       ]
@@ -61157,7 +61183,7 @@
           ],
           "status": "under review",
           "tag": "3fbb0ecb",
-          "updated_at": "2026-02-02 23:46:01.545419+00:00",
+          "updated_at": "2026-02-09 23:43:19.778634+00:00",
           "variables": 5
         }
       ]
@@ -61273,7 +61299,7 @@
           ],
           "status": "under review",
           "tag": "76baa07d",
-          "updated_at": "2026-02-02 23:45:59.771376+00:00",
+          "updated_at": "2026-02-09 23:43:18.088736+00:00",
           "variables": 6
         }
       ]
@@ -61501,7 +61527,7 @@
           ],
           "status": "under review",
           "tag": "40fca29a",
-          "updated_at": "2026-02-02 23:46:01.430785+00:00",
+          "updated_at": "2026-02-09 23:43:19.664344+00:00",
           "variables": 4
         }
       ]
@@ -61563,7 +61589,7 @@
           ],
           "status": "under review",
           "tag": "0641be78",
-          "updated_at": "2026-02-05 22:11:30.596589+00:00",
+          "updated_at": "2026-02-09 23:43:29.175676+00:00",
           "variables": 2
         }
       ]
@@ -61980,7 +62006,7 @@
           ],
           "status": "under review",
           "tag": "46622286",
-          "updated_at": "2026-02-02 23:46:01.448712+00:00",
+          "updated_at": "2026-02-09 23:43:19.684009+00:00",
           "variables": 2
         }
       ]
@@ -62075,7 +62101,7 @@
           ],
           "status": "under review",
           "tag": "7de688dc",
-          "updated_at": "2026-02-02 23:46:01.499796+00:00",
+          "updated_at": "2026-02-09 23:43:19.733751+00:00",
           "variables": 5
         }
       ]
@@ -62125,7 +62151,7 @@
           ],
           "status": "under review",
           "tag": "32b82f3d",
-          "updated_at": "2026-02-02 23:46:01.520725+00:00",
+          "updated_at": "2026-02-09 23:43:19.754490+00:00",
           "variables": 2
         }
       ]
@@ -62368,7 +62394,7 @@
           ],
           "status": "under review",
           "tag": "57ae06be",
-          "updated_at": "2026-02-02 23:45:57.111224+00:00",
+          "updated_at": "2026-02-09 23:43:15.652068+00:00",
           "variables": 6
         }
       ]
@@ -62411,7 +62437,7 @@
           ],
           "status": "under review",
           "tag": "524886d2",
-          "updated_at": "2026-02-02 23:45:56.997665+00:00",
+          "updated_at": "2026-02-09 23:43:15.420271+00:00",
           "variables": 1
         }
       ]
@@ -62454,7 +62480,7 @@
           ],
           "status": "under review",
           "tag": "09cced29",
-          "updated_at": "2026-02-02 23:45:57.089409+00:00",
+          "updated_at": "2026-02-09 23:43:15.620863+00:00",
           "variables": 1
         }
       ]
@@ -62511,7 +62537,7 @@
           ],
           "status": "under review",
           "tag": "258f2054",
-          "updated_at": "2026-02-02 23:45:57.137458+00:00",
+          "updated_at": "2026-02-09 23:43:15.694738+00:00",
           "variables": 5
         }
       ]
@@ -62564,7 +62590,7 @@
           ],
           "status": "under review",
           "tag": "3bebd393",
-          "updated_at": "2026-02-02 23:45:57.063378+00:00",
+          "updated_at": "2026-02-09 23:43:15.587572+00:00",
           "variables": 2
         }
       ]
@@ -62776,7 +62802,7 @@
           ],
           "status": "under review",
           "tag": "2029a068",
-          "updated_at": "2026-02-02 23:45:57.018442+00:00",
+          "updated_at": "2026-02-09 23:43:15.455758+00:00",
           "variables": 6
         }
       ]
@@ -62882,7 +62908,7 @@
           ],
           "status": "under review",
           "tag": "6e0ab9fd",
-          "updated_at": "2026-02-02 23:45:57.042794+00:00",
+          "updated_at": "2026-02-09 23:43:15.497868+00:00",
           "variables": 6
         }
       ]
@@ -63379,7 +63405,7 @@
           ],
           "status": "under review",
           "tag": "7d030eef",
-          "updated_at": "2026-02-02 23:45:57.708900+00:00",
+          "updated_at": "2026-02-09 23:43:16.342595+00:00",
           "variables": 3
         }
       ]
@@ -63440,7 +63466,7 @@
           ],
           "status": "under review",
           "tag": "08cdc3ac",
-          "updated_at": "2026-02-02 23:46:00.241542+00:00",
+          "updated_at": "2026-02-09 23:43:18.614399+00:00",
           "variables": 1
         },
         {
@@ -63546,7 +63572,7 @@
           ],
           "status": "under review",
           "tag": "302b133b",
-          "updated_at": "2026-02-02 23:46:00.177495+00:00",
+          "updated_at": "2026-02-09 23:43:18.532837+00:00",
           "variables": 1
         },
         {
@@ -64225,7 +64251,7 @@
           ],
           "status": "under review",
           "tag": "0964dee3",
-          "updated_at": "2026-02-02 23:45:57.340101+00:00",
+          "updated_at": "2026-02-09 23:43:15.991658+00:00",
           "variables": 1
         }
       ]
@@ -65378,7 +65404,7 @@
           ],
           "status": "under review",
           "tag": "1666a7a3",
-          "updated_at": "2026-02-02 23:45:43.479850+00:00",
+          "updated_at": "2026-02-09 23:42:59.886393+00:00",
           "variables": 1
         }
       ]
@@ -66634,7 +66660,7 @@
           ],
           "status": "under review",
           "tag": "19196799",
-          "updated_at": "2026-02-02 23:45:43.530761+00:00",
+          "updated_at": "2026-02-09 23:42:59.941626+00:00",
           "variables": 1
         }
       ]
@@ -67826,7 +67852,7 @@
           ],
           "status": "published",
           "tag": "60b3298a",
-          "updated_at": "2026-02-02 23:46:01.034210+00:00",
+          "updated_at": "2026-02-09 23:43:19.282426+00:00",
           "variables": 2
         }
       ]
@@ -68227,7 +68253,7 @@
           ],
           "status": "published",
           "tag": "79c29cbf",
-          "updated_at": "2026-02-02 23:46:01.015855+00:00",
+          "updated_at": "2026-02-09 23:43:19.263304+00:00",
           "variables": 2
         }
       ]
@@ -68346,7 +68372,7 @@
           ],
           "status": "published",
           "tag": "4bf6af63",
-          "updated_at": "2026-02-02 23:45:59.454316+00:00",
+          "updated_at": "2026-02-10 09:50:10.327946+00:00",
           "variables": 5
         }
       ]
@@ -68390,7 +68416,7 @@
           ],
           "status": "under review",
           "tag": "7eefa6bd",
-          "updated_at": "2026-02-02 23:46:01.648812+00:00",
+          "updated_at": "2026-02-09 23:43:19.903279+00:00",
           "variables": 2
         }
       ]
@@ -71862,7 +71888,7 @@
           ],
           "status": "under review",
           "tag": "48e43356",
-          "updated_at": "2026-02-02 23:45:43.833500+00:00",
+          "updated_at": "2026-02-09 23:43:00.331485+00:00",
           "variables": 2
         }
       ]
@@ -71906,7 +71932,7 @@
           ],
           "status": "under review",
           "tag": "2fd4c021",
-          "updated_at": "2026-02-02 23:45:43.855187+00:00",
+          "updated_at": "2026-02-09 23:43:00.360508+00:00",
           "variables": 2
         }
       ]
@@ -71950,7 +71976,7 @@
           ],
           "status": "published",
           "tag": "157adb87",
-          "updated_at": "2026-02-04 03:32:39.460350+00:00",
+          "updated_at": "2026-02-09 23:43:11.148032+00:00",
           "variables": 2
         }
       ]
@@ -71994,7 +72020,7 @@
           ],
           "status": "published",
           "tag": "33efcea8",
-          "updated_at": "2026-02-04 03:32:51.295293+00:00",
+          "updated_at": "2026-02-09 23:43:12.816335+00:00",
           "variables": 2
         }
       ]
@@ -72038,7 +72064,7 @@
           ],
           "status": "published",
           "tag": "1ae05b73",
-          "updated_at": "2026-02-03 16:40:40.432641+00:00",
+          "updated_at": "2026-02-09 23:43:12.866236+00:00",
           "variables": 2
         }
       ]
@@ -72082,7 +72108,7 @@
           ],
           "status": "published",
           "tag": "01d0e83e",
-          "updated_at": "2026-02-04 03:32:42.854754+00:00",
+          "updated_at": "2026-02-09 23:43:12.908811+00:00",
           "variables": 2
         }
       ]
@@ -72126,7 +72152,7 @@
           ],
           "status": "published",
           "tag": "68c17508",
-          "updated_at": "2026-02-04 03:32:35.076553+00:00",
+          "updated_at": "2026-02-09 23:43:13.102805+00:00",
           "variables": 2
         }
       ]
@@ -72170,7 +72196,7 @@
           ],
           "status": "published",
           "tag": "7c6b6851",
-          "updated_at": "2026-02-04 03:32:46.569681+00:00",
+          "updated_at": "2026-02-09 23:43:11.448698+00:00",
           "variables": 2
         }
       ]
@@ -72214,7 +72240,7 @@
           ],
           "status": "published",
           "tag": "635bf51c",
-          "updated_at": "2026-02-04 03:32:45.524575+00:00",
+          "updated_at": "2026-02-09 23:43:11.540519+00:00",
           "variables": 2
         }
       ]
@@ -72258,7 +72284,7 @@
           ],
           "status": "published",
           "tag": "4a4c81e7",
-          "updated_at": "2026-02-04 03:32:38.481813+00:00",
+          "updated_at": "2026-02-09 23:43:11.955833+00:00",
           "variables": 2
         }
       ]
@@ -72302,7 +72328,7 @@
           ],
           "status": "published",
           "tag": "313d0eb2",
-          "updated_at": "2026-02-04 03:32:40.156600+00:00",
+          "updated_at": "2026-02-09 23:43:12.118916+00:00",
           "variables": 2
         }
       ]
@@ -72346,7 +72372,7 @@
           ],
           "status": "published",
           "tag": "182d9b7d",
-          "updated_at": "2026-02-04 03:32:40.694124+00:00",
+          "updated_at": "2026-02-09 23:43:12.296306+00:00",
           "variables": 2
         }
       ]
@@ -72390,7 +72416,7 @@
           ],
           "status": "published",
           "tag": "7f1e2847",
-          "updated_at": "2026-02-04 03:32:51.922362+00:00",
+          "updated_at": "2026-02-09 23:43:12.347181+00:00",
           "variables": 2
         }
       ]
@@ -72434,7 +72460,7 @@
           ],
           "status": "published",
           "tag": "660eb512",
-          "updated_at": "2026-02-02 23:45:54.333768+00:00",
+          "updated_at": "2026-02-10 01:59:29.437190+00:00",
           "variables": 2
         }
       ]
@@ -72478,7 +72504,7 @@
           ],
           "status": "published",
           "tag": "4cff41dd",
-          "updated_at": "2026-02-04 03:32:41.445059+00:00",
+          "updated_at": "2026-02-10 10:53:25.387325+00:00",
           "variables": 2
         }
       ]
@@ -72544,7 +72570,7 @@
           ],
           "status": "under review",
           "tag": "2390cd5a",
-          "updated_at": "2026-02-02 23:46:01.568893+00:00",
+          "updated_at": "2026-02-09 23:43:19.809121+00:00",
           "variables": 3
         }
       ]
@@ -72875,6 +72901,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -72887,11 +72914,11 @@
           "created_at": "2025-05-23 08:24:42.806820+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/corticosteroids-oral-im-or-iv-dmd/6e4446b9/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "steroid_12m_count",
@@ -72908,7 +72935,7 @@
           ],
           "status": "under review",
           "tag": "6e4446b9",
-          "updated_at": "2026-02-02 23:46:02.379160+00:00",
+          "updated_at": "2026-02-09 23:43:20.686653+00:00",
           "variables": 6
         }
       ]
@@ -72948,6 +72975,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -72960,11 +72988,11 @@
           "created_at": "2025-05-23 08:51:25.203721+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/cyclic-citrullinated-peptide-ccp-antibody/0a0679e5/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ccp_test_date",
@@ -73017,6 +73045,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73029,11 +73058,11 @@
           "created_at": "2025-05-23 08:53:04.427285+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/cyclic-citrullinated-peptide-ccp-antibody-positive-finding/70f706af/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ccp_code_date"
@@ -73085,6 +73114,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73097,11 +73127,11 @@
           "created_at": "2025-05-23 08:58:45.840854+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/erosive-rheumatoid-arthritis/3ed82045/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "erosive_ra_code_date"
@@ -73575,6 +73605,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73585,11 +73616,11 @@
           "created_at": "2025-07-23 08:09:37.509200+00:00",
           "firstJobUse": "2025-07-23T10:14:18",
           "fullSlug": "/user/markdrussell/referral-to-rheumatology-only/0cf23b30/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-23T10:14:18",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "ref_12m_preappt_date",
@@ -73643,6 +73674,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73655,11 +73687,11 @@
           "created_at": "2025-05-23 08:42:46.252549+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/rheumatoid-factor/3c25604f/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "rf_test_date",
@@ -73712,6 +73744,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73724,11 +73757,11 @@
           "created_at": "2025-05-23 08:46:45.883087+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/rheumatoid-factor-positive-finding/2315ed1a/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "rf_code_date"
@@ -73780,6 +73813,7 @@
             "9fe7209a65f3684e0cf3d7aba6bda98657924963",
             "a1d541f336f238b383aa38b63ff189c4976ec47f",
             "a32a30c0fef6304b8f9c4e65b5dab8f944d439b3",
+            "a78b321f47a6c8e99d93c6c3af376bc2b68b505e",
             "b0077c08f8c82955c3ff22f70e32c37cd3fbcb7c",
             "b55360c3c6198b3b47560e6b7e7b52362f956fc7",
             "b74162a887a0cf5f8ab27919a342c45fb0fa9fa4",
@@ -73792,11 +73826,11 @@
           "created_at": "2025-05-23 08:54:35.472800+00:00",
           "firstJobUse": "2025-07-21T23:06:57",
           "fullSlug": "/user/markdrussell/seropositive-rheumatoid-arthritis/57e7937a/",
-          "lastJobUse": "2025-12-08T22:36:15",
+          "lastJobUse": "2026-02-07T21:01:10",
           "repoJobData": [
             {
               "firstJobUse": "2025-07-21T23:06:57",
-              "lastJobUse": "2025-12-08T22:36:15",
+              "lastJobUse": "2026-02-07T21:01:10",
               "repo": "opensafely/inflammatory_rheum",
               "variables": [
                 "seropositive_code_date"
@@ -74031,6 +74065,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74050,11 +74085,11 @@
           "created_at": "2025-10-29 15:22:42.232399+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-antenatal-complication-procedure-investigation-codes_v1/145724e4/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_indicator",
@@ -74096,6 +74131,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
@@ -74119,11 +74155,11 @@
           "created_at": "2025-10-15 10:01:25.045702+00:00",
           "firstJobUse": "2025-10-16T07:32:28",
           "fullSlug": "/user/paolomazzone/openpregnosis-antenatal-gestational-age-codes_timed_v1/4b3a7b9f/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-16T07:32:28",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -74163,6 +74199,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
@@ -74186,11 +74223,11 @@
           "created_at": "2025-10-15 10:23:46.913076+00:00",
           "firstJobUse": "2025-10-16T07:32:28",
           "fullSlug": "/user/paolomazzone/openpregnosis-antenatal-gestational-age-codes_windows_v1/191b9535/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-16T07:32:28",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -74230,6 +74267,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.0 (valid from 2025-11-26)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "58b5fba926c2aeedf75c271c9435571600c29241",
             "c6fdca3fdac45d4d55b1fab5ecb7a4966822b504",
             "f98be22737ba1d527c297097274ccfa25e2c986c"
@@ -74237,11 +74275,11 @@
           "created_at": "2026-01-15 14:11:39.304825+00:00",
           "firstJobUse": "2026-01-16T12:43:49",
           "fullSlug": "/user/paolomazzone/openpregnosis-birth-and-delivery-codes-indicating-livebirth_v1/550651fa/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2026-01-16T12:43:49",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_birth_and_delivery",
@@ -74279,6 +74317,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
@@ -74302,11 +74341,11 @@
           "created_at": "2025-10-15 10:24:52.980183+00:00",
           "firstJobUse": "2025-10-16T07:32:28",
           "fullSlug": "/user/paolomazzone/openpregnosis-birth-gestational-age-codes_timed_v1/000c2200/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-16T07:32:28",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -74346,6 +74385,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "12984391ca6f05b4aaa5d5de945ede905f41ca96",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
@@ -74369,11 +74409,11 @@
           "created_at": "2025-10-15 10:25:46.177265+00:00",
           "firstJobUse": "2025-10-16T07:32:28",
           "fullSlug": "/user/paolomazzone/openpregnosis-birth-gestational-age-codes_windows_v1/66fcaeca/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-16T07:32:28",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_marker",
@@ -74413,6 +74453,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74432,11 +74473,11 @@
           "created_at": "2025-10-30 11:16:32.305015+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-blighted-ovum-codes_v1/1c6f64c6/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_loss",
@@ -74478,16 +74519,17 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.1 (valid from 2026-01-21)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "58b5fba926c2aeedf75c271c9435571600c29241"
           ],
           "created_at": "2026-02-02 09:06:43.523454+00:00",
           "firstJobUse": "2026-02-06T10:55:07",
           "fullSlug": "/user/paolomazzone/openpregnosis-caesarean-section-emergency-and-elective-snomed_v1/7e3372f9/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2026-02-06T10:55:07",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -74526,6 +74568,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74545,11 +74588,11 @@
           "created_at": "2025-10-29 15:45:34.475321+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-early-pregnancy-loss-indicator-codes_v1/4928cb44/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_indicator",
@@ -74591,6 +74634,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74610,11 +74654,11 @@
           "created_at": "2025-10-30 11:19:15.788954+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-ectopic-codes_v1/6a507e5b/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_loss",
@@ -74656,16 +74700,17 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.1 (valid from 2026-01-21)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "58b5fba926c2aeedf75c271c9435571600c29241"
           ],
           "created_at": "2026-02-02 09:44:48.996434+00:00",
           "firstJobUse": "2026-02-06T10:55:07",
           "fullSlug": "/user/paolomazzone/openpregnosis-forceps-and-vacuum-extraction-snomed_v1/3305195a/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2026-02-06T10:55:07",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -74704,6 +74749,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74718,11 +74764,11 @@
           "created_at": "2025-11-21 14:54:04.110250+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-blighted-ovum-codes_v1/0d5ad4dd/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -74757,6 +74803,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74771,11 +74818,11 @@
           "created_at": "2025-11-21 14:55:30.660735+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-ectopic-codes_v1/744b61a7/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -74810,6 +74857,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74824,11 +74872,11 @@
           "created_at": "2025-11-21 14:49:35.014667+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-fetal-death-codes_v1/3f79bb47/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -74863,6 +74911,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74877,11 +74926,11 @@
           "created_at": "2025-11-21 14:33:50.681307+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-livebirth-codes_v1/3a143b5b/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -74916,6 +74965,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74930,11 +74980,11 @@
           "created_at": "2025-11-21 14:45:38.811582+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-miscarriage-codes_v1/7198a1b1/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -74969,6 +75019,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -74983,11 +75034,11 @@
           "created_at": "2025-11-21 14:44:43.766942+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-molar-pregnancy-codes_v1/0aa814e7/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -75022,6 +75073,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75036,11 +75088,11 @@
           "created_at": "2025-11-21 14:39:21.768555+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-multiple-delivery-live-and-stillbirth-codes_v1/55d66e86/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -75075,6 +75127,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75089,11 +75142,11 @@
           "created_at": "2025-11-21 14:36:36.014039+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-multiple-delivery-livebirth-codes_v1/07f554f1/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -75128,6 +75181,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75142,11 +75196,11 @@
           "created_at": "2025-11-21 14:37:51.605943+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-multiple-delivery-stillbirth-codes_v1/6ee5e1bb/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -75181,6 +75235,7 @@
           "coding_system": "icd10",
           "coding_system_release": "2019-covid-expanded (valid from 2019-01-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75195,11 +75250,11 @@
           "created_at": "2025-11-21 14:35:17.352663+00:00",
           "firstJobUse": "2025-11-28T07:51:09",
           "fullSlug": "/user/paolomazzone/openpregnosis-icd_10-stillbirth-codes_v1/2104c826/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-11-28T07:51:09",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "has_any_hes_outcome_episodes",
@@ -75234,6 +75289,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75253,11 +75309,11 @@
           "created_at": "2025-10-29 15:42:02.876341+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-labour-birth-delivery-indicator-codes_v1/62383e79/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_indicator",
@@ -75299,6 +75355,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75318,11 +75375,11 @@
           "created_at": "2025-10-30 11:48:09.512981+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-miscarriage-codes_v1/383197f1/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_loss",
@@ -75364,6 +75421,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75383,11 +75441,11 @@
           "created_at": "2025-10-30 11:17:32.708748+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-molar-codes_v1/035ff191/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_early_loss",
@@ -75429,6 +75487,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75448,11 +75507,11 @@
           "created_at": "2025-10-30 12:01:06.059281+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-multiple-delivery-live-and-stillbirth-codes_v1/53f3cb1c/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_livebirth",
@@ -75497,6 +75556,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75516,11 +75576,11 @@
           "created_at": "2025-10-30 11:58:40.746396+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-multiple-delivery-livebirth-codes_v1/6d033e51/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_livebirth",
@@ -75562,6 +75622,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75581,11 +75642,11 @@
           "created_at": "2025-10-30 11:57:47.250759+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-multiple-delivery-stillbirth-codes_v1/0612b187/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -75627,6 +75688,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75646,11 +75708,11 @@
           "created_at": "2025-10-29 15:48:32.644072+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-multiple-gestation-codes_v1/3019580f/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_indicator",
@@ -75693,6 +75755,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75712,11 +75775,11 @@
           "created_at": "2025-10-29 15:32:19.211945+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-postnatal-complication-outcome-procedure-investigation-codes_v1/7b47b1ae/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_indicator",
@@ -75758,16 +75821,17 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.1 (valid from 2026-01-21)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "58b5fba926c2aeedf75c271c9435571600c29241"
           ],
           "created_at": "2026-02-03 14:58:53.539887+00:00",
           "firstJobUse": "2026-02-06T10:55:07",
           "fullSlug": "/user/paolomazzone/openpregnosis-preterm-indicator-codes-snomed_v1/542ccc71/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2026-02-06T10:55:07",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -75862,6 +75926,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.0 (valid from 2025-11-26)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
             "58b5fba926c2aeedf75c271c9435571600c29241",
@@ -75873,11 +75938,11 @@
           "created_at": "2025-12-19 10:19:03.247839+00:00",
           "firstJobUse": "2025-12-19T18:53:50",
           "fullSlug": "/user/paolomazzone/openpregnosis-single-delivery-livebirth-codes_v2/5f72ac89/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-12-19T18:53:50",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_livebirth",
@@ -75917,6 +75982,7 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.0.0 (valid from 2025-10-01)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "17a52e0891d29253e46dd4ff738c44e6d47b4d75",
             "2598d38b2ec133ef00b02a84719ce6970528b312",
             "477a92cb3d45d0c9581068d8a2cae303b9a2c316",
@@ -75936,11 +76002,11 @@
           "created_at": "2025-10-30 11:54:35.635768+00:00",
           "firstJobUse": "2025-10-30T14:31:22",
           "fullSlug": "/user/paolomazzone/openpregnosis-stillbirth-codes_v1/1f2224bc/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-30T14:31:22",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -75982,16 +76048,17 @@
           "coding_system": "snomedct",
           "coding_system_release": "41.2.1 (valid from 2026-01-21)",
           "commits": [
+            "0576a5828aa3a599c3e98caf0b3fc0e5e4489a8b",
             "58b5fba926c2aeedf75c271c9435571600c29241"
           ],
           "created_at": "2026-02-02 09:47:46.596050+00:00",
           "firstJobUse": "2026-02-06T10:55:07",
           "fullSlug": "/user/paolomazzone/openpregnosis-vaginal-delivery-snomed_v1/19f5a625/",
-          "lastJobUse": "2026-02-06T10:55:07",
+          "lastJobUse": "2026-02-10T14:53:51",
           "repoJobData": [
             {
               "firstJobUse": "2026-02-06T10:55:07",
-              "lastJobUse": "2026-02-06T10:55:07",
+              "lastJobUse": "2026-02-10T14:53:51",
               "repo": "opensafely/OpenPregnosis",
               "variables": [
                 "age_at_first_pregnancy",
@@ -76108,7 +76175,7 @@
           ],
           "status": "under review",
           "tag": "7207eb58",
-          "updated_at": "2026-02-02 23:45:49.018974+00:00",
+          "updated_at": "2026-02-09 23:43:06.068032+00:00",
           "variables": 4
         }
       ]
@@ -76255,11 +76322,11 @@
           "created_at": "2025-04-23 11:18:21.924376+00:00",
           "firstJobUse": "2025-10-28T10:38:41",
           "fullSlug": "/user/ruthcostello/english-language-proficiency/5c8fc8d4/",
-          "lastJobUse": "2026-02-06T14:45:08",
+          "lastJobUse": "2026-02-10T11:20:42",
           "repoJobData": [
             {
               "firstJobUse": "2025-10-28T10:38:41",
-              "lastJobUse": "2026-02-06T14:45:08",
+              "lastJobUse": "2026-02-10T11:20:42",
               "repo": "opensafely/winter_pressures_inequalities",
               "variables": [
                 "english_language"
@@ -77399,7 +77466,7 @@
           ],
           "status": "published",
           "tag": "625362a2",
-          "updated_at": "2026-02-02 23:45:59.293789+00:00",
+          "updated_at": "2026-02-09 23:43:17.645437+00:00",
           "variables": 2
         }
       ]
@@ -77453,7 +77520,7 @@
           ],
           "status": "published",
           "tag": "1472490d",
-          "updated_at": "2026-02-02 23:45:59.268080+00:00",
+          "updated_at": "2026-02-09 23:43:17.624243+00:00",
           "variables": 2
         }
       ]
@@ -77621,7 +77688,7 @@
           ],
           "status": "under review",
           "tag": "229b9841",
-          "updated_at": "2026-02-02 23:46:24.541624+00:00",
+          "updated_at": "2026-02-09 23:43:43.785845+00:00",
           "variables": 3
         }
       ]
@@ -77675,7 +77742,7 @@
           ],
           "status": "published",
           "tag": "46912f77",
-          "updated_at": "2026-02-02 23:45:59.243856+00:00",
+          "updated_at": "2026-02-09 23:43:17.604772+00:00",
           "variables": 2
         }
       ]
@@ -77729,7 +77796,7 @@
           ],
           "status": "published",
           "tag": "78b015e1",
-          "updated_at": "2026-02-02 23:45:59.223053+00:00",
+          "updated_at": "2026-02-09 23:43:17.587025+00:00",
           "variables": 2
         }
       ]
@@ -77895,7 +77962,7 @@
           ],
           "status": "published",
           "tag": "2acefc4c",
-          "updated_at": "2026-02-02 23:45:59.183117+00:00",
+          "updated_at": "2026-02-09 23:43:17.549804+00:00",
           "variables": 2
         }
       ]
@@ -77949,7 +78016,7 @@
           ],
           "status": "published",
           "tag": "5cede2b6",
-          "updated_at": "2026-02-02 23:45:59.162097+00:00",
+          "updated_at": "2026-02-09 23:43:17.527520+00:00",
           "variables": 2
         }
       ]
@@ -78003,7 +78070,7 @@
           ],
           "status": "published",
           "tag": "0f0cc921",
-          "updated_at": "2026-02-02 23:45:59.140207+00:00",
+          "updated_at": "2026-02-09 23:43:17.504120+00:00",
           "variables": 2
         }
       ]
@@ -78184,7 +78251,7 @@
           ],
           "status": "published",
           "tag": "30347c38",
-          "updated_at": "2026-02-02 23:45:59.318217+00:00",
+          "updated_at": "2026-02-09 23:43:17.670555+00:00",
           "variables": 5
         }
       ]
@@ -78238,7 +78305,7 @@
           ],
           "status": "published",
           "tag": "412baf8b",
-          "updated_at": "2026-02-02 23:45:59.119283+00:00",
+          "updated_at": "2026-02-09 23:43:17.480276+00:00",
           "variables": 2
         }
       ]
@@ -78307,7 +78374,7 @@
           ],
           "status": "published",
           "tag": "25697c60",
-          "updated_at": "2026-02-02 23:45:59.073934+00:00",
+          "updated_at": "2026-02-09 23:43:17.439556+00:00",
           "variables": 5
         }
       ]
@@ -78363,7 +78430,7 @@
           ],
           "status": "under review",
           "tag": "54ba7eab",
-          "updated_at": "2026-02-02 23:46:24.519998+00:00",
+          "updated_at": "2026-02-09 23:43:43.765390+00:00",
           "variables": 3
         }
       ]
@@ -78529,7 +78596,7 @@
           ],
           "status": "published",
           "tag": "0441c949",
-          "updated_at": "2026-02-02 23:45:58.890558+00:00",
+          "updated_at": "2026-02-09 23:43:17.300448+00:00",
           "variables": 2
         }
       ]
@@ -78583,7 +78650,7 @@
           ],
           "status": "published",
           "tag": "5222e2de",
-          "updated_at": "2026-02-02 23:45:58.914849+00:00",
+          "updated_at": "2026-02-09 23:43:17.321168+00:00",
           "variables": 2
         }
       ]
@@ -78792,7 +78859,7 @@
           ],
           "status": "published",
           "tag": "6de51609",
-          "updated_at": "2026-02-02 23:45:58.963565+00:00",
+          "updated_at": "2026-02-09 23:43:17.358341+00:00",
           "variables": 2
         }
       ]
@@ -78846,7 +78913,7 @@
           ],
           "status": "published",
           "tag": "3bc62f9f",
-          "updated_at": "2026-02-02 23:45:58.991353+00:00",
+          "updated_at": "2026-02-09 23:43:17.376758+00:00",
           "variables": 2
         }
       ]
@@ -79012,7 +79079,7 @@
           ],
           "status": "published",
           "tag": "09a74935",
-          "updated_at": "2026-02-02 23:45:59.021079+00:00",
+          "updated_at": "2026-02-09 23:43:17.394892+00:00",
           "variables": 2
         }
       ]
@@ -79066,7 +79133,7 @@
           ],
           "status": "published",
           "tag": "578862ca",
-          "updated_at": "2026-02-02 23:45:59.044965+00:00",
+          "updated_at": "2026-02-09 23:43:17.412708+00:00",
           "variables": 2
         }
       ]
@@ -79249,7 +79316,7 @@
       ]
     }
   ],
-  "generated_at": "2026-02-06 16:26:36",
+  "generated_at": "2026-02-11 16:03:26",
   "stats": {
     "total_codelists": 596,
     "total_repos": 41,
