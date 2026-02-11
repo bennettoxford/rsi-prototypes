@@ -1,9 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prototype List</title>
+    <title>Prototypes</title>
+
+    <link rel="icon" type="image/png" href="/static/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="shortcut icon" href="/static/favicon.ico" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       body {
@@ -11,26 +16,46 @@
       }
     </style>
   </head>
-  <body class="bg-slate-50 text-gray-800 flex flex-col items-center p-8">
-    <div class="max-w-4xl w-full">
-      <header class="text-center mb-12">
-        <h1 class="text-5xl font-extrabold text-gray-900 mb-2">Prototype Directory</h1>
-        <p class="text-lg text-gray-600">
-          Explore the latest prototypes built by Research Software Innovation team.
+
+  <body class="bg-white text-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-16">
+      <!-- Header -->
+      <header class="mb-10">
+        <h1 class="text-3xl font-semibold text-slate-900">Prototype Directory</h1>
+        <p class="mt-3 text-slate-600">
+          A collection of experimental prototypes developed by the Research Software Innovation
+          team.
         </p>
       </header>
 
-      <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Search Bar -->
+      <div class="mb-6">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search prototypes..."
+          autofocus
+          class="w-full max-w-md border border-slate-300 rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-slate-400"
+        />
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResults" class="hidden text-sm text-slate-500 mb-8">No prototypes found.</div>
+
+      <!-- Prototype Grid -->
+      <main id="prototypeGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {% for prototype in prototypes %}
-        <a href="{{ prototype.link }}" class="group block rounded-xl overflow-hidden">
-          <div
-            class="bg-white p-6 rounded-xl shadow-md border border-gray-200 transition-transform transform group-hover:-translate-y-1 group-hover:shadow-lg duration-200 flex flex-col justify-between cursor-pointer"
-          >
-            <div>
-              <h2 class="text-2xl font-bold text-indigo-700 mb-2">{{ prototype.name }}</h2>
-              <p class="text-sm text-gray-600 mb-4">{{ prototype.description }}</p>
-            </div>
-            <div class="mt-4 text-sm text-indigo-600 font-medium">View prototype ↗</div>
+        <a
+          href="{{ prototype.link }}"
+          data-search-text="{{ prototype.name }} {{ prototype.description }}"
+          class="prototype-card block rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors duration-150"
+        >
+          <div class="p-5">
+            <h2 class="text-xl font-medium text-black">{{ prototype.name }}</h2>
+            <p class="description mt-2 text-sm text-slate-800 leading-relaxed">
+              {{ prototype.description }}
+            </p>
+            <div class="mt-4 text-sm text-slate-600">View prototype →</div>
           </div>
         </a>
         {% endfor %}
@@ -44,5 +69,44 @@
       </div>
       {% endif %}
     </div>
+
+    <!-- Search Script -->
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const cards = document.querySelectorAll(".prototype-card");
+      const noResults = document.getElementById("noResults");
+
+      // Ensure autofocus
+      window.addEventListener("load", () => {
+        searchInput.focus();
+      });
+
+      searchInput.addEventListener("input", function () {
+        const words = this.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
+
+        // Might want to debounce this if the list grows large, or move
+        // the filtering into data rather than HTML, but for now it's fine
+        cards.forEach((card) => {
+          // match if all words are included inthe data.searchText attribute
+          const searchText = card.dataset.searchText.toLowerCase();
+          const matches = words.filter((word) => searchText.includes(word)).length === words.length;
+
+          if (matches) {
+            card.style.display = "block";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Toggle "No results" message
+        if (visibleCount === 0) {
+          noResults.classList.remove("hidden");
+        } else {
+          noResults.classList.add("hidden");
+        }
+      });
+    </script>
   </body>
 </html>

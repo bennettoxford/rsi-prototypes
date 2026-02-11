@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="3 3 20 20" aria-hidden="true" role="img">
+    <path fill="white" stroke="#002147" stroke-width="1" d="M19.8,18.4L14,10.67V6.5l1.35,-1.69C15.61,4.48 15.38,4 14.96,4H9.04C8.62,4 8.39,4.48 8.65,4.81L10,6.5v4.17L4.2,18.4C3.71,19.06 4.18,20 5,20h14C19.82,20 20.29,19.06 19.8,18.4z"></path>
+  <path fill="orange" stroke="#002147" stroke-width="1" d="M19.8,18.4L15,12L9,12L4.2,18.4C3.71,19.06 4.18,20 5,20h14C19.82,20 20.29,19.06 19.8,18.4z"></path>
+  <line x1="9" y1="12" x2="15" y2="12" stroke="#002147" stroke-width="1"></line>
+  <line x1="7.5" y1="14" x2="11.5" y2="14" stroke="#002147" stroke-width="0.5" stroke-linecap="round"></line>
+  <line x1="6" y1="16" x2="10.5" y2="16" stroke="#002147" stroke-width="0.5" stroke-linecap="round"></line>
+  <line x1="4.5" y1="18" x2="9.5" y2="18" stroke="#002147" stroke-width="0.5" stroke-linecap="round"></line>
+</svg></svg><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
+@media (prefers-color-scheme: dark) { :root { filter: none; } }
+</style></svg>
