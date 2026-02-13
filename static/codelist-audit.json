@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-02-13 10:03:05",
+  "repos": {
+    "opensafely/fake-github-repo": {
+      "good": {
+        "codelists": [
+          {
+            "name": "bmi-measurements",
+            "url": "https://www.opencodelists.org/codelist/opensafely/bmi-measurements/2020-04-15/",
+            "system": "SNOMED"
+          },
+          {
+            "name": "sex",
+            "url": "https://www.opencodelists.org/codelist/opensafely/sex",
+            "system": "CTV3"
+          }
+        ]
+      },
+      "inline_codelists": {
+        "codelists": [
+          {
+            "file": "analysis/dataset_definition.py",
+            "url": "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/validate_output.py#L43"
+          },
+          {
+            "file": "analysis/dataset_definition_main.py",
+            "url": "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/dataset_definition.py"
+          }
+        ]
+      },
+      "newer_version": {
+        "codelists": [
+          {
+            "name": "Asthma diagnosis (v1)",
+            "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/",
+            "newer_version": {
+              "label": "v2.5",
+              "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/"
+            },
+            "system": "SNOMED CT"
+          },
+          {
+            "name": "ethnicity (SNOMED) - 2e641f61",
+            "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
+            "newer_version": {
+              "label": "22911876",
+              "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
+            },
+            "system": "SNOMED CT"
+          },
+          {
+            "name": "opensafely-haematological-cancer-snomed",
+            "url": "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
+            "newer_version": {
+              "label": "2020-04-15",
+              "url": "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
+            },
+            "system": "SNOMED CT"
+          }
+        ]
+      },
+      "no_events": {
+        "codelists": [
+          {
+            "name": "opensafely-cancer-excluding-lung-and-haematological-snomed",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/"
+          }
+        ]
+      },
+      "potentially_missing_codes": {
+        "codelists": [
+          {
+            "name": "primis-covid19-vacc-uptake-diab",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
+          },
+          {
+            "name": "opensafely-lung-cancer-snomed",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
+          }
+        ]
+      }
+    },
+    "opensafely/fake-github-repo-2": {
+      "good": {
+        "codelists": [
+          {
+            "name": "bmi-measurements",
+            "url": "https://www.opencodelists.org/codelist/opensafely/bmi-measurements/2020-04-15/",
+            "system": "SNOMED"
+          },
+          {
+            "name": "sex",
+            "url": "https://www.opencodelists.org/codelist/opensafely/sex",
+            "system": "CTV3"
+          },
+          {
+            "name": "sex",
+            "url": "https://www.opencodelists.org/codelist/opensafely/sex",
+            "system": "CTV3"
+          },
+          {
+            "name": "sex",
+            "url": "https://www.opencodelists.org/codelist/opensafely/sex",
+            "system": "CTV3"
+          },
+          {
+            "name": "sex",
+            "url": "https://www.opencodelists.org/codelist/opensafely/sex",
+            "system": "CTV3"
+          }
+        ]
+      },
+      "newer_version": {
+        "codelists": [
+          {
+            "name": "Asthma diagnosis (v1)",
+            "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/",
+            "newer_version": {
+              "label": "v2.5",
+              "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/"
+            },
+            "system": "SNOMED CT"
+          },
+          {
+            "name": "ethnicity (SNOMED) - 2e641f61",
+            "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
+            "newer_version": {
+              "label": "22911876",
+              "url": "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
+            },
+            "system": "SNOMED CT"
+          },
+          {
+            "name": "opensafely-haematological-cancer-snomed",
+            "url": "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
+            "newer_version": {
+              "label": "2020-04-15",
+              "url": "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
+            },
+            "system": "SNOMED CT"
+          }
+        ]
+      },
+      "no_events": {
+        "codelists": [
+          {
+            "name": "opensafely-cancer-excluding-lung-and-haematological-snomed",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/"
+          }
+        ]
+      },
+      "potentially_missing_codes": {
+        "codelists": [
+          {
+            "name": "primis-covid19-vacc-uptake-diab",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
+          },
+          {
+            "name": "opensafely-lung-cancer-snomed",
+            "system": "SNOMED CT",
+            "url": "https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
+          }
+        ]
+      }
+    }
+  }
+}

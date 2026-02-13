@@ -163,6 +163,13 @@
         min-width: 100px;
       }
 
+      .problem-row td:nth-child(4) {
+        text-align: right;
+        padding: 0.2rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
       .problem-row.error-row td:nth-child(3) {
         background-image: linear-gradient(
           90deg,
@@ -172,6 +179,18 @@
           transparent 100%
         );
         color: var(--error);
+      }
+
+      .problem-row.error-row td:nth-child(4) {
+        color: var(--error);
+      }
+
+      .problem-row.warn-row td:nth-child(4) {
+        color: var(--warn);
+      }
+
+      .problem-row.good-row td:nth-child(4) {
+        color: var(--good);
       }
 
       .problem-row.warn-row td:nth-child(3) {
@@ -219,18 +238,137 @@
         font-size: 0.8rem;
         color: var(--muted);
       }
+
+      .repo-selector {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+      }
+
+      .repo-selector-panel {
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2.5rem;
+        text-align: center;
+      }
+
+      .repo-selector-panel h2 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.75rem;
+        color: var(--text);
+      }
+
+      .repo-selector-panel p {
+        margin-bottom: 2rem;
+        color: #6b7280;
+      }
+
+      .autocomplete-wrapper {
+        position: relative;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .repo-input {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+      }
+
+      .repo-input:focus {
+        outline: none;
+        border-color: #0f172a;
+      }
+
+      .repo-input::placeholder {
+        color: #9ca3af;
+      }
+
+      .dropdown-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 0.5rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 100;
+      }
+
+      .dropdown-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.15s;
+        border-bottom: 1px solid #f3f4f6;
+        text-align: left;
+      }
+
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-item:hover {
+        background-color: #f9fafb;
+      }
+
+      .dropdown-item.active {
+        background-color: #0f172a;
+        color: white;
+      }
+
+      .dropdown-item.no-results {
+        color: #9ca3af;
+        cursor: default;
+        text-align: center;
+      }
+
+      .dropdown-item.no-results:hover {
+        background-color: white;
+      }
+
+      .hidden {
+        display: none;
+      }
     </style>
   </head>
   <body>
     <header>
       <h1>Codelist Quality Report</h1>
       <p>
-        Project: opensafely/fake-github-repo · Generated:
+        <span id="repo-info" class="hidden">Project: <span id="repo-name"></span> · </span
+        >Generated:
         <span id="generated-date">2026-02-10</span>
       </p>
     </header>
 
-    <main>
+    <div class="repo-selector" id="repo-selector">
+      <div class="repo-selector-panel">
+        <h2>Select a Repository</h2>
+        <p>Choose a repository to view its codelist audit report.</p>
+        <div class="autocomplete-wrapper">
+          <input
+            type="text"
+            id="repo-input"
+            class="repo-input"
+            placeholder="Search or select a repository..."
+            autocomplete="off"
+          />
+          <div id="dropdown-list" class="dropdown-list hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="hidden" id="main-content">
       <section>
         <details open>
           <summary>How to interpret this report</summary>
@@ -266,34 +404,14 @@
       <section>
         <div class="panel">
           <h2 class="panel-heading">Codelist summary</h2>
-          <p class="issue">This project uses 49 codelists in total.</p>
-          <table style="width: 100%; max-width: 700px">
-            <tr class="problem-row error-row" style="--bar-width: 2.38%">
-              <td><span class="status-pill">ERROR</span></td>
-              <td>No events</td>
-              <td>1</td>
-            </tr>
-            <tr class="problem-row warn-row" style="--bar-width: 7.14%">
-              <td><span class="status-pill">WARNING</span></td>
-              <td>Newer version available</td>
-              <td>3</td>
-            </tr>
-            <tr class="problem-row warn-row" style="--bar-width: 4.76%">
-              <td><span class="status-pill">WARNING</span></td>
-              <td>Potentially missing codes</td>
-              <td>2</td>
-            </tr>
-            <tr class="problem-row warn-row" style="--bar-width: 2.38%">
-              <td><span class="status-pill">WARNING</span></td>
-              <td>Inline codelists</td>
-              <td>1</td>
-            </tr>
-            <tr class="problem-row good-row" style="--bar-width: 100%">
-              <td><span class="status-pill">GOOD</span></td>
-              <td>No issues found</td>
-              <td>42</td>
-            </tr>
-          </table>
+          <p class="issue">
+            This project uses <span id="codelist-count"></span> codelists in total.
+          </p>
+          <p class="issue hidden" style="font-style: italic" id="count-caveat">
+            Codelists have been counted in multiple categories if they have multiple issues, so the
+            counts in the sections below will sum to more than the total number of codelists.
+          </p>
+          <table style="width: 100%; max-width: 700px"></table>
         </div>
       </section>
 
@@ -304,7 +422,7 @@
               class="status-pill"
               style="background: var(--error); color: white; margin-right: 0.5rem"
               >ERROR</span
-            >No events <span class="number-pill">1</span>
+            >No events <span id="no-events-count" class="number-pill"></span>
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
             Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by the
@@ -333,29 +451,19 @@
                 <th>System</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/"
-                    >opensafely-cancer-excluding-lung-and-haematological-snomed</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </details>
       </section>
 
       <section>
-        <details>
-          <summary id="newer-version">
+        <details id="newer-version">
+          <summary>
             <span
               class="status-pill"
               style="background: var(--warn); color: #333; margin-right: 0.5rem"
               >WARNING</span
-            >Newer version available <span class="number-pill">3</span>
+            >Newer version available <span id="newer-version-count" class="number-pill"></span>
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
             Newer versions of these codelists are available on OpenCodelists. There may be valid
@@ -371,65 +479,20 @@
                 <th>System</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/"
-                    >Asthma diagnosis (v1)</a
-                  >
-                </td>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/"
-                    >v2.5</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
-                    >ethnicity (SNOMED) - 2e641f61</a
-                  >
-                </td>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
-                    >22911876</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
-                    >opensafely-haematological-cancer-snomed</a
-                  >
-                </td>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/"
-                    >2020-04-15</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </details>
       </section>
 
       <section>
-        <details>
-          <summary id="missing-codes">
+        <details id="missing-codes">
+          <summary>
             <span
               class="status-pill"
               style="background: var(--warn); color: #333; margin-right: 0.5rem"
               >WARNING</span
-            >Potentially missing codes <span class="number-pill warn">2</span>
+            >Potentially missing codes
+            <span id="missing-codes-count" class="number-pill warn"></span>
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
             These codelists were created using the OpenCodelists builder tool, which identifies
@@ -449,38 +512,19 @@
                 <th>System</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
-                    >primis-covid19-vacc-uptake-diab</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
-                    >opensafely-lung-cancer-snomed</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </details>
       </section>
 
       <section>
-        <details>
-          <summary id="inline-codelists">
+        <details id="inline-codelists">
+          <summary>
             <span
               class="status-pill"
               style="background: var(--warn); color: #333; margin-right: 0.5rem"
               >WARNING</span
-            >Inline codelists <span class="number-pill warn">1</span>
+            >Inline codelists <span id="inline-codelists-count" class="number-pill warn"></span>
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
             These codelists were created using the OpenCodelists builder tool, which identifies
@@ -497,41 +541,21 @@
             <thead>
               <tr>
                 <th>Codelist</th>
-                <th>System</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/"
-                    >primis-covid19-vacc-uptake-diab</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-              <tr>
-                <td>
-                  <a
-                    href="https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/"
-                    >opensafely-lung-cancer-snomed</a
-                  >
-                </td>
-                <td>SNOMED CT</td>
-              </tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </details>
       </section>
 
       <section>
-        <details>
-          <summary id="good">
+        <details id="good">
+          <summary>
             <span
               class="status-pill"
               style="background: var(--good); color: white; margin-right: 0.5rem"
               >GOOD</span
-            >Good codelists <span class="number-pill">46</span>
+            >Good codelists <span id="good-count" class="number-pill"></span>
           </summary>
           <p class="issue" style="margin-top: 0.75rem">
             These codelists passed all automated checks. Expand only if you need to inspect them
@@ -562,10 +586,339 @@
     <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
 
     <script>
-      // Set the generated date to the current date
-      document.getElementById("generated-date").textContent = new Date()
-        .toISOString()
-        .split("T")[0];
+      // Fetch the audit data
+      async function fetchAuditData() {
+        const response = await fetch("/static/codelist-audit.json");
+        const data = await response.json();
+        return data;
+      }
+
+      function updateCount(id, count) {
+        const countElement = document.getElementById(`${id}-count`);
+        countElement.textContent = count;
+      }
+
+      _codelists = {};
+
+      function updateSection(id, codelists, rowTemplate) {
+        const section = document.getElementById(id);
+
+        if (codelists.length === 0) {
+          section.classList.add("hidden");
+          return;
+        } else {
+          section.classList.remove("hidden");
+        }
+
+        updateCount(id, codelists.length);
+
+        const tbody = section.querySelector(`table tbody`);
+        tbody.innerHTML = "";
+
+        codelists.forEach((codelist) => {
+          _codelists[codelist.url] = true;
+          const row = document.createElement("tr");
+          row.innerHTML = rowTemplate(codelist);
+          tbody.appendChild(row);
+        });
+      }
+
+      function showGood(codelists) {
+        updateSection(
+          "good",
+          codelists,
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td>${codelist.system}</td>
+        `,
+        );
+      }
+
+      function showNoEvents(codelists) {
+        updateSection(
+          "no-events",
+          codelists,
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td>${codelist.system}</td>
+        `,
+        );
+      }
+
+      function showNewerVersion(codelists) {
+        updateSection(
+          "newer-version",
+          codelists,
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
+          <td>${codelist.system}</td>
+        `,
+        );
+      }
+
+      function showPotentiallyMissing(codelists) {
+        updateSection(
+          "missing-codes",
+          codelists,
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td>${codelist.system}</td>
+        `,
+        );
+      }
+
+      function showInlineCodelists(codelists) {
+        updateSection(
+          "inline-codelists",
+          codelists,
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file}</a></td>
+        `,
+        );
+      }
+
+      function updateSummary(repoData) {
+        const total = Object.keys(_codelists).length;
+        document.getElementById("codelist-count").textContent = total;
+
+        const summaryTable = document.querySelector("main section:nth-child(2) table");
+        summaryTable.innerHTML = "";
+
+        // Build summary rows with counts
+        const summaryRows = [
+          {
+            status: "error",
+            label: "No events",
+            count: repoData.no_events?.codelists?.length || 0,
+            statusLabel: "ERROR",
+          },
+          {
+            status: "warning",
+            label: "Newer version available",
+            count: repoData.newer_version?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Potentially missing codes",
+            count: repoData.potentially_missing_codes?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Inline codelists",
+            count: repoData.inline_codelists?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "good",
+            label: "No issues found",
+            count: repoData.good?.codelists?.length || 0,
+            statusLabel: "GOOD",
+          },
+        ];
+
+        const maxCount = Math.max(...summaryRows.map((row) => row.count), 1); // Avoid division by zero
+        const totalCount = summaryRows.reduce((sum, row) => sum + row.count, 0);
+        summaryRows.forEach((row) => {
+          if (row.count === 0) {
+            return; // Skip rows with zero count
+          }
+          const barWidth = (row.count / maxCount) * 100;
+          const rowClass =
+            row.status === "error"
+              ? "error-row"
+              : row.status === "warning"
+                ? "warn-row"
+                : "good-row";
+
+          const tr = document.createElement("tr");
+          tr.className = `problem-row ${rowClass}`;
+          tr.style.setProperty("--bar-width", `${barWidth.toFixed(2)}%`);
+
+          tr.innerHTML = `
+            <td><span class="status-pill">${row.statusLabel}</span></td>
+            <td>${row.label}</td>
+            <td></td>
+            <td>${row.count}</td>
+          `;
+
+          summaryTable.appendChild(tr);
+        });
+        if (totalCount > Object.keys(_codelists).length) {
+          document.getElementById("count-caveat").classList.remove("hidden");
+        } else {
+          document.getElementById("count-caveat").classList.add("hidden");
+        }
+      }
+
+      let auditData = null;
+      let repoNames = [];
+      let selectedIndex = -1;
+
+      function updateURL(repoName) {
+        const url = new URL(window.location);
+        url.searchParams.set("repo", repoName);
+        window.history.pushState({}, "", url);
+      }
+
+      function displayRepo(repoName, updateHistory = true) {
+        if (!auditData || !auditData.repos[repoName]) {
+          return;
+        }
+
+        const repoData = auditData.repos[repoName];
+
+        // Update URL
+        if (updateHistory) {
+          updateURL(repoName);
+        }
+
+        // Update header
+        document.getElementById("repo-name").textContent = repoName;
+        document.getElementById("repo-info").classList.remove("hidden");
+        document.getElementById("generated-date").textContent = auditData.generated_at;
+
+        // Show main content, hide selector
+        document.getElementById("main-content").classList.remove("hidden");
+        document.getElementById("repo-selector").classList.add("hidden");
+
+        // Reset codelist tracker
+        _codelists = {};
+
+        // Populate sections
+        showGood(repoData.good?.codelists || []);
+        showNoEvents(repoData.no_events?.codelists || []);
+        showNewerVersion(repoData.newer_version?.codelists || []);
+        showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
+        showInlineCodelists(repoData.inline_codelists?.codelists || []);
+
+        updateSummary(repoData);
+      }
+
+      function filterRepos(query) {
+        return repoNames.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
+      }
+
+      function renderDropdown(filteredRepos) {
+        const dropdown = document.getElementById("dropdown-list");
+        dropdown.innerHTML = "";
+        selectedIndex = -1;
+
+        if (filteredRepos.length === 0) {
+          const item = document.createElement("div");
+          item.className = "dropdown-item no-results";
+          item.textContent = "No repositories found";
+          dropdown.appendChild(item);
+        } else {
+          filteredRepos.forEach((repo, index) => {
+            const item = document.createElement("div");
+            item.className = "dropdown-item";
+            item.textContent = repo;
+            item.dataset.index = index;
+            item.addEventListener("click", () => {
+              displayRepo(repo);
+            });
+            dropdown.appendChild(item);
+          });
+        }
+
+        dropdown.classList.remove("hidden");
+      }
+
+      function hideDropdown() {
+        document.getElementById("dropdown-list").classList.add("hidden");
+      }
+
+      function setupAutocomplete() {
+        const input = document.getElementById("repo-input");
+        const dropdown = document.getElementById("dropdown-list");
+
+        input.addEventListener("input", (e) => {
+          const query = e.target.value;
+          const filtered = filterRepos(query);
+          renderDropdown(filtered);
+        });
+
+        input.addEventListener("focus", () => {
+          const query = input.value;
+          const filtered = filterRepos(query);
+          renderDropdown(filtered);
+        });
+
+        input.addEventListener("keydown", (e) => {
+          const items = dropdown.querySelectorAll(".dropdown-item:not(.no-results)");
+
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            updateSelection(items);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            updateSelection(items);
+          } else if (e.key === "Enter" && selectedIndex >= 0) {
+            e.preventDefault();
+            const selectedRepo = items[selectedIndex].textContent;
+            displayRepo(selectedRepo);
+          } else if (e.key === "Escape") {
+            hideDropdown();
+          }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+          if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+            hideDropdown();
+          }
+        });
+      }
+
+      function updateSelection(items) {
+        items.forEach((item, index) => {
+          if (index === selectedIndex) {
+            item.classList.add("active");
+            item.scrollIntoView({ block: "nearest" });
+          } else {
+            item.classList.remove("active");
+          }
+        });
+      }
+
+      fetchAuditData().then((data) => {
+        auditData = data;
+        repoNames = Object.keys(data.repos).sort();
+
+        setupAutocomplete();
+
+        // Check URL for repo parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const repoParam = urlParams.get("repo");
+
+        if (repoParam && data.repos[repoParam]) {
+          // Load repo from URL parameter
+          displayRepo(repoParam, false);
+        } else if (repoNames.length === 1) {
+          // Auto-select if only one repo
+          displayRepo(repoNames[0]);
+        }
+
+        // Handle browser back/forward buttons
+        window.addEventListener("popstate", () => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const repoParam = urlParams.get("repo");
+
+          if (repoParam && data.repos[repoParam]) {
+            displayRepo(repoParam, false);
+          } else {
+            // Show repo selector
+            document.getElementById("main-content").classList.add("hidden");
+            document.getElementById("repo-selector").classList.remove("hidden");
+            document.getElementById("repo-info").classList.add("hidden");
+          }
+        });
+      });
     </script>
   </body>
 </html>
