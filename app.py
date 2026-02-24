@@ -8,6 +8,14 @@ from shared.api import api_bp as shared_api_bp
 
 app = Flask(__name__)
 
+PLAUSIBLE_SNIPPET = """
+<script async src="https://plausible.io/js/pa-E7fJ5xwewV4AHjSZiZVgJ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+"""
+
 # Register API blueprint under /api (shared)
 app.register_blueprint(shared_api_bp, url_prefix="/api")
 
@@ -81,6 +89,25 @@ def register_prototypes():
 
 # Register all prototypes on application startup
 register_prototypes()
+
+
+@app.after_request
+def inject_plausible_script(response):
+    if os.environ.get("FLASK_ENV") != "production":
+        return response
+
+    if response.mimetype != "text/html" or response.is_streamed:
+        return response
+
+    html = response.get_data(as_text=True)
+    if "pa-E7fJ5xwewV4AHjSZiZVgJ.js" in html:
+        return response
+
+    if "</head>" in html:
+        html = html.replace("</head>", f"{PLAUSIBLE_SNIPPET}\n</head>", 1)
+        response.set_data(html)
+
+    return response
 
 
 @app.route("/")
