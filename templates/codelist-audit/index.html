@@ -8,6 +8,7 @@
       :root {
         --good: #2e7d32;
         --warn: #f9a825;
+        --info: #787878;
         --error: #c62828;
         --bg: #f7f9fb;
         --card: #ffffff;
@@ -75,6 +76,9 @@
       }
       .warn {
         color: var(--warn);
+      }
+      .info {
+        color: var(--info);
       }
       .error {
         color: var(--error);
@@ -155,6 +159,11 @@
         color: #333;
       }
 
+      .problem-row.info-row .status-pill {
+        background: var(--info);
+        color: white;
+      }
+
       .problem-row.good-row .status-pill {
         background: var(--good);
         color: white;
@@ -203,6 +212,10 @@
         color: var(--warn);
       }
 
+      .problem-row.info-row td:nth-child(4) {
+        color: var(--info);
+      }
+
       .problem-row.good-row td:nth-child(4) {
         color: var(--good);
       }
@@ -216,6 +229,17 @@
           transparent 100%
         );
         color: var(--warn);
+      }
+
+      .problem-row.info-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--info) 0%,
+          var(--info) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--info);
       }
 
       .problem-row.good-row td:nth-child(3) {
@@ -412,6 +436,10 @@
             codelist would be appropriate for your study.
           </p>
           <p class="issue">
+            <span style="color: #555; font-weight: 700">INFOs</span> highlight things you might be
+            interested to know, but that aren't necessarily problems that require action.
+          </p>
+          <p class="issue">
             Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
             passed all the automated checks. This does not guarantee that they are correct, only
             that the codelist does not have any of the specific issues that we check for. You should
@@ -565,6 +593,32 @@
               <tr>
                 <th>Codes</th>
                 <th>File location</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="unused-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--info); color: white; margin-right: 0.5rem"
+              >INFO</span
+            >Unused codelists
+            <span id="unused-codelists-count" class="number-pill info"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists are defined in your codelists.json file but do not appear in any ehrQL
+            variables. They have not been assessed for problems.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -797,6 +851,17 @@
         );
       }
 
+      function showUnusedCodelists(codelists) {
+        updateSection(
+          "unused-codelists",
+          codelists.sort((a, b) => a.name.localeCompare(b.name)),
+          (codelist) => `
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td>${codelist.system}</td>
+        `,
+        );
+      }
+
       function updateSummary(repoData) {
         const total = Object.keys(_codelists).length;
         document.getElementById("codelist-count").textContent = total;
@@ -831,6 +896,12 @@
             statusLabel: "WARNING",
           },
           {
+            status: "info",
+            label: "Unused codelists",
+            count: repoData.unused_codelists?.codelists?.length || 0,
+            statusLabel: "INFO",
+          },
+          {
             status: "good",
             label: "No issues found",
             count: repoData.good?.codelists?.length || 0,
@@ -850,7 +921,9 @@
               ? "error-row"
               : row.status === "warning"
                 ? "warn-row"
-                : "good-row";
+                : row.status === "info"
+                  ? "info-row"
+                  : "good-row";
 
           const tr = document.createElement("tr");
           tr.className = `problem-row ${rowClass}`;
@@ -912,6 +985,7 @@
         showNewerVersion(repoData.newer_version?.codelists || []);
         showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
         showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
+        showUnusedCodelists(repoData.unused_codelists?.codelists || []);
 
         updateSummary(repoData);
       }
