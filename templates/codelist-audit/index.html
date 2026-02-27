@@ -50,6 +50,20 @@
         font-size: 0.95rem;
       }
 
+      .snapshot-disclaimer-wrap {
+        width: 100%;
+        background: #fff59d;
+      }
+
+      .snapshot-disclaimer {
+        max-width: var(--width);
+        margin: 0 auto;
+        padding: 0.4rem 1rem;
+        color: #4a2a00;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
       main {
         max-width: var(--width);
         margin: 2rem auto;
@@ -351,19 +365,28 @@
       </p>
     </header>
 
+    <div class="snapshot-disclaimer-wrap">
+      <div class="snapshot-disclaimer">
+        Codelists degrade over time so this report should NOT be used to judge older projects that
+        may have been correct when they were last run.
+      </div>
+    </div>
+
     <div class="repo-selector" id="repo-selector">
       <div class="repo-selector-panel">
         <h2>Select a Repository</h2>
         <p>Choose a repository to view its codelist audit report.</p>
         <div class="autocomplete-wrapper">
+          <!-- autofocus this field -->
           <input
             type="text"
             id="repo-input"
+            autofocus
             class="repo-input"
-            placeholder="Search or select a repository..."
+            placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
             autocomplete="off"
           />
-          <div id="dropdown-list" class="dropdown-list hidden"></div>
+          <div id="dropdown-list" class="dropdown-list"></div>
         </div>
       </div>
     </div>
@@ -405,7 +428,7 @@
         <div class="panel">
           <h2 class="panel-heading">Codelist summary</h2>
           <p class="issue">
-            This project uses <span id="codelist-count"></span> codelists in total.
+            This project contains <span id="codelist-count"></span> codelists in total.
           </p>
           <p class="issue hidden" style="font-style: italic" id="count-caveat">
             Codelists have been counted in multiple categories if they have multiple issues, so the
@@ -476,6 +499,7 @@
               <tr>
                 <th>Codelist</th>
                 <th>Newer version</th>
+                <th>Diff link</th>
                 <th>System</th>
               </tr>
             </thead>
@@ -518,29 +542,29 @@
       </section>
 
       <section>
-        <details id="inline-codelists">
+        <details id="hardcoded-codelists">
           <summary>
             <span
               class="status-pill"
               style="background: var(--warn); color: #333; margin-right: 0.5rem"
               >WARNING</span
-            >Inline codelists <span id="inline-codelists-count" class="number-pill warn"></span>
+            >Hardcoded codelists
+            <span id="hardcoded-codelists-count" class="number-pill warn"></span>
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
-            These codelists were created using the OpenCodelists builder tool, which identifies
-            codes based on keyword searches and hierarchical relationships. All codes returned must
-            be included or excluded - they cannot remain unresolved. When these codelists were
-            created, this was the case, but if you rerun the searches against the most recent
-            version of the coding system then there will be unresolved codes.
+            These codelists are defined directly in the study code rather than being imported from
+            OpenCodelists. This makes them harder to review and update, and we can't automatically
+            check them for issues.
           </p>
           <p class="issue">
-            You should consider reviewing recent additions to the coding system and decide whether
-            any should be incorporated into the codelist.
+            You should consider moving them to OpenCodelists and importing them into the study code
+            instead.
           </p>
           <table>
             <thead>
               <tr>
-                <th>Codelist</th>
+                <th>Codes</th>
+                <th>File location</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -558,8 +582,8 @@
             >Good codelists <span id="good-count" class="number-pill"></span>
           </summary>
           <p class="issue" style="margin-top: 0.75rem">
-            These codelists passed all automated checks. Expand only if you need to inspect them
-            individually.
+            These codelists passed all automated checks. It does not mean they are ok, merely that
+            they don't have any of the specific issues that we check for.
           </p>
           <table>
             <thead>
@@ -590,6 +614,93 @@
       async function fetchAuditData() {
         const response = await fetch("/static/codelist-audit.json");
         const data = await response.json();
+
+        data.repos["opensafely/fake-github-repo"] = {
+          good: {
+            codelists: [
+              {
+                name: "bmi-measurements",
+                url: "https://www.opencodelists.org/codelist/opensafely/bmi-measurements/2020-04-15/",
+                system: "SNOMED",
+              },
+              {
+                name: "sex",
+                url: "https://www.opencodelists.org/codelist/opensafely/sex",
+                system: "CTV3",
+              },
+            ],
+          },
+          inline_codelists: {
+            codelists: [
+              {
+                file: "analysis/dataset_definition.py",
+                url: "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/validate_output.py#L43",
+                codes: ["119305800010"],
+                line: 56,
+              },
+              {
+                file: "analysis/dataset_definition.py",
+                codes: ["U709", "U710"],
+                line: 21,
+                url: "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/dataset_definition.py",
+              },
+            ],
+          },
+          newer_version: {
+            codelists: [
+              {
+                name: "Asthma diagnosis (v1)",
+                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/",
+                newer_version: {
+                  label: "v2.5",
+                  url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/",
+                },
+                system: "SNOMED CT",
+              },
+              {
+                name: "ethnicity (SNOMED) - 2e641f61",
+                url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
+                newer_version: {
+                  label: "22911876",
+                  url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
+                },
+                system: "SNOMED CT",
+              },
+              {
+                name: "opensafely-haematological-cancer-snomed",
+                url: "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
+                newer_version: {
+                  label: "2020-04-15",
+                  url: "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
+                },
+                system: "SNOMED CT",
+              },
+            ],
+          },
+          no_events: {
+            codelists: [
+              {
+                name: "opensafely-cancer-excluding-lung-and-haematological-snomed",
+                system: "SNOMED CT",
+                url: "https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/",
+              },
+            ],
+          },
+          potentially_missing_codes: {
+            codelists: [
+              {
+                name: "primis-covid19-vacc-uptake-diab",
+                system: "SNOMED CT",
+                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/",
+              },
+              {
+                name: "opensafely-lung-cancer-snomed",
+                system: "SNOMED CT",
+                url: "https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/",
+              },
+            ],
+          },
+        };
         return data;
       }
 
@@ -645,6 +756,11 @@
         );
       }
 
+      function diffUrl(codelist, latestCodelist) {
+        const latestCodelistTag = latestCodelist.url.trim().split("/").filter(Boolean).slice(-1)[0];
+        return `${codelist.url}diff/${latestCodelistTag}/`;
+      }
+
       function showNewerVersion(codelists) {
         updateSection(
           "newer-version",
@@ -652,6 +768,8 @@
           (codelist) => `
           <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
           <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
+
+          <td><a href="${diffUrl(codelist, codelist.newer_version)}" target="_blank" rel="noopener noreferrer">View changes</a></td>
           <td>${codelist.system}</td>
         `,
         );
@@ -668,12 +786,13 @@
         );
       }
 
-      function showInlineCodelists(codelists) {
+      function showHardcodedCodelists(codelists) {
         updateSection(
-          "inline-codelists",
-          codelists,
+          "hardcoded-codelists",
+          codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file}</a></td>
+          <td>${codelist.codes.join(", ")}</td>
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file} - line ${codelist.line}</a></td>
         `,
         );
       }
@@ -707,7 +826,7 @@
           },
           {
             status: "warning",
-            label: "Inline codelists",
+            label: "Hardcoded codelists",
             count: repoData.inline_codelists?.codelists?.length || 0,
             statusLabel: "WARNING",
           },
@@ -792,7 +911,7 @@
         showNoEvents(repoData.no_events?.codelists || []);
         showNewerVersion(repoData.newer_version?.codelists || []);
         showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
-        showInlineCodelists(repoData.inline_codelists?.codelists || []);
+        showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
 
         updateSummary(repoData);
       }
@@ -847,6 +966,8 @@
           renderDropdown(filtered);
         });
 
+        renderDropdown(repoNames);
+
         input.addEventListener("keydown", (e) => {
           const items = dropdown.querySelectorAll(".dropdown-item:not(.no-results)");
 
@@ -863,7 +984,7 @@
             const selectedRepo = items[selectedIndex].textContent;
             displayRepo(selectedRepo);
           } else if (e.key === "Escape") {
-            hideDropdown();
+            // hideDropdown();
           }
         });
 
