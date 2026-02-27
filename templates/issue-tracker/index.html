@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ title }}</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #f9fafb;
+        min-height: 100vh;
+        color: #111827;
+      }
+      .container {
+        max-width: 56rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+      #cache-info {
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin-bottom: 0.75rem;
+      }
+      .intro-text {
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #374151;
+        margin-bottom: 0.8rem;
+      }
+      .intro-text a {
+        color: #4f46e5;
+        text-decoration: none;
+      }
+      .intro-text a:hover {
+        text-decoration: underline;
+      }
+      #search {
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.375rem;
+        outline: none;
+      }
+      #search:focus {
+        box-shadow: 0 0 0 2px #6366f1;
+        border-color: #6366f1;
+      }
+      .issue-list > * + * {
+        margin-top: 0.5rem;
+      }
+      .issue-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 0.75rem;
+        background: #fff;
+        border-radius: 0.375rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+      .issue-card .left {
+        flex: 1;
+      }
+      .issue-card .title {
+        font-weight: 500;
+        color: #4f46e5;
+        text-decoration: none;
+      }
+      .issue-card .title:hover {
+        text-decoration: underline;
+      }
+      .issue-card .meta {
+        font-size: 0.75rem;
+        color: #656d76;
+        margin-top: 0.25rem;
+      }
+      .issue-card .meta a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .issue-card .meta a:hover {
+        color: #4f46e5;
+        text-decoration: underline;
+      }
+      .issue-card .right {
+        margin-left: 1rem;
+        text-align: right;
+      }
+      .issue-card .thumbs {
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+      .issue-card .toggle-zone {
+        cursor: pointer;
+      }
+      .issue-card .toggle-zone:hover .toggle-body {
+        text-decoration: underline;
+      }
+      .issue-card .body-preview {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+        color: #374151;
+        line-height: 1.5;
+        max-height: 4.5em;
+        overflow: hidden;
+        position: relative;
+      }
+      .issue-card .body-preview.collapsed::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1.5em;
+        background: linear-gradient(transparent, #fff);
+      }
+      .issue-card .body-preview.expanded {
+        max-height: none;
+      }
+      .issue-card .body-preview.expanded::after {
+        display: none;
+      }
+      .issue-card .body-preview img {
+        max-width: 100%;
+        height: auto;
+      }
+      .issue-card .body-preview a:hover {
+        color: #4f46e5;
+      }
+      .issue-card .body-preview h1 {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        margin: 0.5em 0 0.25em;
+      }
+      .issue-card .body-preview h2 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin: 0.5em 0 0.25em;
+      }
+      .issue-card .body-preview h3 {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin: 0.5em 0 0.25em;
+      }
+      .issue-card .body-preview h4,
+      .issue-card .body-preview h5,
+      .issue-card .body-preview h6 {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin: 0.5em 0 0.25em;
+      }
+      .issue-card .toggle-body {
+        display: none;
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
+        color: #4f46e5;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Bennett Institute Ticket Prioritizer</h1>
+      <p id="cache-info"></p>
+      <p class="intro-text">
+        A list of all open tickets in the Bennett Institute's GitHub repositories that have been
+        labelled as "TODO", ordered by number of 👍 reactions. It is designed to help us prioritise
+        work and identify issues that need attention.
+      </p>
+      <p class="intro-text">
+        We currently track issues in the following repositories: {% for repo in repos %}<a
+          href="https://github.com/{{ repo.owner }}/{{ repo.name }}/issues"
+          >{{ repo.name }}</a
+        >{% if not loop.last %}, {% endif %}{% endfor %}. If you think a repository is missing,
+        please let us know (TODO how best to contact us?).
+      </p>
+      <p class="intro-text">
+        To make a ticket appear in this list, add the "TODO" label to an open issue in one of the
+        tracked repositories. To move a ticket up the list, encourage people to react to it with a
+        👍 reaction. The list is
+      </p>
+
+      {% if issues %}
+      <input id="search" type="text" placeholder="Filter issues…" />
+      <div class="issue-list">
+        {% for issue in issues %}
+        <div
+          data-issue="{{ (issue.title ~ ' ' ~ issue.repo ~ ' ' ~ issue.number ~ ' ' ~ issue.body)|lower }}"
+          class="issue-card"
+        >
+          <div class="left">
+            <a class="title" href="{{ issue.url }}" target="_blank"> {{ issue.title }} </a>
+            <div class="meta">
+              {{ issue.repo }} #{{ issue.number }} &middot;
+              <a href="{{ issue.authorURL }}" target="_blank">{{ issue.author }}</a>
+              opened {{ issue.createdAt[:10] }}
+            </div>
+            {% if issue.bodyHTML %}
+            <div class="toggle-zone">
+              <div class="body-preview collapsed">{{ issue.bodyHTML|safe }}</div>
+              <span class="toggle-body">Show more</span>
+            </div>
+            {% else %}
+            <div style="color: #656d76; font-size: 0.8rem; font-style: italic; margin-top: 0.5rem">
+              No description provided
+            </div>
+            {% endif %}
+          </div>
+          <div class="right">
+            <div class="thumbs">👍 {{ issue.thumbs }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>No issues found</p>
+      {% endif %}
+    </div>
+
+    <script>
+      // Cache countdown
+      (function () {
+        const fetchedAt = {{ datetimestamp }};
+        const cacheTtl = 60; // seconds
+        const el = document.getElementById("cache-info");
+        function pad(n) { return String(n).padStart(2, "0"); }
+        let lastDisplayed = -1;
+        function update() {
+          const now = Date.now() / 1000;
+          const age = now - fetchedAt;
+          const remaining = Math.max(0, Math.ceil(cacheTtl - age));
+          if (remaining !== lastDisplayed) {
+            lastDisplayed = remaining;
+            const d = new Date(fetchedAt * 1000);
+            const time = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+            if (remaining > 0) {
+              el.textContent = "Last updated at " + time + " \u2013 next update in " + remaining + "s";
+            } else {
+              el.textContent = "Last updated at " + time + " \u2013 refresh to update";
+            }
+          }
+          if (lastDisplayed > 0) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      })();
+
+      // Force links inside issue bodies to open in a new tab
+      document.querySelectorAll(".body-preview a").forEach((link) => {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+
+      // Expand / collapse body previews
+      document.querySelectorAll(".toggle-zone").forEach((zone) => {
+        const preview = zone.querySelector(".body-preview");
+        const label = zone.querySelector(".toggle-body");
+        if (preview.scrollHeight > preview.clientHeight) {
+          label.style.display = "inline";
+        }
+        zone.addEventListener("click", (e) => {
+          // Don't intercept real links inside the body HTML
+          if (e.target.closest("a")) return;
+          if (label.style.display === "none") return;
+          const expanded = preview.classList.toggle("expanded");
+          preview.classList.toggle("collapsed", !expanded);
+          label.textContent = expanded ? "Show less" : "Show more";
+        });
+      });
+
+      const searchInput = document.getElementById("search");
+      if (searchInput) {
+        const cards = document.querySelectorAll("[data-issue]");
+        searchInput.addEventListener("input", () => {
+          const terms = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+          cards.forEach((card) => {
+            const text = card.dataset.issue;
+            const visible = terms.every((t) => text.includes(t));
+            card.style.display = visible ? "" : "none";
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
