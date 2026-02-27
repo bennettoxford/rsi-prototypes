@@ -404,6 +404,15 @@
         padding: 0.15rem 0.45rem;
         border-radius: 4px;
       }
+
+      @media (max-width: 600px) {
+        .problem-row td:nth-child(1) {
+          width: 80px;
+        }
+        .problem-row td:nth-child(3) {
+          min-width: 60px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -417,7 +426,7 @@
     </header>
 
     <div class="snapshot-disclaimer-wrap">
-      <div class="snapshot-disclaimer">
+      <div class="snapshot-disclaimer hidden">
         Codelists degrade over time so this report should NOT be used to judge older projects that
         may have been correct when they were last run.
       </div>
@@ -591,6 +600,8 @@
               <tr>
                 <th>Codelist</th>
                 <th>System</th>
+                <th>Version built with</th>
+                <th>Latest version</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -883,6 +894,8 @@
           (codelist) => `
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
                 <td>${codelist.system}</td>
+                <td>${codelist.system_release}</td>
+                <td>${auditData["latest_releases"][codelist.system]}</td>
               `,
         );
       }
@@ -1022,6 +1035,7 @@
 
         // Show main content, hide selector
         document.getElementById("main-content").classList.remove("hidden");
+        document.querySelector(".snapshot-disclaimer").classList.remove("hidden");
         document.getElementById("repo-selector").classList.add("hidden");
 
         // Reset codelist tracker
@@ -1157,6 +1171,7 @@
           } else {
             // Show repo selector
             document.getElementById("main-content").classList.add("hidden");
+            document.querySelector(".snapshot-disclaimer").classList.add("hidden");
             document.getElementById("repo-selector").classList.remove("hidden");
             document.getElementById("repo-info").classList.add("hidden");
           }
