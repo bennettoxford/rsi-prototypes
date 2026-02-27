@@ -377,6 +377,33 @@
       .hidden {
         display: none;
       }
+
+      .var-group + .var-group {
+        margin-top: 0.5rem;
+      }
+      .var-group-file a {
+        color: #4f46e5;
+        text-decoration: none;
+      }
+      .var-group-file a:hover {
+        text-decoration: underline;
+      }
+      .var-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.25rem;
+        margin-left: 0.4rem;
+      }
+      .var-tag {
+        display: inline-block;
+        background: #f0f0f5;
+        color: #374151;
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+      }
     </style>
   </head>
   <body>
@@ -500,6 +527,7 @@
               <tr>
                 <th>Codelist</th>
                 <th>System</th>
+                <th>Variables using this codelist</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -594,6 +622,7 @@
               <tr>
                 <th>Codes</th>
                 <th>File location</th>
+                <th>Variables using this codelist</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -794,10 +823,22 @@
           "good",
           codelists,
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
-          <td>${codelist.system}</td>
-        `,
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+                <td>${codelist.system}</td>
+              `,
         );
+      }
+
+      function variableList(variables) {
+        return Object.entries(variables)
+          .map(
+            ([fileName, varData]) =>
+              `<div class="var-group">
+                       <div class="var-group-file"><a href="${varData.github_url}" target="_blank" rel="noopener noreferrer">${fileName}</a></div>
+                       <div class="var-list">${varData.variables.map((v) => `<span class="var-tag">${v}</span>`).join("")}</div>
+                     </div>`,
+          )
+          .join("");
       }
 
       function showNoEvents(codelists) {
@@ -805,9 +846,10 @@
           "no-events",
           codelists,
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
-          <td>${codelist.system}</td>
-        `,
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+                <td>${codelist.system}</td>
+                <td>${variableList(codelist.variables)}</td>
+              `,
         );
       }
 
@@ -825,13 +867,12 @@
           "newer-version",
           codelists,
           (codelist) => `
-          <td>${codelist.name}</td>
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelistTagFromUrl(codelist.url)}</a></td>
-          <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
-
-          <td><a href="${diffUrl(codelist, codelist.newer_version)}" target="_blank" rel="noopener noreferrer">View changes</a></td>
-          <td>${codelist.system}</td>
-        `,
+                <td>${codelist.name}</td>
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelistTagFromUrl(codelist.url)}</a></td>
+                <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
+                <td><a href="${diffUrl(codelist, codelist.newer_version)}" target="_blank" rel="noopener noreferrer">View changes</a></td>
+                <td>${codelist.system}</td>
+              `,
         );
       }
 
@@ -840,9 +881,9 @@
           "missing-codes",
           codelists,
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
-          <td>${codelist.system}</td>
-        `,
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+                <td>${codelist.system}</td>
+              `,
         );
       }
 
@@ -851,9 +892,10 @@
           "hardcoded-codelists",
           codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
           (codelist) => `
-          <td>${codelist.codes.join(", ")}</td>
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file} - line ${codelist.line}</a></td>
-        `,
+                <td>${codelist.codes.join(", ")}</td>
+                <td style="text-wrap:nowrap"><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file} - line ${codelist.line}</a></td>
+                <td>${variableList(codelist.variables)}</td>
+              `,
         );
       }
 
@@ -862,9 +904,9 @@
           "unused-codelists",
           codelists.sort((a, b) => a.name.localeCompare(b.name)),
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
-          <td>${codelist.system}</td>
-        `,
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+                <td>${codelist.system}</td>
+              `,
         );
       }
 
@@ -936,11 +978,11 @@
           tr.style.setProperty("--bar-width", `${barWidth.toFixed(2)}%`);
 
           tr.innerHTML = `
-            <td><span class="status-pill">${row.statusLabel}</span></td>
-            <td>${row.label}</td>
-            <td></td>
-            <td>${row.count}</td>
-          `;
+                  <td><span class="status-pill">${row.statusLabel}</span></td>
+                  <td>${row.label}</td>
+                  <td></td>
+                  <td>${row.count}</td>
+                `;
 
           summaryTable.appendChild(tr);
         });
