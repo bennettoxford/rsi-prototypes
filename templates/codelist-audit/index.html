@@ -526,6 +526,7 @@
             <thead>
               <tr>
                 <th>Codelist</th>
+                <th>Currently used version</th>
                 <th>Newer version</th>
                 <th>Diff link</th>
                 <th>System</th>
@@ -810,8 +811,12 @@
         );
       }
 
+      function codelistTagFromUrl(url) {
+        return url.trim().split("/").filter(Boolean).slice(-1)[0];
+      }
+
       function diffUrl(codelist, latestCodelist) {
-        const latestCodelistTag = latestCodelist.url.trim().split("/").filter(Boolean).slice(-1)[0];
+        const latestCodelistTag = codelistTagFromUrl(latestCodelist.url);
         return `${codelist.url}diff/${latestCodelistTag}/`;
       }
 
@@ -820,7 +825,8 @@
           "newer-version",
           codelists,
           (codelist) => `
-          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+          <td>${codelist.name}</td>
+          <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelistTagFromUrl(codelist.url)}</a></td>
           <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
 
           <td><a href="${diffUrl(codelist, codelist.newer_version)}" target="_blank" rel="noopener noreferrer">View changes</a></td>
