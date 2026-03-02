@@ -459,7 +459,7 @@
       <details open>
         <summary>How to interpret this report</summary>
         <p class="issue">
-          This report summarises automated checks applied to the codelists used in this study. The
+          This report summarises <a href="#how-it-works">automated checks</a> applied to the codelists used in this study. The
           checks are intended to highlight potential issues that may require review, but they do
           not assess clinical appropriateness or study validity.
         </p>
@@ -480,7 +480,7 @@
         </p>
         <p class="issue">
           Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
-          passed all the automated checks. This does not guarantee that they are correct, only
+          passed all the <a href="#how-it-works">automated checks</a>. This does not guarantee that they are correct, only
           that the codelist does not have any of the specific issues that we check for. You should
           still review all codelists to ensure they are appropriate for your study.
         </p>
@@ -663,7 +663,7 @@
           codelists <span id="good-count" class="number-pill"></span>
         </summary>
         <p class="issue" style="margin-top: 0.75rem">
-          These codelists passed all automated checks. It does not mean they are ok, merely that
+          These codelists passed all <a href="#how-it-works">automated checks</a>. It does not mean they are ok, merely that
           they don't have any of the specific issues that we check for.
         </p>
         <table>
@@ -684,6 +684,21 @@
             </tr>
           </tbody>
         </table>
+      </details>
+    </section>
+
+    <section>
+      <details>
+        <summary>
+          How it works
+        </summary>
+        <p class="issue" id="how-it-works">The OpenSAFELY Codelist Audit Tool comprises several stages which pull in data about your study and its codelists. It is currently run as a batch process - the date of the last run is shown at the top of this report.</p>
+        <p class="issue">The first pulls in all the code for your study from its GitHub repository, finds which codelists are included in your study's codelist.txt file then interprets the ehrQL to find out if and where they are used in variables.</p>
+        <p class="issue">Next it looks for clinical events coded with the codes contained in your study's codelists in the Open Data made available by NHS England - this is used to ascertain if you have any codelists that don't appear to find any clinical events.</p>
+        <p class="issue">Next, it pulls metadata from OpenCodelists about the codelists in your study - what versions of the codelist are available besides the one referenced in your study, what release of the underlying coding system was used to create it, with which releases of the coding system it is compatible.</p>
+        <p class="issue">If the tool finds that there are newer versions of the same codelist referenced in your study published on OpenCodelists, this is included in the "Newer version available" section of this report. Newer versions that are "Draft" or "Under Review" are not included here.</p>
+        <p class="issue">OpenCodelists calculates what versions of codelists are compatible with which releases of coding systems. It does this firstly by looking to see if a new release of a coding system contains new codes that would be returned as new search results for searches used to build a codelist version. Secondly, it looks to see if the new coding system release contains any new codes that are descendents of codes included in the codelist version.</p>
+        <p class="issue">If a codelist is not compatible with the latest release of a coding system, this means that there are new candidate codes for the searches or hierarchy of the codelist that are missing from the codelist. This is highlighted in the "Potentially missing codes" section of this report.</p>
       </details>
     </section>
   </main>
