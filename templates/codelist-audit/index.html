@@ -1,1186 +1,1323 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenSAFELY Codelist Audit</title>
+    <style>
+      :root {
+        --good: #2e7d32;
+        --warn: #f9a825;
+        --info: #787878;
+        --error: #c62828;
+        --bg: #f7f9fb;
+        --card: #ffffff;
+        --text: #1f2933;
+        --muted: #292d33;
+        --width: 1100px;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenSAFELY Codelist Audit</title>
-  <style>
-    :root {
-      --good: #2e7d32;
-      --warn: #f9a825;
-      --info: #787878;
-      --error: #c62828;
-      --bg: #f7f9fb;
-      --card: #ffffff;
-      --text: #1f2933;
-      --muted: #292d33;
-      --width: 1100px;
-    }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
 
-    body {
-      margin: 0;
-      font-family:
-        system-ui,
-        -apple-system,
-        Segoe UI,
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+      header {
+        background: #0f172a;
+        color: white;
+        padding: 1.5rem 2rem;
+      }
 
-    header {
-      background: #0f172a;
-      color: white;
-      padding: 1.5rem 2rem;
-    }
+      header h1 {
+        max-width: var(--width);
+        margin: 0 auto 0.25rem;
+        font-size: 1.75rem;
+      }
 
-    header h1 {
-      max-width: var(--width);
-      margin: 0 auto 0.25rem;
-      font-size: 1.75rem;
-    }
+      header p {
+        max-width: var(--width);
+        margin: 0 auto;
+        color: #cbd5f5;
+        font-size: 0.95rem;
+      }
 
-    header p {
-      max-width: var(--width);
-      margin: 0 auto;
-      color: #cbd5f5;
-      font-size: 0.95rem;
-    }
+      .snapshot-disclaimer-wrap {
+        width: 100%;
+        background: #fff59d;
+      }
 
-    .snapshot-disclaimer-wrap {
-      width: 100%;
-      background: #fff59d;
-    }
+      .snapshot-disclaimer {
+        max-width: var(--width);
+        margin: 0 auto;
+        padding: 0.4rem 1rem;
+        color: #4a2a00;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
 
-    .snapshot-disclaimer {
-      max-width: var(--width);
-      margin: 0 auto;
-      padding: 0.4rem 1rem;
-      color: #4a2a00;
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
+      main {
+        max-width: var(--width);
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
 
-    main {
-      max-width: var(--width);
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
+      .good {
+        color: var(--good);
+      }
 
-    .good {
-      color: var(--good);
-    }
+      .warn {
+        color: var(--warn);
+      }
 
-    .warn {
-      color: var(--warn);
-    }
+      .info {
+        color: var(--info);
+      }
 
-    .info {
-      color: var(--info);
-    }
+      .error {
+        color: var(--error);
+      }
 
-    .error {
-      color: var(--error);
-    }
+      section {
+        margin-bottom: 1.5rem;
+      }
 
-    section {
-      margin-bottom: 1.5rem;
-    }
+      details,
+      .panel {
+        background: var(--card);
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        padding: 0.75rem 1rem;
+      }
 
-    details,
-    .panel {
-      background: var(--card);
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      padding: 0.75rem 1rem;
-    }
+      summary,
+      .panel-heading {
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        list-style: none;
+      }
 
-    summary,
-    .panel-heading {
-      cursor: pointer;
-      font-size: 1.1rem;
-      font-weight: 600;
-      list-style: none;
-    }
+      .panel-heading {
+        margin: 0 0 0.75rem 0;
+        cursor: auto;
+      }
 
-    .panel-heading {
-      margin: 0 0 0.75rem 0;
-      cursor: auto;
-    }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-    }
+      th,
+      td {
+        text-align: left;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 0.9rem;
+      }
 
-    th,
-    td {
-      text-align: left;
-      padding: 0.6rem 0.5rem;
-      border-bottom: 1px solid #e5e7eb;
-      font-size: 0.9rem;
-    }
+      th:nth-child(1),
+      td:nth-child(1) {
+        padding-left: 0;
+      }
 
-    th:nth-child(1),
-    td:nth-child(1) {
-      padding-left: 0;
-    }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
 
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
+      a#repo-name,
+      h1 a {
+        all: inherit;
+        cursor: pointer;
+      }
 
-    a#repo-name,
-    h1 a {
-      all: inherit;
-      cursor: pointer;
-    }
-    
-    
-
-    .problem-row td:nth-child(1) {
-      width: 110px;
-      text-align: left;
-      padding: 0.2rem 0.2rem;
-      padding-left: 0;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 0.4rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .problem-row.error-row .status-pill {
-      background: var(--error);
-      color: white;
-    }
-
-    .problem-row.warn-row .status-pill {
-      background: var(--warn);
-      color: #333;
-    }
-
-    .problem-row.info-row .status-pill {
-      background: var(--info);
-      color: white;
-    }
-
-    .problem-row.good-row .status-pill {
-      background: var(--good);
-      color: white;
-    }
-
-    .problem-row td:nth-child(2) {
-      padding: 0.1rem 0.3rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .problem-row td:nth-child(3) {
-      text-align: right;
-      padding: 0.2rem 1rem;
-      font-size: 1.25rem;
-      font-weight: 800;
-      background-repeat: no-repeat;
-      background-position: left;
-      position: relative;
-      min-width: 100px;
-    }
-
-    .problem-row td:nth-child(4) {
-      text-align: right;
-      padding: 0.2rem 1rem;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .problem-row.error-row td:nth-child(3) {
-      background-image: linear-gradient(90deg,
-          var(--error) 0%,
-          var(--error) var(--bar-width),
-          transparent var(--bar-width),
-          transparent 100%);
-      color: var(--error);
-    }
-
-    .problem-row.error-row td:nth-child(4) {
-      color: var(--error);
-    }
-
-    .problem-row.warn-row td:nth-child(4) {
-      color: var(--warn);
-    }
-
-    .problem-row.info-row td:nth-child(4) {
-      color: var(--info);
-    }
-
-    .problem-row.good-row td:nth-child(4) {
-      color: var(--good);
-    }
-
-    .problem-row.warn-row td:nth-child(3) {
-      background-image: linear-gradient(90deg,
-          var(--warn) 0%,
-          var(--warn) var(--bar-width),
-          transparent var(--bar-width),
-          transparent 100%);
-      color: var(--warn);
-    }
-
-    .problem-row.info-row td:nth-child(3) {
-      background-image: linear-gradient(90deg,
-          var(--info) 0%,
-          var(--info) var(--bar-width),
-          transparent var(--bar-width),
-          transparent 100%);
-      color: var(--info);
-    }
-
-    .problem-row.good-row td:nth-child(3) {
-      background-image: linear-gradient(90deg,
-          var(--good) 0%,
-          var(--good) var(--bar-width),
-          transparent var(--bar-width),
-          transparent 100%);
-      color: white;
-    }
-
-    .issue {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .number-pill {
-      background: #b3addf;
-      color: #000;
-      padding: 0.2rem 0.5rem;
-      font-size: 1rem;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-      margin-left: 0.3rem;
-    }
-
-    footer {
-      margin-top: 3rem;
-      padding: 1rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .repo-selector {
-      max-width: 600px;
-      margin: 4rem auto;
-      padding: 0 1rem;
-    }
-
-    .repo-selector-panel {
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      padding: 3rem 2.5rem;
-      text-align: center;
-    }
-
-    .repo-selector-panel h2 {
-      margin: 0 0 0.5rem 0;
-      font-size: 1.75rem;
-      color: var(--text);
-    }
-
-    .repo-selector-panel p {
-      margin-bottom: 2rem;
-      color: #6b7280;
-    }
-
-    .autocomplete-wrapper {
-      position: relative;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .repo-input {
-      width: 100%;
-      padding: 0.875rem 1rem;
-      font-size: 1rem;
-      border: 2px solid #e5e7eb;
-      border-radius: 8px;
-      background: white;
-      transition: border-color 0.2s;
-      box-sizing: border-box;
-    }
-
-    .repo-input:focus {
-      outline: none;
-      border-color: #0f172a;
-    }
-
-    .repo-input::placeholder {
-      color: #9ca3af;
-    }
-
-    .dropdown-list {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      margin-top: 0.5rem;
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      max-height: 300px;
-      overflow-y: auto;
-      z-index: 100;
-    }
-
-    .dropdown-item {
-      padding: 0.75rem 1rem;
-      cursor: pointer;
-      transition: background-color 0.15s;
-      border-bottom: 1px solid #f3f4f6;
-      text-align: left;
-    }
-
-    .dropdown-item:last-child {
-      border-bottom: none;
-    }
-
-    .dropdown-item:hover {
-      background-color: #f9fafb;
-    }
-
-    .dropdown-item.active {
-      background-color: #0f172a;
-      color: white;
-    }
-
-    .dropdown-item.no-results {
-      color: #9ca3af;
-      cursor: default;
-      text-align: center;
-    }
-
-    .dropdown-item.no-results:hover {
-      background-color: white;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .var-group+.var-group {
-      margin-top: 0.5rem;
-    }
-
-    .var-group-file a {
-      color: #4f46e5;
-      text-decoration: none;
-    }
-
-    .var-group-file a:hover {
-      text-decoration: underline;
-    }
-
-    .var-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-top: 0.25rem;
-      margin-left: 0.4rem;
-    }
-
-    .var-tag {
-      display: inline-block;
-      background: #f0f0f5;
-      color: #374151;
-      font-size: 0.75rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 600px) {
       .problem-row td:nth-child(1) {
-        width: 80px;
+        width: 110px;
+        text-align: left;
+        padding: 0.2rem 0.2rem;
+        padding-left: 0;
+      }
+
+      .status-pill {
+        display: inline-block;
+        padding: 0.4rem 0.65rem;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .problem-row.error-row .status-pill {
+        background: var(--error);
+        color: white;
+      }
+
+      .problem-row.warn-row .status-pill {
+        background: var(--warn);
+        color: #333;
+      }
+
+      .problem-row.info-row .status-pill {
+        background: var(--info);
+        color: white;
+      }
+
+      .problem-row.good-row .status-pill {
+        background: var(--good);
+        color: white;
+      }
+
+      .problem-row td:nth-child(2) {
+        padding: 0.1rem 0.3rem;
+        color: var(--text);
+        font-weight: 500;
       }
 
       .problem-row td:nth-child(3) {
-        min-width: 60px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <h1><a href="/codelist-audit"> Codelist Quality Report</a></h1>
-    <p>
-      <span id="repo-info" class="hidden">Project: <a id="repo-name"></a> · </span>Generated:
-      <span id="generated-date">2026-02-10</span>
-    </p>
-  </header>
-
-  <div class="snapshot-disclaimer-wrap">
-    <div class="snapshot-disclaimer hidden">
-      Codelists degrade over time so this report should NOT be used to judge older projects that
-      may have been correct when they were last run.
-    </div>
-  </div>
-
-  <div class="repo-selector" id="repo-selector">
-    <div class="repo-selector-panel">
-      <h2>Select a Repository</h2>
-      <p>Choose a repository to view its codelist audit report.</p>
-      <div class="autocomplete-wrapper">
-        <!-- autofocus this field -->
-        <input type="text" id="repo-input" autofocus class="repo-input"
-          placeholder="Start typing the name of your OpenSAFELY GitHub repository..." autocomplete="off" />
-        <div id="dropdown-list" class="dropdown-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <main class="hidden" id="main-content">
-    <section>
-      <details open>
-        <summary>How to interpret this report</summary>
-        <p class="issue">
-          This report summarises <a href="#how-it-works">automated checks</a> applied to the codelists used in this study. The
-          checks are intended to highlight potential issues that may require review, but they do
-          not assess clinical appropriateness or study validity.
-        </p>
-        <p class="issue">
-          An <span style="color: var(--error); font-weight: 700">ERROR</span> indicates a codelist
-          that is very unlikely to behave as intended (for example, matching no events at all in
-          the data) and should be reviewed before results are published.
-        </p>
-        <p class="issue">
-          <span style="color: #f07100; font-weight: 700">WARNINGs</span> highlight situations
-          where a codelist may be out of date or incomplete. These are not necessarily problems,
-          but you may want to review the suggested actions to determine whether updating the
-          codelist would be appropriate for your study.
-        </p>
-        <p class="issue">
-          <span style="color: #555; font-weight: 700">INFOs</span> highlight things you might be
-          interested to know, but that aren't necessarily problems that require action.
-        </p>
-        <p class="issue">
-          Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
-          passed all the <a href="#how-it-works">automated checks</a>. This does not guarantee that they are correct, only
-          that the codelist does not have any of the specific issues that we check for. You should
-          still review all codelists to ensure they are appropriate for your study.
-        </p>
-        <p class="issue">
-          Ultimately, responsibility for codelist selection and interpretation rests with the
-          study authors. This report should be used as a guide to support review, not as a
-          substitute for clinical or methodological judgement.
-        </p>
-      </details>
-    </section>
-    <section>
-      <div class="panel">
-        <h2 class="panel-heading">Codelist summary</h2>
-        <p class="issue">
-          This project contains <span id="codelist-count"></span> codelists in total.
-        </p>
-        <p class="issue hidden" style="font-style: italic" id="count-caveat">
-          Codelists have been counted in multiple categories if they have multiple issues, so the
-          counts in the sections below will sum to more than the total number of codelists.
-        </p>
-        <table style="width: 100%; max-width: 700px"></table>
-      </div>
-    </section>
-
-    <section>
-      <details open id="no-events">
-        <summary>
-          <span class="status-pill" style="background: var(--error); color: white; margin-right: 0.5rem">ERROR</span>No
-          events <span id="no-events-count" class="number-pill"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.5rem">
-          Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by the
-          NHS. None of the codes in this codelist appear in that data for any year. This strongly
-          suggests a problem with the codelist. However there are potentially situations where
-          this would occur:
-        </p>
-        <ul class="issue">
-          <li>
-            The codelist is for a sensitive clinical concept. In this case the data may be present
-            in the OpenSAFELY backend, but redacted from the public data
-          </li>
-          <li>
-            The codelist is for a new concept and is not in the publised data because of the lag
-            between entry and publication
-          </li>
-          <li>
-            The codelist is specifically designed to capture codes that you do not expect to
-            appear in the data
-          </li>
-        </ul>
-        <table>
-          <thead>
-            <tr>
-              <th>Codelist</th>
-              <th>System</th>
-              <th>Variables using this codelist</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details id="newer-version">
-        <summary>
-          <span class="status-pill"
-            style="background: var(--warn); color: #333; margin-right: 0.5rem">WARNING</span>Newer version available
-          <span id="newer-version-count" class="number-pill"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.5rem">
-          Newer versions of these codelists are available on OpenCodelists. There may be valid
-          reasons for using an older version, but it is probably worth reviewing the changes in
-          the newer version to check whether they are relevant to your study and whether you
-          should consider updating.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Codelist</th>
-              <th>Currently used version</th>
-              <th>Newer version</th>
-              <th>Diff link</th>
-              <th>System</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details id="missing-codes">
-        <summary>
-          <span class="status-pill"
-            style="background: var(--warn); color: #333; margin-right: 0.5rem">WARNING</span>Potentially missing codes
-          <span id="missing-codes-count" class="number-pill warn"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.5rem">
-          These codelists were created using the OpenCodelists builder tool, which identifies
-          codes based on keyword searches and hierarchical relationships. All codes returned must
-          be included or excluded - they cannot remain unresolved. When these codelists were
-          created, this was the case, but if you rerun the searches against the most recent
-          version of the coding system then there will be unresolved codes.
-        </p>
-        <p class="issue">
-          You should consider reviewing recent additions to the coding system and decide whether
-          any should be incorporated into the codelist.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Codelist</th>
-              <th>System</th>
-              <th>Version built with</th>
-              <th>Latest version</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details id="hardcoded-codelists">
-        <summary>
-          <span class="status-pill"
-            style="background: var(--warn); color: #333; margin-right: 0.5rem">WARNING</span>Hardcoded codelists
-          <span id="hardcoded-codelists-count" class="number-pill warn"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.5rem">
-          These codelists are defined directly in the study code rather than being imported from
-          OpenCodelists. This makes them harder to review and update, and we can't automatically
-          check them for issues.
-        </p>
-        <p class="issue">
-          You should consider moving them to OpenCodelists and importing them into the study code
-          instead.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Codes</th>
-              <th>File location</th>
-              <th>Variables using this codelist</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details id="unused-codelists">
-        <summary>
-          <span class="status-pill"
-            style="background: var(--info); color: white; margin-right: 0.5rem">INFO</span>Unused codelists
-          <span id="unused-codelists-count" class="number-pill info"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.5rem">
-          These codelists are defined in your codelists.json file but do not appear in any ehrQL
-          variables. They have not been assessed for problems.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Codelist</th>
-              <th>System</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details id="good">
-        <summary>
-          <span class="status-pill" style="background: var(--good); color: white; margin-right: 0.5rem">GOOD</span>Good
-          codelists <span id="good-count" class="number-pill"></span>
-        </summary>
-        <p class="issue" style="margin-top: 0.75rem">
-          These codelists passed all <a href="#how-it-works">automated checks</a>. It does not mean they are ok, merely that
-          they don't have any of the specific issues that we check for.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Codelist</th>
-              <th>System</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>bmi-measurements</td>
-              <td>SNOMED</td>
-            </tr>
-            <tr>
-              <td>sex</td>
-              <td>CTV3</td>
-            </tr>
-          </tbody>
-        </table>
-      </details>
-    </section>
-
-    <section>
-      <details>
-        <summary>
-          How it works
-        </summary>
-        <p class="issue" id="how-it-works">The OpenSAFELY Codelist Audit Tool comprises several stages which pull in data about your study and its codelists. It is currently run as a batch process - the date of the last run is shown at the top of this report.</p>
-        <p class="issue">The first pulls in all the code for your study from its GitHub repository, finds which codelists are included in your study's codelist.txt file then interprets the ehrQL to find out if and where they are used in variables.</p>
-        <p class="issue">Next it looks for clinical events coded with the codes contained in your study's codelists in the Open Data made available by NHS England - this is used to ascertain if you have any codelists that don't appear to find any clinical events.</p>
-        <p class="issue">Next, it pulls metadata from OpenCodelists about the codelists in your study - what versions of the codelist are available besides the one referenced in your study, what release of the underlying coding system was used to create it, with which releases of the coding system it is compatible.</p>
-        <p class="issue">If the tool finds that there are newer versions of the same codelist referenced in your study published on OpenCodelists, this is included in the "Newer version available" section of this report. Newer versions that are "Draft" or "Under Review" are not included here.</p>
-        <p class="issue">OpenCodelists calculates what versions of codelists are compatible with which releases of coding systems. It does this firstly by looking to see if a new release of a coding system contains new codes that would be returned as new search results for searches used to build a codelist version. Secondly, it looks to see if the new coding system release contains any new codes that are descendents of codes included in the codelist version.</p>
-        <p class="issue">If a codelist is not compatible with the latest release of a coding system, this means that there are new candidate codes for the searches or hierarchy of the codelist that are missing from the codelist. This is highlighted in the "Potentially missing codes" section of this report.</p>
-      </details>
-    </section>
-  </main>
-
-  <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
-
-  <script>
-    // Fetch the audit data
-    async function fetchAuditData() {
-      const response = await fetch("/static/codelist-audit.json");
-      const data = await response.json();
-
-      data.repos["opensafely/fake-github-repo"] = {
-        good: {
-          codelists: [
-            {
-              name: "bmi-measurements",
-              url: "https://www.opencodelists.org/codelist/opensafely/bmi-measurements/2020-04-15/",
-              system: "SNOMED",
-            },
-            {
-              name: "sex",
-              url: "https://www.opencodelists.org/codelist/opensafely/sex",
-              system: "CTV3",
-            },
-          ],
-        },
-        inline_codelists: {
-          codelists: [
-            {
-              file: "analysis/dataset_definition.py",
-              url: "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/validate_output.py#L43",
-              codes: ["119305800010"],
-              line: 56,
-            },
-            {
-              file: "analysis/dataset_definition.py",
-              codes: ["U709", "U710"],
-              line: 21,
-              url: "https://github.com/opensafely/tpp-code-counts/blob/750a5350ad98641e08ba2e729d22e6e19ed5f9bd/analysis/dataset_definition.py",
-            },
-          ],
-        },
-        newer_version: {
-          codelists: [
-            {
-              name: "Asthma diagnosis (v1)",
-              url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/",
-              newer_version: {
-                label: "v2.5",
-                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5/",
-              },
-              system: "SNOMED CT",
-            },
-            {
-              name: "ethnicity (SNOMED) - 2e641f61",
-              url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
-              newer_version: {
-                label: "22911876",
-                url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/",
-              },
-              system: "SNOMED CT",
-            },
-            {
-              name: "opensafely-haematological-cancer-snomed",
-              url: "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
-              newer_version: {
-                label: "2020-04-15",
-                url: "https://www.opencodelists.org/codelist/opensafely/haematological-cancer-snomed/2020-04-15/",
-              },
-              system: "SNOMED CT",
-            },
-          ],
-        },
-        no_events: {
-          codelists: [
-            {
-              name: "opensafely-cancer-excluding-lung-and-haematological-snomed",
-              system: "SNOMED CT",
-              url: "https://www.opencodelists.org/codelist/opensafely/cancer-excluding-lung-and-haematological-snomed/2020-04-15/",
-            },
-          ],
-        },
-        potentially_missing_codes: {
-          codelists: [
-            {
-              name: "primis-covid19-vacc-uptake-diab",
-              system: "SNOMED CT",
-              url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/diab/v2.5/",
-            },
-            {
-              name: "opensafely-lung-cancer-snomed",
-              system: "SNOMED CT",
-              url: "https://www.opencodelists.org/codelist/opensafely/lung-cancer-snomed/2020-04-15/",
-            },
-          ],
-        },
-      };
-      return data;
-    }
-
-    function updateCount(id, count) {
-      const countElement = document.getElementById(`${id}-count`);
-      countElement.textContent = count;
-    }
-
-    _codelists = {};
-
-    function updateSection(id, codelists, rowTemplate) {
-      const section = document.getElementById(id);
-
-      if (codelists.length === 0) {
-        section.classList.add("hidden");
-        return;
-      } else {
-        section.classList.remove("hidden");
+        text-align: right;
+        padding: 0.2rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+        background-repeat: no-repeat;
+        background-position: left;
+        position: relative;
+        min-width: 100px;
       }
 
-      updateCount(id, codelists.length);
+      .problem-row td:nth-child(4) {
+        text-align: right;
+        padding: 0.2rem 1rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
 
-      const tbody = section.querySelector(`table tbody`);
-      tbody.innerHTML = "";
+      .problem-row.error-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--error) 0%,
+          var(--error) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--error);
+      }
 
-      codelists.forEach((codelist) => {
-        _codelists[codelist.url] = true;
-        const row = document.createElement("tr");
-        row.innerHTML = rowTemplate(codelist);
-        tbody.appendChild(row);
-      });
-    }
+      .problem-row.error-row td:nth-child(4) {
+        color: var(--error);
+      }
 
-    function showGood(codelists) {
-      updateSection(
-        "good",
-        codelists,
-        (codelist) => `
+      .problem-row.warn-row td:nth-child(4) {
+        color: var(--warn);
+      }
+
+      .problem-row.info-row td:nth-child(4) {
+        color: var(--info);
+      }
+
+      .problem-row.good-row td:nth-child(4) {
+        color: var(--good);
+      }
+
+      .problem-row.warn-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--warn) 0%,
+          var(--warn) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--warn);
+      }
+
+      .problem-row.info-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--info) 0%,
+          var(--info) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: var(--info);
+      }
+
+      .problem-row.good-row td:nth-child(3) {
+        background-image: linear-gradient(
+          90deg,
+          var(--good) 0%,
+          var(--good) var(--bar-width),
+          transparent var(--bar-width),
+          transparent 100%
+        );
+        color: white;
+      }
+
+      .issue {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .number-pill {
+        background: #b3addf;
+        color: #000;
+        padding: 0.2rem 0.5rem;
+        font-size: 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        border-radius: 999px;
+        letter-spacing: 0.3px;
+        margin-left: 0.3rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding: 1rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .repo-selector {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+      }
+
+      .repo-selector-panel {
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2.5rem;
+        text-align: center;
+      }
+
+      .repo-selector-panel h2 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.75rem;
+        color: var(--text);
+      }
+
+      .repo-selector-panel p {
+        margin-bottom: 2rem;
+        color: #6b7280;
+      }
+
+      .autocomplete-wrapper {
+        position: relative;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .repo-input {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        background: white;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+      }
+
+      .repo-input:focus {
+        outline: none;
+        border-color: #0f172a;
+      }
+
+      .repo-input::placeholder {
+        color: #9ca3af;
+      }
+
+      .dropdown-list {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 0.5rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 100;
+      }
+
+      .dropdown-item {
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        transition: background-color 0.15s;
+        border-bottom: 1px solid #f3f4f6;
+        text-align: left;
+      }
+
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-item:hover {
+        background-color: #f9fafb;
+      }
+
+      .dropdown-item.active {
+        background-color: #0f172a;
+        color: white;
+      }
+
+      .dropdown-item.no-results {
+        color: #9ca3af;
+        cursor: default;
+        text-align: center;
+      }
+
+      .dropdown-item.no-results:hover {
+        background-color: white;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .var-group + .var-group {
+        margin-top: 0.5rem;
+      }
+
+      .var-group-file a {
+        color: #4f46e5;
+        text-decoration: none;
+      }
+
+      .var-group-file a:hover {
+        text-decoration: underline;
+      }
+
+      .var-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.25rem;
+        margin-left: 0.4rem;
+      }
+
+      .var-tag {
+        display: inline-block;
+        background: #f0f0f5;
+        color: #374151;
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+      }
+
+      @media (max-width: 600px) {
+        .problem-row td:nth-child(1) {
+          width: 80px;
+        }
+
+        .problem-row td:nth-child(3) {
+          min-width: 60px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1><a href="/codelist-audit"> Codelist Quality Report</a></h1>
+      <p>
+        <span id="repo-info" class="hidden">Project: <a id="repo-name"></a> · </span>Generated:
+        <span id="generated-date">2026-02-10</span>
+      </p>
+    </header>
+
+    <div class="snapshot-disclaimer-wrap">
+      <div class="snapshot-disclaimer hidden">
+        Codelists degrade over time so this report should NOT be used to judge older projects that
+        may have been correct when they were last run.
+      </div>
+    </div>
+
+    <div class="repo-selector" id="repo-selector">
+      <div class="repo-selector-panel">
+        <h2>Select a Repository</h2>
+        <p>Choose a repository to view its codelist audit report.</p>
+        <div class="autocomplete-wrapper">
+          <!-- autofocus this field -->
+          <input
+            type="text"
+            id="repo-input"
+            autofocus
+            class="repo-input"
+            placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
+            autocomplete="off"
+          />
+          <div id="dropdown-list" class="dropdown-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <main class="hidden" id="main-content">
+      <section>
+        <details open>
+          <summary>How to interpret this report</summary>
+          <p class="issue">
+            This report summarises <a href="#how-it-works">automated checks</a> applied to the
+            codelists used in this study. The checks are intended to highlight potential issues that
+            may require review, but they do not assess clinical appropriateness or study validity.
+          </p>
+          <p class="issue">
+            An <span style="color: var(--error); font-weight: 700">ERROR</span> indicates a codelist
+            that is very unlikely to behave as intended (for example, matching no events at all in
+            the data) and should be reviewed before results are published.
+          </p>
+          <p class="issue">
+            <span style="color: #f07100; font-weight: 700">WARNINGs</span> highlight situations
+            where a codelist may be out of date or incomplete. These are not necessarily problems,
+            but you may want to review the suggested actions to determine whether updating the
+            codelist would be appropriate for your study.
+          </p>
+          <p class="issue">
+            <span style="color: #555; font-weight: 700">INFOs</span> highlight things you might be
+            interested to know, but that aren't necessarily problems that require action.
+          </p>
+          <p class="issue">
+            Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
+            passed all the <a href="#how-it-works">automated checks</a>. This does not guarantee
+            that they are correct, only that the codelist does not have any of the specific issues
+            that we check for. You should still review all codelists to ensure they are appropriate
+            for your study.
+          </p>
+          <p class="issue">
+            Ultimately, responsibility for codelist selection and interpretation rests with the
+            study authors. This report should be used as a guide to support review, not as a
+            substitute for clinical or methodological judgement.
+          </p>
+        </details>
+      </section>
+      <section>
+        <div class="panel">
+          <h2 class="panel-heading">Codelist summary</h2>
+          <p class="issue">
+            This project contains <span id="codelist-count"></span> codelists in total.
+          </p>
+          <p class="issue hidden" style="font-style: italic" id="count-caveat">
+            Codelists have been counted in multiple categories if they have multiple issues, so the
+            counts in the sections below will sum to more than the total number of codelists.
+          </p>
+          <table style="width: 100%; max-width: 700px"></table>
+        </div>
+      </section>
+
+      <section>
+        <details open id="no-events">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--error); color: white; margin-right: 0.5rem"
+              >ERROR</span
+            >No events <span id="no-events-count" class="number-pill"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by the
+            NHS. None of the codes in this codelist appear in that data for any year. This strongly
+            suggests a problem with the codelist. However there are potentially situations where
+            this would occur:
+          </p>
+          <ul class="issue">
+            <li>
+              The codelist is for a sensitive clinical concept. In this case the data may be present
+              in the OpenSAFELY backend, but redacted from the public data
+            </li>
+            <li>
+              The codelist is for a new concept and is not in the publised data because of the lag
+              between entry and publication
+            </li>
+            <li>
+              The codelist is specifically designed to capture codes that you do not expect to
+              appear in the data
+            </li>
+          </ul>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+                <th>Variables using this codelist</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="newer-version">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Newer version available
+            <span id="newer-version-count" class="number-pill"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            Newer versions of these codelists are available on OpenCodelists. There may be valid
+            reasons for using an older version, but it is probably worth reviewing the changes in
+            the newer version to check whether they are relevant to your study and whether you
+            should consider updating.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>Currently used version</th>
+                <th>Newer version</th>
+                <th>Diff link</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="missing-codes">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Potentially missing codes
+            <span id="missing-codes-count" class="number-pill warn"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists were created using the OpenCodelists builder tool, which identifies
+            codes based on keyword searches and hierarchical relationships. All codes returned must
+            be included or excluded - they cannot remain unresolved. When these codelists were
+            created, this was the case, but if you rerun the searches against the most recent
+            version of the coding system then there will be unresolved codes.
+          </p>
+          <p class="issue">
+            You should consider reviewing recent additions to the coding system and decide whether
+            any should be incorporated into the codelist.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+                <th>Version built with</th>
+                <th>Latest version</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="hardcoded-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Hardcoded codelists
+            <span id="hardcoded-codelists-count" class="number-pill warn"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists are defined directly in the study code rather than being imported from
+            OpenCodelists. This makes them harder to review and update, and we can't automatically
+            check them for issues.
+          </p>
+          <p class="issue">
+            You should consider moving them to OpenCodelists and importing them into the study code
+            instead.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codes</th>
+                <th>File location</th>
+                <th>Variables using this codelist</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="unused-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--info); color: white; margin-right: 0.5rem"
+              >INFO</span
+            >Unused codelists
+            <span id="unused-codelists-count" class="number-pill info"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists are defined in your codelists.json file but do not appear in any ehrQL
+            variables. They have not been assessed for problems.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="good">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--good); color: white; margin-right: 0.5rem"
+              >GOOD</span
+            >Good codelists <span id="good-count" class="number-pill"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.75rem">
+            These codelists passed all <a href="#how-it-works">automated checks</a>. It does not
+            mean they are ok, merely that they don't have any of the specific issues that we check
+            for.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>bmi-measurements</td>
+                <td>SNOMED</td>
+              </tr>
+              <tr>
+                <td>sex</td>
+                <td>CTV3</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details>
+          <summary>How it works</summary>
+          <p class="issue" id="how-it-works">
+            The OpenSAFELY Codelist Audit Tool comprises several stages which pull in data about
+            your study and its codelists. It is currently run as a batch process - the date of the
+            last run is shown at the top of this report.
+          </p>
+          <p class="issue">
+            The first pulls in all the code for your study from its GitHub repository, finds which
+            codelists are included in your study's codelist.txt file then interprets the ehrQL to
+            find out if and where they are used in variables.
+          </p>
+          <p class="issue">
+            Next it looks for clinical events coded with the codes contained in your study's
+            codelists in the Open Data made available by NHS England - this is used to ascertain if
+            you have any codelists that don't appear to find any clinical events.
+          </p>
+          <p class="issue">
+            Next, it pulls metadata from OpenCodelists about the codelists in your study - what
+            versions of the codelist are available besides the one referenced in your study, what
+            release of the underlying coding system was used to create it, with which releases of
+            the coding system it is compatible.
+          </p>
+          <p class="issue">
+            If the tool finds that there are newer versions of the same codelist referenced in your
+            study published on OpenCodelists, this is included in the "Newer version available"
+            section of this report. Newer versions that are "Draft" or "Under Review" are not
+            included here.
+          </p>
+          <p class="issue">
+            OpenCodelists calculates what versions of codelists are compatible with which releases
+            of coding systems. It does this firstly by looking to see if a new release of a coding
+            system contains new codes that would be returned as new search results for searches used
+            to build a codelist version. Secondly, it looks to see if the new coding system release
+            contains any new codes that are descendents of codes included in the codelist version.
+          </p>
+          <p class="issue">
+            If a codelist is not compatible with the latest release of a coding system, this means
+            that there are new candidate codes for the searches or hierarchy of the codelist that
+            are missing from the codelist. This is highlighted in the "Potentially missing codes"
+            section of this report.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
+
+    <script>
+      // Fetch the audit data
+      async function fetchAuditData() {
+        const response = await fetch("/static/codelist-audit.json");
+        const data = await response.json();
+
+        data.repos["opensafely/fake-github-repo"] = {
+          good: {
+            codelists: [
+              {
+                name: "BMI",
+                system: "snomedct",
+                system_release: "36.0.0 (valid from 2023-04-19)",
+                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/bmi/v2.5/",
+                variables: {
+                  "analysis/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/disparities-comparison/blob/0329924ae0774c9f23dd60068a72f2685d87fcc0/analysis/dataset_definition.py",
+                    variables: ["bmi", "bmi_category"],
+                  },
+                },
+              },
+              {
+                name: "Anaphylaxis-ICD-10",
+                system: "icd10",
+                system_release: "2019-covid-expanded (valid from 2019-01-01)",
+                url: "https://www.opencodelists.org/codelist/opensafely/anaphylaxis-icd-10/515351b9/",
+                variables: {
+                  "analysis/1-extract/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/COMPARES-vaccines/blob/f231b4fe63bc06caba1e9888821063fb83ce0920/analysis/1-extract/dataset_definition.py",
+                    variables: ["anaphylaxis_date"],
+                  },
+                },
+              },
+              {
+                name: "Patient deceased codes",
+                system: "snomedct",
+                system_release: "41.0.0 (valid from 2025-10-01)",
+                url: "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/death_cod/20250912/",
+                variables: {
+                  "analysis/dataset_def/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/death-report/blob/6abcf6371b0da686bf1ad415bcc9ed9a79fb64ce/analysis/dataset_def/dataset_definition.py",
+                    variables: ["death_coded_date"],
+                  },
+                },
+              },
+            ],
+          },
+          inline_codelists: {
+            codelists: [
+              {
+                codes: ["U071", "U072", "U109"],
+                file: "analysis/1-extract/codelists.py",
+                line: "21",
+                url: "https://github.com/opensafely/COMPARES-vaccines/blob/f231b4fe63bc06caba1e9888821063fb83ce0920/analysis/1-extract/codelists.py#L21",
+                variables: {
+                  "analysis/1-extract/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/COMPARES-vaccines/blob/f231b4fe63bc06caba1e9888821063fb83ce0920/analysis/1-extract/dataset_definition.py",
+                    variables: [
+                      "covid_diagnosis_date",
+                      "covid_prior_diagnosis",
+                      "covid_diagnosis_earliest",
+                    ],
+                  },
+                },
+              },
+            ],
+          },
+          newer_version: {
+            codelists: [
+              {
+                name: "Asthma Diagnosis code",
+                newer_version: {
+                  label: "v2.5",
+                  url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v2.5",
+                },
+                system: "snomedct",
+                system_release: "36.0.0 (valid from 2023-04-19)",
+                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/ast/v1/",
+                variables: {
+                  "analysis/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/disparities-comparison/blob/0329924ae0774c9f23dd60068a72f2685d87fcc0/analysis/dataset_definition.py",
+                    variables: ["has_asthma", "has_other_resp"],
+                  },
+                },
+              },
+              {
+                name: "ethnicity (SNOMED)",
+                newer_version: {
+                  label: "22911876",
+                  url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876",
+                },
+                system: "snomedct",
+                system_release: "unknown",
+                url: "https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/2e641f61/",
+                variables: {
+                  "analysis/dataset_definition_ortho.py": {
+                    github_url:
+                      "https://github.com/opensafely/waiting-list/blob/c0b16e129b2149551d9fa92248df86699d31ebc9/analysis/dataset_definition_ortho.py",
+                    variables: ["ethnicity"],
+                  },
+                },
+              },
+            ],
+          },
+          no_events: {
+            codelists: [
+              {
+                code_count: 3,
+                name: "Immunosuppresant Drugs (PRA) (SNOMED)",
+                system: "snomedct",
+                total_count: 0,
+                url: "https://www.opencodelists.org/codelist/nhsd/immunosuppresant-drugs-pra-snomed/6b7d1294/",
+                variables: {
+                  "analysis/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/analysis/dataset_definition.py",
+                    variables: ["has_imid", "had_imid_ever"],
+                  },
+                },
+              },
+            ],
+          },
+          unused_codelists: {
+            codelists: [
+              {
+                name: "COPD exacerbations (SNOMED)",
+                system: "snomedct",
+                system_release: "36.0.0 (valid from 2023-04-19)",
+                url: "https://www.opencodelists.org/codelist/bristol/copd-exacerbations-snomed/162ebd1c/",
+              },
+            ],
+          },
+          potentially_missing_codes: {
+            codelists: [
+              {
+                name: "Depression diagnosis codes",
+                system: "snomedct",
+                system_release: "36.0.0 (valid from 2023-04-19)",
+                url: "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depr_cod/20210127/",
+                variables: {
+                  "analysis/dep_reg_dataset.py": {
+                    github_url:
+                      "https://github.com/opensafely/qof/blob/9d00aa15f04b294f88728518b7e6185a1a59b0cb/analysis/dep_reg_dataset.py",
+                    variables: ["depression_date"],
+                  },
+                },
+              },
+              {
+                name: "Chronic heart disease codes",
+                system: "snomedct",
+                system_release: "37.5.0 (valid from 2024-02-21)",
+                url: "https://www.opencodelists.org/codelist/primis-covid19-vacc-uptake/chd_cov/v2.5/",
+                variables: {
+                  "analysis/PRIMIS/dataset_definition.py": {
+                    github_url:
+                      "https://github.com/opensafely/reusable-variables/blob/1d643fb1fcf9d35e608fdf2e67b90781276cd72e/analysis/PRIMIS/dataset_definition.py",
+                    variables: ["chd"],
+                  },
+                },
+              },
+            ],
+          },
+        };
+        return data;
+      }
+
+      function updateCount(id, count) {
+        const countElement = document.getElementById(`${id}-count`);
+        countElement.textContent = count;
+      }
+
+      _codelists = {};
+
+      function updateSection(id, codelists, rowTemplate) {
+        const section = document.getElementById(id);
+
+        if (codelists.length === 0) {
+          section.classList.add("hidden");
+          return;
+        } else {
+          section.classList.remove("hidden");
+        }
+
+        updateCount(id, codelists.length);
+
+        const tbody = section.querySelector(`table tbody`);
+        tbody.innerHTML = "";
+
+        codelists.forEach((codelist) => {
+          _codelists[codelist.url] = true;
+          const row = document.createElement("tr");
+          row.innerHTML = rowTemplate(codelist);
+          tbody.appendChild(row);
+        });
+      }
+
+      function showGood(codelists) {
+        updateSection(
+          "good",
+          codelists,
+          (codelist) => `
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
                 <td>${codelist.system}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function variableList(variables) {
-      return Object.entries(variables)
-        .map(
-          ([fileName, varData]) =>
-            `<div class="var-group">
+      function variableList(variables) {
+        return Object.entries(variables)
+          .map(
+            ([fileName, varData]) =>
+              `<div class="var-group">
                        <div class="var-group-file"><a href="${varData.github_url}" target="_blank" rel="noopener noreferrer">${fileName}</a></div>
                        <div class="var-list">${varData.variables.map((v) => `<span class="var-tag">${v}</span>`).join("")}</div>
                      </div>`,
-        )
-        .join("");
-    }
+          )
+          .join("");
+      }
 
-    function showNoEvents(codelists) {
-      updateSection(
-        "no-events",
-        codelists,
-        (codelist) => `
+      function showNoEvents(codelists) {
+        updateSection(
+          "no-events",
+          codelists,
+          (codelist) => `
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
                 <td>${codelist.system}</td>
                 <td>${variableList(codelist.variables)}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function codelistTagFromUrl(url) {
-      return url.trim().split("/").filter(Boolean).slice(-1)[0];
-    }
+      function codelistTagFromUrl(url) {
+        return url.trim().split("/").filter(Boolean).slice(-1)[0];
+      }
 
-    function diffUrl(codelist, latestCodelist) {
-      const latestCodelistTag = codelistTagFromUrl(latestCodelist.url);
-      return `${codelist.url}diff/${latestCodelistTag}/`;
-    }
+      function diffUrl(codelist, latestCodelist) {
+        const latestCodelistTag = codelistTagFromUrl(latestCodelist.url);
+        return `${codelist.url}diff/${latestCodelistTag}/`;
+      }
 
-    function showNewerVersion(codelists) {
-      updateSection(
-        "newer-version",
-        codelists,
-        (codelist) => `
+      function showNewerVersion(codelists) {
+        updateSection(
+          "newer-version",
+          codelists,
+          (codelist) => `
                 <td>${codelist.name}</td>
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelistTagFromUrl(codelist.url)}</a></td>
                 <td><a href="${codelist.newer_version.url}" target="_blank" rel="noopener noreferrer">${codelist.newer_version.label}</a></td>
                 <td><a href="${diffUrl(codelist, codelist.newer_version)}" target="_blank" rel="noopener noreferrer">View changes</a></td>
                 <td>${codelist.system}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function showPotentiallyMissing(codelists) {
-      updateSection(
-        "missing-codes",
-        codelists,
-        (codelist) => `
+      function showPotentiallyMissing(codelists) {
+        updateSection(
+          "missing-codes",
+          codelists,
+          (codelist) => `
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
                 <td>${codelist.system}</td>
                 <td>${codelist.system_release}</td>
                 <td>${auditData["latest_releases"][codelist.system]}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function showHardcodedCodelists(codelists) {
-      updateSection(
-        "hardcoded-codelists",
-        codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
-        (codelist) => `
+      function showHardcodedCodelists(codelists) {
+        updateSection(
+          "hardcoded-codelists",
+          codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
+          (codelist) => `
                 <td>${codelist.codes.join(", ")}</td>
                 <td style="text-wrap:nowrap"><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file} - line ${codelist.line}</a></td>
                 <td>${variableList(codelist.variables)}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function showUnusedCodelists(codelists) {
-      updateSection(
-        "unused-codelists",
-        codelists.sort((a, b) => a.name.localeCompare(b.name)),
-        (codelist) => `
+      function showUnusedCodelists(codelists) {
+        updateSection(
+          "unused-codelists",
+          codelists.sort((a, b) => a.name.localeCompare(b.name)),
+          (codelist) => `
                 <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
                 <td>${codelist.system}</td>
               `,
-      );
-    }
+        );
+      }
 
-    function updateSummary(repoData) {
-      const total = Object.keys(_codelists).length;
-      document.getElementById("codelist-count").textContent = total;
+      function updateSummary(repoData) {
+        const total = Object.keys(_codelists).length;
+        document.getElementById("codelist-count").textContent = total;
 
-      const summaryTable = document.querySelector("main section:nth-child(2) table");
-      summaryTable.innerHTML = "";
+        const summaryTable = document.querySelector("main section:nth-child(2) table");
+        summaryTable.innerHTML = "";
 
-      // Build summary rows with counts
-      const summaryRows = [
-        {
-          status: "error",
-          label: "No events",
-          count: repoData.no_events?.codelists?.length || 0,
-          statusLabel: "ERROR",
-        },
-        {
-          status: "warning",
-          label: "Newer version available",
-          count: repoData.newer_version?.codelists?.length || 0,
-          statusLabel: "WARNING",
-        },
-        {
-          status: "warning",
-          label: "Potentially missing codes",
-          count: repoData.potentially_missing_codes?.codelists?.length || 0,
-          statusLabel: "WARNING",
-        },
-        {
-          status: "warning",
-          label: "Hardcoded codelists",
-          count: repoData.inline_codelists?.codelists?.length || 0,
-          statusLabel: "WARNING",
-        },
-        {
-          status: "info",
-          label: "Unused codelists",
-          count: repoData.unused_codelists?.codelists?.length || 0,
-          statusLabel: "INFO",
-        },
-        {
-          status: "good",
-          label: "No issues found",
-          count: repoData.good?.codelists?.length || 0,
-          statusLabel: "GOOD",
-        },
-      ];
+        // Build summary rows with counts
+        const summaryRows = [
+          {
+            status: "error",
+            label: "No events",
+            count: repoData.no_events?.codelists?.length || 0,
+            statusLabel: "ERROR",
+          },
+          {
+            status: "warning",
+            label: "Newer version available",
+            count: repoData.newer_version?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Potentially missing codes",
+            count: repoData.potentially_missing_codes?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Hardcoded codelists",
+            count: repoData.inline_codelists?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "info",
+            label: "Unused codelists",
+            count: repoData.unused_codelists?.codelists?.length || 0,
+            statusLabel: "INFO",
+          },
+          {
+            status: "good",
+            label: "No issues found",
+            count: repoData.good?.codelists?.length || 0,
+            statusLabel: "GOOD",
+          },
+        ];
 
-      const maxCount = Math.max(...summaryRows.map((row) => row.count), 1); // Avoid division by zero
-      const totalCount = summaryRows.reduce((sum, row) => sum + row.count, 0);
-      summaryRows.forEach((row) => {
-        if (row.count === 0) {
-          return; // Skip rows with zero count
-        }
-        const barWidth = (row.count / maxCount) * 100;
-        const rowClass =
-          row.status === "error"
-            ? "error-row"
-            : row.status === "warning"
-              ? "warn-row"
-              : row.status === "info"
-                ? "info-row"
-                : "good-row";
+        const maxCount = Math.max(...summaryRows.map((row) => row.count), 1); // Avoid division by zero
+        const totalCount = summaryRows.reduce((sum, row) => sum + row.count, 0);
+        summaryRows.forEach((row) => {
+          if (row.count === 0) {
+            return; // Skip rows with zero count
+          }
+          const barWidth = (row.count / maxCount) * 100;
+          const rowClass =
+            row.status === "error"
+              ? "error-row"
+              : row.status === "warning"
+                ? "warn-row"
+                : row.status === "info"
+                  ? "info-row"
+                  : "good-row";
 
-        const tr = document.createElement("tr");
-        tr.className = `problem-row ${rowClass}`;
-        tr.style.setProperty("--bar-width", `${barWidth.toFixed(2)}%`);
+          const tr = document.createElement("tr");
+          tr.className = `problem-row ${rowClass}`;
+          tr.style.setProperty("--bar-width", `${barWidth.toFixed(2)}%`);
 
-        tr.innerHTML = `
+          tr.innerHTML = `
                   <td><span class="status-pill">${row.statusLabel}</span></td>
                   <td>${row.label}</td>
                   <td></td>
                   <td>${row.count}</td>
                 `;
 
-        summaryTable.appendChild(tr);
-      });
-      if (totalCount > Object.keys(_codelists).length) {
-        document.getElementById("count-caveat").classList.remove("hidden");
-      } else {
-        document.getElementById("count-caveat").classList.add("hidden");
-      }
-    }
-
-    let auditData = null;
-    let repoNames = [];
-    let selectedIndex = -1;
-
-    function updateURL(repoName) {
-      const url = new URL(window.location);
-      url.searchParams.set("repo", repoName);
-      window.history.pushState({}, "", url);
-    }
-
-    function displayRepo(repoName, updateHistory = true) {
-      if (!auditData || !auditData.repos[repoName]) {
-        return;
+          summaryTable.appendChild(tr);
+        });
+        if (totalCount > Object.keys(_codelists).length) {
+          document.getElementById("count-caveat").classList.remove("hidden");
+        } else {
+          document.getElementById("count-caveat").classList.add("hidden");
+        }
       }
 
-      const repoData = auditData.repos[repoName];
+      let auditData = null;
+      let repoNames = [];
+      let selectedIndex = -1;
 
-      // Update URL
-      if (updateHistory) {
-        updateURL(repoName);
+      function updateURL(repoName) {
+        const url = new URL(window.location);
+        url.searchParams.set("repo", repoName);
+        window.history.pushState({}, "", url);
       }
 
-      // Update header
-      const repo_name = document.getElementById("repo-name")
-      repo_name.textContent = repoName;
-      repo_name.setAttribute("href", `https://github.com/${repoName}`)
-      document.getElementById("repo-info").classList.remove("hidden");
-      document.getElementById("generated-date").textContent = auditData.generated_at;
+      function displayRepo(repoName, updateHistory = true) {
+        if (!auditData || !auditData.repos[repoName]) {
+          return;
+        }
 
-      // Show main content, hide selector
-      document.getElementById("main-content").classList.remove("hidden");
-      document.querySelector(".snapshot-disclaimer").classList.remove("hidden");
-      document.getElementById("repo-selector").classList.add("hidden");
+        const repoData = auditData.repos[repoName];
 
-      // Reset codelist tracker
-      _codelists = {};
+        // Update URL
+        if (updateHistory) {
+          updateURL(repoName);
+        }
 
-      // Populate sections
-      showGood(repoData.good?.codelists || []);
-      showNoEvents(repoData.no_events?.codelists || []);
-      showNewerVersion(repoData.newer_version?.codelists || []);
-      showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
-      showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
-      showUnusedCodelists(repoData.unused_codelists?.codelists || []);
+        // Update header
+        const repo_name = document.getElementById("repo-name");
+        repo_name.textContent = repoName;
+        repo_name.setAttribute("href", `https://github.com/${repoName}`);
+        document.getElementById("repo-info").classList.remove("hidden");
+        document.getElementById("generated-date").textContent = auditData.generated_at;
 
-      updateSummary(repoData);
-    }
+        // Show main content, hide selector
+        document.getElementById("main-content").classList.remove("hidden");
+        document.querySelector(".snapshot-disclaimer").classList.remove("hidden");
+        document.getElementById("repo-selector").classList.add("hidden");
 
-    function filterRepos(query) {
-      return repoNames.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
-    }
+        // Reset codelist tracker
+        _codelists = {};
 
-    function renderDropdown(filteredRepos) {
-      const dropdown = document.getElementById("dropdown-list");
-      dropdown.innerHTML = "";
-      selectedIndex = -1;
+        // Populate sections
+        showGood(repoData.good?.codelists || []);
+        showNoEvents(repoData.no_events?.codelists || []);
+        showNewerVersion(repoData.newer_version?.codelists || []);
+        showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
+        showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
+        showUnusedCodelists(repoData.unused_codelists?.codelists || []);
 
-      if (filteredRepos.length === 0) {
-        const item = document.createElement("div");
-        item.className = "dropdown-item no-results";
-        item.textContent = "No repositories found";
-        dropdown.appendChild(item);
-      } else {
-        filteredRepos.forEach((repo, index) => {
+        updateSummary(repoData);
+      }
+
+      function filterRepos(query) {
+        return repoNames.filter((name) => name.toLowerCase().includes(query.toLowerCase()));
+      }
+
+      function renderDropdown(filteredRepos) {
+        const dropdown = document.getElementById("dropdown-list");
+        dropdown.innerHTML = "";
+        selectedIndex = -1;
+
+        if (filteredRepos.length === 0) {
           const item = document.createElement("div");
-          item.className = "dropdown-item";
-          item.textContent = repo;
-          item.dataset.index = index;
-          item.addEventListener("click", () => {
-            displayRepo(repo);
-          });
+          item.className = "dropdown-item no-results";
+          item.textContent = "No repositories found";
           dropdown.appendChild(item);
+        } else {
+          filteredRepos.forEach((repo, index) => {
+            const item = document.createElement("div");
+            item.className = "dropdown-item";
+            item.textContent = repo;
+            item.dataset.index = index;
+            item.addEventListener("click", () => {
+              displayRepo(repo);
+            });
+            dropdown.appendChild(item);
+          });
+        }
+
+        dropdown.classList.remove("hidden");
+      }
+
+      function hideDropdown() {
+        document.getElementById("dropdown-list").classList.add("hidden");
+      }
+
+      function setupAutocomplete() {
+        const input = document.getElementById("repo-input");
+        const dropdown = document.getElementById("dropdown-list");
+
+        input.addEventListener("input", (e) => {
+          const query = e.target.value;
+          const filtered = filterRepos(query);
+          renderDropdown(filtered);
+        });
+
+        input.addEventListener("focus", () => {
+          const query = input.value;
+          const filtered = filterRepos(query);
+          renderDropdown(filtered);
+        });
+
+        renderDropdown(repoNames);
+
+        input.addEventListener("keydown", (e) => {
+          const items = dropdown.querySelectorAll(".dropdown-item:not(.no-results)");
+
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
+            updateSelection(items);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedIndex = Math.max(selectedIndex - 1, 0);
+            updateSelection(items);
+          } else if (e.key === "Enter" && selectedIndex >= 0) {
+            e.preventDefault();
+            const selectedRepo = items[selectedIndex].textContent;
+            displayRepo(selectedRepo);
+          } else if (e.key === "Escape") {
+            // hideDropdown();
+          }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (e) => {
+          if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+            hideDropdown();
+          }
         });
       }
 
-      dropdown.classList.remove("hidden");
-    }
-
-    function hideDropdown() {
-      document.getElementById("dropdown-list").classList.add("hidden");
-    }
-
-    function setupAutocomplete() {
-      const input = document.getElementById("repo-input");
-      const dropdown = document.getElementById("dropdown-list");
-
-      input.addEventListener("input", (e) => {
-        const query = e.target.value;
-        const filtered = filterRepos(query);
-        renderDropdown(filtered);
-      });
-
-      input.addEventListener("focus", () => {
-        const query = input.value;
-        const filtered = filterRepos(query);
-        renderDropdown(filtered);
-      });
-
-      renderDropdown(repoNames);
-
-      input.addEventListener("keydown", (e) => {
-        const items = dropdown.querySelectorAll(".dropdown-item:not(.no-results)");
-
-        if (e.key === "ArrowDown") {
-          e.preventDefault();
-          selectedIndex = Math.min(selectedIndex + 1, items.length - 1);
-          updateSelection(items);
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          selectedIndex = Math.max(selectedIndex - 1, 0);
-          updateSelection(items);
-        } else if (e.key === "Enter" && selectedIndex >= 0) {
-          e.preventDefault();
-          const selectedRepo = items[selectedIndex].textContent;
-          displayRepo(selectedRepo);
-        } else if (e.key === "Escape") {
-          // hideDropdown();
-        }
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener("click", (e) => {
-        if (!input.contains(e.target) && !dropdown.contains(e.target)) {
-          hideDropdown();
-        }
-      });
-    }
-
-    function updateSelection(items) {
-      items.forEach((item, index) => {
-        if (index === selectedIndex) {
-          item.classList.add("active");
-          item.scrollIntoView({ block: "nearest" });
-        } else {
-          item.classList.remove("active");
-        }
-      });
-    }
-
-    fetchAuditData().then((data) => {
-      auditData = data;
-      repoNames = Object.keys(data.repos).sort();
-
-      setupAutocomplete();
-
-      // Check URL for repo parameter
-      const urlParams = new URLSearchParams(window.location.search);
-      const repoParam = urlParams.get("repo");
-
-      if (repoParam && data.repos[repoParam]) {
-        // Load repo from URL parameter
-        displayRepo(repoParam, false);
-      } else if (repoNames.length === 1) {
-        // Auto-select if only one repo
-        displayRepo(repoNames[0]);
+      function updateSelection(items) {
+        items.forEach((item, index) => {
+          if (index === selectedIndex) {
+            item.classList.add("active");
+            item.scrollIntoView({ block: "nearest" });
+          } else {
+            item.classList.remove("active");
+          }
+        });
       }
 
-      // Handle browser back/forward buttons
-      window.addEventListener("popstate", () => {
+      fetchAuditData().then((data) => {
+        auditData = data;
+        repoNames = Object.keys(data.repos).sort();
+
+        setupAutocomplete();
+
+        // Check URL for repo parameter
         const urlParams = new URLSearchParams(window.location.search);
         const repoParam = urlParams.get("repo");
 
         if (repoParam && data.repos[repoParam]) {
+          // Load repo from URL parameter
           displayRepo(repoParam, false);
-        } else {
-          // Show repo selector
-          document.getElementById("main-content").classList.add("hidden");
-          document.querySelector(".snapshot-disclaimer").classList.add("hidden");
-          document.getElementById("repo-selector").classList.remove("hidden");
-          document.getElementById("repo-info").classList.add("hidden");
+        } else if (repoNames.length === 1) {
+          // Auto-select if only one repo
+          displayRepo(repoNames[0]);
         }
-      });
-    });
-  </script>
-</body>
 
+        // Handle browser back/forward buttons
+        window.addEventListener("popstate", () => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const repoParam = urlParams.get("repo");
+
+          if (repoParam && data.repos[repoParam]) {
+            displayRepo(repoParam, false);
+          } else {
+            // Show repo selector
+            document.getElementById("main-content").classList.add("hidden");
+            document.querySelector(".snapshot-disclaimer").classList.add("hidden");
+            document.getElementById("repo-selector").classList.remove("hidden");
+            document.getElementById("repo-info").classList.add("hidden");
+          }
+        });
+      });
+    </script>
+  </body>
 </html>
