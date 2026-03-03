@@ -4,6 +4,9 @@
 #   just run     # run the Flask app
 #   just test          # run tests (automatically starts/stops server)
 
+export VIRTUAL_ENV  := `echo ${VIRTUAL_ENV:-.venv}`
+export BIN := VIRTUAL_ENV + "/bin"
+
 _check_venv:
   #!/usr/bin/env bash
 
@@ -36,8 +39,17 @@ _check_venv:
 clean:
   rm -rf .venv
 
-devenv: _check_venv
+devenv: _check_venv && install-precommit
   uv sync --inexact --extra dev || true
+  npm install --include=dev
+
+# ensure precommit is installed
+install-precommit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    BASE_DIR=$(git rev-parse --show-toplevel)
+    test -f $BASE_DIR/.git/hooks/pre-commit || uv run pre-commit install
 
 run: devenv
   #!/usr/bin/env bash
@@ -55,7 +67,7 @@ test *args: devenv
   if [ -z "$PORT" ]; then
     PORT="5001"
   fi
-  
+
   # Check if Flask server is already running on the specified port
   SERVER_RUNNING=0
   if lsof -i :$PORT > /dev/null 2>&1; then
@@ -64,12 +76,12 @@ test *args: devenv
     kill $(lsof -t -i :$PORT) 2>/dev/null || true
     sleep 1
   fi
-  
+
   # Start Flask server in background
   echo "Starting Flask server on port $PORT..."
   FLASK_APP=app.py flask run --host=127.0.0.1 --port=$PORT > /tmp/flask-test.log 2>&1 &
   FLASK_PID=$!
-  
+
   # Wait for server to be ready
   echo "Waiting for server to start..."
   for i in {1..10}; do
@@ -79,29 +91,35 @@ test *args: devenv
     fi
     sleep 1
   done
-  
+
   # Verify server is actually running
   if ! lsof -i :$PORT > /dev/null 2>&1; then
     echo "Error: Server failed to start. Check /tmp/flask-test.log for details."
     exit 1
   fi
-  
+
   # Run tests
   echo "Running tests..."
   pytest tests/test_codelist_explorer.py -v --base-url="http://127.0.0.1:$PORT" {{ args }} || TEST_EXIT=$?
-  
+
   # Cleanup: kill the Flask server we started
   echo "Stopping Flask server (PID: $FLASK_PID)..."
   kill $FLASK_PID 2>/dev/null || true
   # Also kill by port in case PID changed
   kill $(lsof -t -i :$PORT) 2>/dev/null || true
-  
+
   # Exit with test result code
   exit ${TEST_EXIT:-0}
+
+check:
+    uv run ruff check .
+    uv run ruff format --check .
+    npx prettier --check 'templates/**/*.html'
 
 fix:
     uv run ruff check --fix .
     uv run ruff format .
+    npx prettier --write 'templates/**/*.html'
 
 create:
     #!/usr/bin/env bash
