@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -166,7 +166,7 @@
         document.write(
           '<pre style="margin: 0; padding: 20px; font-family: monospace;">' +
             JSON.stringify(dataSources, null, 2) +
-            "</pre>"
+            "</pre>",
         );
         document.close();
 
@@ -221,10 +221,12 @@
       @layer theme {
         :root,
         :host {
-          --font-sans: Public Sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+          --font-sans:
+            Public Sans, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
             "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-          --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-            "Courier New", monospace;
+          --font-mono:
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+            monospace;
           --color-red-50: oklch(97.1% 0.013 17.38);
           --color-red-400: oklch(70.4% 0.191 22.216);
           --color-red-700: oklch(50.5% 0.213 27.518);
@@ -574,23 +576,23 @@
           line-height: 1.5rem;
         }
         :is(
-            [type="text"],
-            input:where(:not([type])),
-            [type="email"],
-            [type="url"],
-            [type="password"],
-            [type="number"],
-            [type="date"],
-            [type="datetime-local"],
-            [type="month"],
-            [type="search"],
-            [type="tel"],
-            [type="time"],
-            [type="week"],
-            [multiple],
-            textarea,
-            select
-          ):focus {
+          [type="text"],
+          input:where(:not([type])),
+          [type="email"],
+          [type="url"],
+          [type="password"],
+          [type="number"],
+          [type="date"],
+          [type="datetime-local"],
+          [type="month"],
+          [type="search"],
+          [type="tel"],
+          [type="time"],
+          [type="week"],
+          [multiple],
+          textarea,
+          select
+        ):focus {
           outline-offset: 2px;
           --tw-ring-inset: var(--tw-empty);
           --tw-ring-offset-width: 0px;
@@ -1085,7 +1087,9 @@
         }
         .prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
           color: var(--tw-prose-kbd);
-          box-shadow: 0 0 0 1px var(--tw-prose-kbd-shadows), 0 3px 0 var(--tw-prose-kbd-shadows);
+          box-shadow:
+            0 0 0 1px var(--tw-prose-kbd-shadows),
+            0 3px 0 var(--tw-prose-kbd-shadows);
           padding-top: 0.1875em;
           padding-inline-end: 0.375em;
           padding-bottom: 0.1875em;
@@ -1880,35 +1884,41 @@
           text-underline-offset: 2px;
         }
         .shadow-lg {
-          --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, #0000001a),
+          --tw-shadow:
+            0 10px 15px -3px var(--tw-shadow-color, #0000001a),
             0 4px 6px -4px var(--tw-shadow-color, #0000001a);
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-            var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+            var(--tw-ring-shadow), var(--tw-shadow);
         }
         .shadow-sm {
-          --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a),
+          --tw-shadow:
+            0 1px 3px 0 var(--tw-shadow-color, #0000001a),
             0 1px 2px -1px var(--tw-shadow-color, #0000001a);
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-            var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+            var(--tw-ring-shadow), var(--tw-shadow);
         }
         .shadow-xs {
           --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-            var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+            var(--tw-ring-shadow), var(--tw-shadow);
         }
         .ring-1 {
           --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width))
             var(--tw-ring-color, currentcolor);
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-            var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+            var(--tw-ring-shadow), var(--tw-shadow);
         }
         .ring-black {
           --tw-ring-color: var(--color-black);
         }
         .transition-colors {
-          transition-property: color, background-color, border-color, outline-color,
-            text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via,
-            --tw-gradient-to;
+          transition-property:
+            color, background-color, border-color, outline-color, text-decoration-color, fill,
+            stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
           transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
           transition-duration: var(--tw-duration, var(--default-transition-duration));
         }
@@ -1927,8 +1937,8 @@
           display: flex;
         }
         .group-open\/sidebar\:bg-gray-100:is(
-            :where(.group\/sidebar):is([open], :popover-open, :open) *
-          ) {
+          :where(.group\/sidebar):is([open], :popover-open, :open) *
+        ) {
           background-color: var(--color-gray-100);
         }
         @media (hover: hover) {
@@ -2061,8 +2071,9 @@
         .focus\:ring-2:focus {
           --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width))
             var(--tw-ring-color, currentcolor);
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-            var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+            var(--tw-ring-shadow), var(--tw-shadow);
         }
         .focus\:ring-oxford-400:focus {
           --tw-ring-color: var(--color-oxford-400);
@@ -2244,10 +2255,12 @@
             line-height: var(--tw-leading, var(--text-xl--line-height));
           }
           .md\:shadow-sm {
-            --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, #0000001a),
+            --tw-shadow:
+              0 1px 3px 0 var(--tw-shadow-color, #0000001a),
               0 1px 2px -1px var(--tw-shadow-color, #0000001a);
-            box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
-              var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            box-shadow:
+              var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
+              var(--tw-ring-shadow), var(--tw-shadow);
           }
         }
         @media (min-width: 64rem) {

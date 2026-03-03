@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -18,7 +18,8 @@
       body {
         margin: 0;
         font-size: var(--base-font);
-        font-family: system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial,
+        font-family:
+          system-ui, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, Helvetica, Arial,
           "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
           "Noto Color Emoji";
       }
@@ -478,7 +479,9 @@
         z-index: 9999;
         visibility: hidden;
         opacity: 0;
-        transition: visibility 0s linear 0.2s, opacity 0.2s ease-in-out;
+        transition:
+          visibility 0s linear 0.2s,
+          opacity 0.2s ease-in-out;
       }
       #loading-overlay.show {
         visibility: visible;
@@ -581,7 +584,7 @@
         const st = currentState();
         const desiredVariant = st.variant || "both";
         const variantInput = document.querySelector(
-          `input[name="map-variant"][value="${desiredVariant}"]`
+          `input[name="map-variant"][value="${desiredVariant}"]`,
         );
         if (variantInput) {
           variantInput.checked = true;
@@ -698,7 +701,7 @@
         console.log(
           `[descendants] precomputed for ${
             neededSn.size
-          } needed SNOMED codes, total descendant refs ${totalDesc}, time ${(t1 - t0).toFixed(1)}ms`
+          } needed SNOMED codes, total descendant refs ${totalDesc}, time ${(t1 - t0).toFixed(1)}ms`,
         );
       }
 
@@ -737,12 +740,12 @@
       // Recalculate on resize (debounced)
       window.addEventListener(
         "resize",
-        debounce(() => adjustTableHeights(), 150)
+        debounce(() => adjustTableHeights(), 150),
       );
 
       function populateSelectors() {
         const items = Object.values(window.bundles).sort((a, b) =>
-          a[`gbd_name`].localeCompare(b[`gbd_name`])
+          a[`gbd_name`].localeCompare(b[`gbd_name`]),
         );
 
         CONFIG.elements.select.innerHTML = items
@@ -786,7 +789,7 @@
         CONFIG.elements.toggleView.addEventListener("click", (ev) => {
           ev.preventDefault();
           console.log(
-            `[toggle] Clicked toggle, current isHierarchyView: ${CONFIG.isHierarchyView}`
+            `[toggle] Clicked toggle, current isHierarchyView: ${CONFIG.isHierarchyView}`,
           );
           CONFIG.isHierarchyView = !CONFIG.isHierarchyView;
           console.log(`[toggle] New isHierarchyView: ${CONFIG.isHierarchyView}`);
@@ -1107,11 +1110,11 @@
             const isChild = childMap.has(r.snomed);
             const trClass = isChild ? "child-row" : "";
             return `<tr class="${trClass}"><td class="snomed">${escapeHtml(
-              r.snomed
+              r.snomed,
             )}</td><td class="snomed-desc">${escapeHtml(
-              r.snomed_desc || ""
+              r.snomed_desc || "",
             )}</td><td>${icdSample}</td><td class="code">${r.x}/${r.y} (${r.pct.toFixed(
-              1
+              1,
             )}%)</td>${descHtml}${usageHtml}${totalUsageHtml}</tr>`;
           })
           .join("");
@@ -1371,7 +1374,7 @@
         }
         const newRootCount = newRoots.length;
         console.log(
-          `[renderHierarchy] Found ${originalRootCount} original roots, ${newRootCount} roots after adding parents`
+          `[renderHierarchy] Found ${originalRootCount} original roots, ${newRootCount} roots after adding parents`,
         );
 
         function compareByDescription(a, b) {
@@ -1503,7 +1506,7 @@
 
         console.log(
           `[renderHierarchy] Found ${rootNodes.length} root nodes:`,
-          rootNodes.slice(0, 3)
+          rootNodes.slice(0, 3),
         );
         console.log(`[renderHierarchy] Total codelist SNOMED codes: ${codelistSnList.length}`);
 
@@ -1515,7 +1518,7 @@
             trees.push(tree);
             console.log(
               `[renderHierarchy] Built tree for root ${root}, children count:`,
-              tree.children.length
+              tree.children.length,
             );
           }
         }
@@ -1589,7 +1592,7 @@
             const pctText = node.descendantsPct.toFixed(1);
             const coverageText = `${descCovered}/${descTotal} (${pctText}%)`;
             childCoverageHtml = `<span class="hierarchy-children-coverage">${escapeHtml(
-              coverageText
+              coverageText,
             )}</span>`;
           }
 
@@ -1644,12 +1647,12 @@
             <button id="parent-toggle" class="pure-button pure-button-primary${
               newRootCount === originalRootCount ? " pure-button-disabled" : ""
             }" ${
-          newRootCount === originalRootCount
-            ? 'disabled title="No parent codes meet the threshold"'
-            : `title="Show parent codes where ≥${(pcThreshold * 100).toFixed(
-                0
-              )}% of their children are in the codelist"`
-        }>
+              newRootCount === originalRootCount
+                ? 'disabled title="No parent codes meet the threshold"'
+                : `title="Show parent codes where ≥${(pcThreshold * 100).toFixed(
+                    0,
+                  )}% of their children are in the codelist"`
+            }>
               ${CONFIG.isParentView ? "Revert to original roots" : "Group to possible parents"}
             </button>
             <label class="h4">
@@ -1943,8 +1946,8 @@
         }
         console.log(
           `[fetch] ${label} network ${(t1 - t0).toFixed(1)}ms parse ${(t2 - t1).toFixed(
-            1
-          )}ms total ${(t2 - t0).toFixed(1)}ms ~${sizeKB}KB`
+            1,
+          )}ms total ${(t2 - t0).toFixed(1)}ms ~${sizeKB}KB`,
         );
         return json;
       }
@@ -1987,7 +1990,7 @@
         }
         const t1 = performance.now();
         console.log(
-          `[preprocessGBD] objects=${Object.keys(obj).length} time ${(t1 - t0).toFixed(1)}ms`
+          `[preprocessGBD] objects=${Object.keys(obj).length} time ${(t1 - t0).toFixed(1)}ms`,
         );
         return codelists;
       }
@@ -2023,7 +2026,7 @@
         console.log(
           `[buildVariantMaps] snomedEntries=${Object.keys(rawSnomed).length} icdEntries=${
             Object.keys(rawIcd).length
-          } time ${(t1 - t0).toFixed(1)}ms`
+          } time ${(t1 - t0).toFixed(1)}ms`,
         );
         return result;
       }
@@ -2085,7 +2088,7 @@
         inp.addEventListener("change", () => {
           const v = document.querySelector('input[name="map-variant"]:checked').value;
           setVariant(v);
-        })
+        }),
       );
 
       initialLoad();

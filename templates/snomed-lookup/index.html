@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -7,7 +7,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       body {
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial;
       }
     </style>
   </head>
@@ -145,7 +152,7 @@
               for (const p of parents) {
                 const term = snomedMap && snomedMap[p] ? snomedMap[p] : "—";
                 html += `<tr><td class="py-1 font-mono text-xs text-gray-700">${escapeHtml(
-                  p
+                  p,
                 )}</td><td class="py-1 text-xs text-gray-800">${escapeHtml(term)}</td></tr>`;
               }
             } else {
@@ -158,7 +165,7 @@
               for (const c of children) {
                 const term = snomedMap && snomedMap[c] ? snomedMap[c] : "—";
                 html += `<tr><td class="py-1 font-mono text-xs text-gray-700">${escapeHtml(
-                  c
+                  c,
                 )}</td><td class="py-1 text-xs text-gray-800">${escapeHtml(term)}</td></tr>`;
               }
             } else {
@@ -267,7 +274,7 @@
                       <td class="py-2 px-3">${escapeHtml(row.code)}</td>
                       <td class="py-2 px-3">${escapeHtml(row.term)}</td>
                       <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
-                    </tr>`
+                    </tr>`,
                     )
                     .join("");
 
@@ -290,8 +297,8 @@
                 out.innerHTML = `
                   <div class="mb-3 text-sm text-gray-600">
                     ${totalCount} code${
-                  totalCount !== 1 ? "s" : ""
-                } (${activeCount} active, ${inactiveCount} inactive)
+                      totalCount !== 1 ? "s" : ""
+                    } (${activeCount} active, ${inactiveCount} inactive)
                   </div>
                   <div class="border-b border-gray-200">
                     <div class="flex gap-2" role="tablist">
@@ -347,7 +354,7 @@
                           <td class="py-2 px-3">${escapeHtml(row.code)}</td>
                           <td class="py-2 px-3">${escapeHtml(row.term)}</td>
                           <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
-                        </tr>`
+                        </tr>`,
                         )
                         .join("");
                     });
@@ -364,7 +371,7 @@
                       <td class="py-2 px-3">${escapeHtml(row.code)}</td>
                       <td class="py-2 px-3">${escapeHtml(row.term)}</td>
                       <td class="py-2 px-3 text-right">${row.usageDisplay}</td>
-                    </tr>`
+                    </tr>`,
                     )
                     .join("");
                 }
