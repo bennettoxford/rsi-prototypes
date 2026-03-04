@@ -427,6 +427,16 @@
           min-width: 60px;
         }
       }
+
+      code {
+        font-family: Consolas, monospace;
+        font-size: 0.9em;
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        color: #111827;
+        padding: 0.25em 0.5em;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+      }
     </style>
   </head>
 
@@ -641,13 +651,89 @@
             check them for issues.
           </p>
           <p class="issue">
-            You should consider moving them to OpenCodelists and importing them into the study code
-            instead.
+            You should consider moving these codelists to OpenCodelists and importing them into the
+            study code instead.
           </p>
           <table>
             <thead>
               <tr>
                 <th>Codes</th>
+                <th>File location</th>
+                <th>Variables using this codelist</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="unintentional-local-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Unintentional local codelists
+            <span id="unintentional-local-codelists-count" class="number-pill warn"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists live locally in the study repo, rather than being imported from
+            OpenCodelists. This makes them harder to review and update. They are located inside the
+            <code>codelists/</code> directory which is against our
+            <a
+              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+              target="_blank"
+              >best practice advice</a
+            >
+            and will cause the GitHub action checks to fail whenever you update your code.
+          </p>
+          <p class="issue">
+            You should consider moving these codelists to OpenCodelists. If you need to keep them as
+            local codelists then you should move them to a <code>local_codelists</code> directory as
+            detailed
+            <a
+              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+              target="_blank"
+              >here</a
+            >.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>File location</th>
+                <th>Variables using this codelist</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <details id="local-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--info); color: white; margin-right: 0.5rem"
+              >INFO</span
+            >Local codelists
+            <span id="local-codelists-count" class="number-pill info"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists live locally in the study repo, rather than being imported from
+            OpenCodelists. This makes them harder to review and update. However, they have been
+            correctly located outside of the <code>codelists/</code> directory so will not interfere
+            with the <code>opensafely codelist update</code> command as detailed
+            <a
+              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+              target="_blank"
+              >here</a
+            >.
+          </p>
+          <table>
+            <thead>
+              <tr>
                 <th>File location</th>
                 <th>Variables using this codelist</th>
               </tr>
@@ -1065,6 +1151,28 @@
         );
       }
 
+      function showUnintentionalLocalCodelists(codelists) {
+        updateSection(
+          "unintentional-local-codelists",
+          codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
+          (codelist) => `
+                <td style="text-wrap:nowrap"><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file}</a></td>
+                <td>${variableList(codelist.variables)}</td>
+              `,
+        );
+      }
+
+      function showLocalCodelists(codelists) {
+        updateSection(
+          "local-codelists",
+          codelists.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
+          (codelist) => `
+                <td style="text-wrap:nowrap"><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.file}</a></td>
+                <td>${variableList(codelist.variables)}</td>
+              `,
+        );
+      }
+
       function showUnusedCodelists(codelists) {
         updateSection(
           "unused-codelists",
@@ -1108,6 +1216,18 @@
             label: "Hardcoded codelists",
             count: repoData.inline_codelists?.codelists?.length || 0,
             statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Unintentional local codelists",
+            count: repoData.unintentional_local_codelists?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "info",
+            label: "Local codelists",
+            count: repoData.local_codelists?.codelists?.length || 0,
+            statusLabel: "INFO",
           },
           {
             status: "info",
@@ -1202,6 +1322,8 @@
         showNewerVersion(repoData.newer_version?.codelists || []);
         showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
         showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
+        showUnintentionalLocalCodelists(repoData.unintentional_local_codelists?.codelists || []);
+        showLocalCodelists(repoData.local_codelists?.codelists || []);
         showUnusedCodelists(repoData.unused_codelists?.codelists || []);
 
         updateSummary(repoData);

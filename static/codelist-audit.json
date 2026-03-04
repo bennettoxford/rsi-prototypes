@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-03-03 16:06:37",
+  "generated_at": "2026-03-04 16:23:49",
   "latest_releases": {
     "bnf": "86 (2024-09-02) (valid from 2024-09-02)",
     "ctv3": "2018-04-01 with TPP extensions 2022-11-16 (valid from 2022-11-16)",
@@ -55,6 +55,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -62,6 +65,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -136,6 +142,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -206,6 +215,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -675,6 +687,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": []
@@ -1396,6 +1411,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -2040,6 +2058,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -2761,6 +2782,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -2983,6 +3007,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -2990,6 +3017,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -3038,6 +3068,9 @@
         ]
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -3175,6 +3208,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -3236,6 +3272,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -3286,6 +3325,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -3600,6 +3642,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -3607,6 +3652,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -3718,6 +3766,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -3725,6 +3776,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -3799,6 +3853,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -3806,6 +3863,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -3916,6 +3976,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -3955,6 +4018,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -3973,6 +4039,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -3980,6 +4049,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -4231,6 +4303,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -5163,6 +5238,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -5265,6 +5343,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -5272,6 +5353,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -5441,6 +5525,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -5448,6 +5535,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -5774,6 +5864,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -5781,6 +5874,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -5792,6 +5888,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -5816,6 +5915,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": []
       }
@@ -5827,6 +5929,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -5834,6 +5939,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -5872,6 +5980,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -5879,6 +5990,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -5903,6 +6017,9 @@
         ]
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -6216,6 +6333,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -6240,6 +6360,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -6247,6 +6370,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -6258,6 +6384,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -6331,6 +6460,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": []
       }
@@ -6359,6 +6491,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -6366,6 +6501,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -6910,6 +7048,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -7305,6 +7446,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -7503,6 +7647,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -7510,6 +7657,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -7523,6 +7673,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -7530,6 +7683,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -7564,9 +7720,9 @@
             }
           },
           {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
+            "name": "Renal replacement therapy",
+            "system": "ctv3",
+            "system_release": "unknown",
             "url": "https://www.opencodelists.org/codelist/opensafely/chronic-kidney-disease/2020-04-14/",
             "variables": {
               "analysis/dataset_definition.py": {
@@ -7664,6 +7820,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -8109,6 +8268,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -8247,6 +8409,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -8310,6 +8475,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": []
       }
@@ -8321,6 +8489,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -8328,6 +8499,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -8408,6 +8582,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -8415,6 +8592,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -8426,6 +8606,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -8614,6 +8797,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -8813,6 +8999,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -8820,6 +9009,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -8831,6 +9023,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -8878,6 +9073,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": []
@@ -8955,6 +9153,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -9494,6 +9695,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -9774,6 +9978,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -9820,6 +10027,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -9973,12 +10183,17 @@
                 ]
               }
             }
-          },
+          }
+        ]
+      },
+      "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
+        "codelists": [
           {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistlocal_codelists/phc-lowergi-endoscopy-hrg.csv",
+            "file": "local_codelists/phc-lowergi-endoscopy-hrg.csv",
+            "url": "https://github.com/opensafely/mainroute_cancer/blob/750f9804609c613eff525a31b356582960078508/local_codelists/phc-lowergi-endoscopy-hrg.csv",
             "variables": {
               "analysis/referral_test.py": {
                 "github_url": "https://github.com/opensafely/mainroute_cancer/blob/750f9804609c613eff525a31b356582960078508/analysis/referral_test.py",
@@ -9992,9 +10207,6 @@
             }
           }
         ]
-      },
-      "inline_codelists": {
-        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -10167,6 +10379,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -10191,6 +10406,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -10198,6 +10416,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -10889,6 +11110,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -11865,6 +12089,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -12183,6 +12410,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -12204,6 +12434,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -12229,6 +12462,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -12236,6 +12472,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -12334,6 +12573,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -12341,6 +12583,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -12576,6 +12821,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -12712,6 +12960,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -12763,9 +13014,9 @@
             "url": "https://www.opencodelists.org/codelist/opensafely/chronic-inflammatory-demyelinating-polyneuropathy-cidp/38550e49/"
           },
           {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
+            "name": "Renal replacement therapy",
+            "system": "ctv3",
+            "system_release": "unknown",
             "url": "https://www.opencodelists.org/codelist/opensafely/chronic-kidney-disease/2020-04-14/"
           },
           {
@@ -13073,6 +13324,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -13208,6 +13462,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -13600,6 +13857,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -13826,6 +14086,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -14000,6 +14263,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -14066,6 +14332,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -14139,6 +14408,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -14146,6 +14418,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -14172,6 +14447,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -14179,6 +14457,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -14340,6 +14621,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -14378,6 +14662,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -14445,6 +14732,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -14452,6 +14742,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -14514,6 +14807,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -14521,6 +14817,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -14549,6 +14848,9 @@
         ]
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -14911,6 +15213,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -14933,6 +15238,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -14989,6 +15297,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -15164,6 +15475,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -15171,6 +15485,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -15731,6 +16048,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -15738,6 +16058,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -16286,6 +16609,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -16293,6 +16619,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -16817,6 +17146,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -16824,6 +17156,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -17444,6 +17779,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -17451,6 +17789,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -18190,6 +18531,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -18415,6 +18759,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -19211,18 +19558,6 @@
       "good": {
         "codelists": [
           {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-cancer-excluding-lung-and-haematological-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/analysis/dataset_definition.py",
-                "variables": ["cancer_opensafely_snomed", "had_solid_cancer", "solid_cancer"]
-              }
-            }
-          },
-          {
             "name": "Dialysis OPCS-4",
             "system": "opcs4",
             "system_release": "unknown",
@@ -19259,18 +19594,6 @@
                   "is_codelist_highrisk",
                   "is_codelist_highrisk_ever"
                 ]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-ethnicity-snomed-0removed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/analysis/dataset_definition.py",
-                "variables": ["ethnicity", "latest_ethnicity_code"]
               }
             }
           },
@@ -19724,6 +20047,9 @@
             }
           }
         ]
+      },
+      "local_codelists": {
+        "codelists": []
       },
       "newer_version": {
         "codelists": [
@@ -20390,6 +20716,30 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": [
+          {
+            "file": "codelists/opensafely-cancer-excluding-lung-and-haematological-snomed.csv",
+            "url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/codelists/opensafely-cancer-excluding-lung-and-haematological-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/analysis/dataset_definition.py",
+                "variables": ["cancer_opensafely_snomed", "had_solid_cancer", "solid_cancer"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-ethnicity-snomed-0removed.csv",
+            "url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/codelists/opensafely-ethnicity-snomed-0removed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/prophy_effects_Sotro_Molnup/blob/27fafcb2ee96084780df42b0f3d5e0315d267188/analysis/dataset_definition.py",
+                "variables": ["ethnicity", "latest_ethnicity_code"]
+              }
+            }
+          }
+        ]
+      },
       "unused_codelists": {
         "codelists": []
       }
@@ -20399,6 +20749,9 @@
         "codelists": []
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -20524,6 +20877,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": [
           {
@@ -20554,6 +20910,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -20561,6 +20920,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -20574,6 +20936,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -20581,6 +20946,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -20594,6 +20962,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -20601,6 +20972,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -20637,6 +21011,9 @@
         ]
       },
       "inline_codelists": {
+        "codelists": []
+      },
+      "local_codelists": {
         "codelists": []
       },
       "newer_version": {
@@ -20990,6 +21367,9 @@
           }
         ]
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": []
       }
@@ -21001,6 +21381,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -21008,6 +21391,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -21021,6 +21407,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -21030,474 +21419,16 @@
       "potentially_missing_codes": {
         "codelists": []
       },
+      "unintentional_local_codelists": {
+        "codelists": []
+      },
       "unused_codelists": {
         "codelists": []
       }
     },
     "opensafely/tocilizumab_and_sarilumab": {
       "good": {
-        "codelists": [
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-chemotherapy-or-radiotherapy-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["cancer_opensafely_snomed_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/user-bangzheng-cancer-excluding-lung-and-haematological-snomed-new.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["cancer_opensafely_snomed_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-lung-cancer-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["cancer_opensafely_snomed_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-chronic-cardiac-disease-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["chronic_cardiac_disease"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-chronic-respiratory-disease-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["chronic_respiratory_disease"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/user-Louis-ckd-stage.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["ckd_primis_stage"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-ckd-stage-5-snomed-ct.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["ckd_stage_5_nhsd"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-ckd-stage-5-icd-10.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["ckd_stage_5_nhsd"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/primis-covid19-vacc-uptake-ckd35.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["ckd_stages_3_5"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-covid-identification-in-primary-care-probable-covid-sequelae.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-covid-identification-in-primary-care-probable-covid-positive-test.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-covid-identification-in-primary-care-probable-covid-clinical-code.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-diabetes-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["diabetes"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-ethnicity-snomed-0removed-2e641f61.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["ethnicity"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-haematopoietic-stem-cell-transplant-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-haematopoietic-stem-cell-transplant-icd-10.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-haematopoietic-stem-cell-transplant-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-haematological-malignancies-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-haematological-malignancies-icd-10.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-sickle-spl-atriskv4-snomed-ct.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-sickle-spl-hes-icd-10.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["haematological_disease_nhsd_ever"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/opensafely-hypertension-snomed.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["hypertension"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-immunosuppresant-drugs-pra-dmd.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["immunosuppresant_drugs_nhsd"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/user-bangzheng-nhsd-immunosupression-pcdcluster-snomed-ct-new.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["immunosupression_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-liver-cirrhosis.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["liver_disease_nhsd"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-liver-cirrhosis-icd-10.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["liver_disease_nhsd"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-oral-steroid-drugs-pra-dmd.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": [
-                  "oral_steroid_drug_nhsd_12m_count",
-                  "oral_steroid_drug_nhsd_3m_count",
-                  "oral_steroid_drugs_nhsd"
-                ]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/user-bangzheng-nhsd-transplant-spl-atriskv4-snomed-ct-new.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-replacement-of-organ-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-thymus-gland-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-conjunctiva-y-codes-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-conjunctiva-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-stomach-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-ileum_1-y-codes-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-ileum_1-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-ileum_2-y-codes-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          },
-          {
-            "name": "<LOOKUP_FAILED>",
-            "system": "<LOOKUP_FAILED>",
-            "system_release": "<LOOKUP_FAILED>",
-            "url": "https://www.opencodelists.org/codelistcodelists/nhsd-transplant-ileum_2-spl-hes-opcs4.csv",
-            "variables": {
-              "analysis/dataset_definition.py": {
-                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
-                "variables": ["solid_organ_transplant_nhsd_new"]
-              }
-            }
-          }
-        ]
+        "codelists": []
       },
       "inline_codelists": {
         "codelists": [
@@ -21515,6 +21446,9 @@
           }
         ]
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -21523,6 +21457,394 @@
       },
       "potentially_missing_codes": {
         "codelists": []
+      },
+      "unintentional_local_codelists": {
+        "codelists": [
+          {
+            "file": "codelists/opensafely-chemotherapy-or-radiotherapy-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-chemotherapy-or-radiotherapy-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["cancer_opensafely_snomed_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/user-bangzheng-cancer-excluding-lung-and-haematological-snomed-new.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/user-bangzheng-cancer-excluding-lung-and-haematological-snomed-new.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["cancer_opensafely_snomed_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-lung-cancer-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-lung-cancer-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["cancer_opensafely_snomed_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-chronic-cardiac-disease-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-chronic-cardiac-disease-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["chronic_cardiac_disease"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-chronic-respiratory-disease-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-chronic-respiratory-disease-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["chronic_respiratory_disease"]
+              }
+            }
+          },
+          {
+            "file": "codelists/user-Louis-ckd-stage.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/user-Louis-ckd-stage.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["ckd_primis_stage"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-ckd-stage-5-snomed-ct.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-ckd-stage-5-snomed-ct.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["ckd_stage_5_nhsd"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-ckd-stage-5-icd-10.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-ckd-stage-5-icd-10.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["ckd_stage_5_nhsd"]
+              }
+            }
+          },
+          {
+            "file": "codelists/primis-covid19-vacc-uptake-ckd35.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/primis-covid19-vacc-uptake-ckd35.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["ckd_stages_3_5"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-covid-identification-in-primary-care-probable-covid-sequelae.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-covid-identification-in-primary-care-probable-covid-sequelae.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-covid-identification-in-primary-care-probable-covid-positive-test.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-covid-identification-in-primary-care-probable-covid-positive-test.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-covid-identification-in-primary-care-probable-covid-clinical-code.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-covid-identification-in-primary-care-probable-covid-clinical-code.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["covid_primary_care_date", "covid_primary_care_date00"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-diabetes-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-diabetes-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["diabetes"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-ethnicity-snomed-0removed-2e641f61.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-ethnicity-snomed-0removed-2e641f61.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["ethnicity"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-haematopoietic-stem-cell-transplant-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-haematopoietic-stem-cell-transplant-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-haematopoietic-stem-cell-transplant-icd-10.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-haematopoietic-stem-cell-transplant-icd-10.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-haematopoietic-stem-cell-transplant-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-haematopoietic-stem-cell-transplant-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-haematological-malignancies-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-haematological-malignancies-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-haematological-malignancies-icd-10.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-haematological-malignancies-icd-10.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-sickle-spl-atriskv4-snomed-ct.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-sickle-spl-atriskv4-snomed-ct.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-sickle-spl-hes-icd-10.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-sickle-spl-hes-icd-10.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["haematological_disease_nhsd_ever"]
+              }
+            }
+          },
+          {
+            "file": "codelists/opensafely-hypertension-snomed.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/opensafely-hypertension-snomed.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["hypertension"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-immunosuppresant-drugs-pra-dmd.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-immunosuppresant-drugs-pra-dmd.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["immunosuppresant_drugs_nhsd"]
+              }
+            }
+          },
+          {
+            "file": "codelists/user-bangzheng-nhsd-immunosupression-pcdcluster-snomed-ct-new.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/user-bangzheng-nhsd-immunosupression-pcdcluster-snomed-ct-new.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["immunosupression_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-liver-cirrhosis.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-liver-cirrhosis.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["liver_disease_nhsd"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-liver-cirrhosis-icd-10.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-liver-cirrhosis-icd-10.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["liver_disease_nhsd"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-oral-steroid-drugs-pra-dmd.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-oral-steroid-drugs-pra-dmd.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": [
+                  "oral_steroid_drug_nhsd_12m_count",
+                  "oral_steroid_drug_nhsd_3m_count",
+                  "oral_steroid_drugs_nhsd"
+                ]
+              }
+            }
+          },
+          {
+            "file": "codelists/user-bangzheng-nhsd-transplant-spl-atriskv4-snomed-ct-new.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/user-bangzheng-nhsd-transplant-spl-atriskv4-snomed-ct-new.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-replacement-of-organ-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-replacement-of-organ-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-thymus-gland-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-thymus-gland-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-conjunctiva-y-codes-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-conjunctiva-y-codes-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-conjunctiva-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-conjunctiva-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-stomach-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-stomach-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-ileum_1-y-codes-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-ileum_1-y-codes-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-ileum_1-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-ileum_1-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-ileum_2-y-codes-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-ileum_2-y-codes-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          },
+          {
+            "file": "codelists/nhsd-transplant-ileum_2-spl-hes-opcs4.csv",
+            "url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/codelists/nhsd-transplant-ileum_2-spl-hes-opcs4.csv",
+            "variables": {
+              "analysis/dataset_definition.py": {
+                "github_url": "https://github.com/opensafely/tocilizumab_and_sarilumab/blob/8e12ccaf14f21c0bf6df3bdb306e6ce73bb0f370/analysis/dataset_definition.py",
+                "variables": ["solid_organ_transplant_nhsd_new"]
+              }
+            }
+          }
+        ]
       },
       "unused_codelists": {
         "codelists": []
@@ -21535,6 +21857,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -21542,6 +21867,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -21743,6 +22071,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -21750,6 +22081,9 @@
         "codelists": []
       },
       "potentially_missing_codes": {
+        "codelists": []
+      },
+      "unintentional_local_codelists": {
         "codelists": []
       },
       "unused_codelists": {
@@ -21842,6 +22176,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": [
           {
@@ -21928,6 +22265,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
@@ -22098,6 +22438,9 @@
       "inline_codelists": {
         "codelists": []
       },
+      "local_codelists": {
+        "codelists": []
+      },
       "newer_version": {
         "codelists": []
       },
@@ -22191,6 +22534,9 @@
             }
           }
         ]
+      },
+      "unintentional_local_codelists": {
+        "codelists": []
       },
       "unused_codelists": {
         "codelists": [
