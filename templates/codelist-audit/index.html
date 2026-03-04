@@ -722,19 +722,33 @@
         <details>
           <summary>How it works</summary>
           <p class="issue" id="how-it-works">
-            The OpenSAFELY Codelist Audit Tool comprises several stages which pull in data about
-            your study and its codelists. It is currently run as a batch process - the date of the
-            last run is shown at the top of this report.
+            The OpenSAFELY Codelist Audit Tool works in several stages which pull in data about your
+            study and its codelists. It is currently run as a batch process - the date of the last
+            run is shown at the top of this report.
           </p>
           <p class="issue">
             The first pulls in all the code for your study from its GitHub repository, finds which
             codelists are included in your study's codelist.txt file then interprets the ehrQL to
-            find out if and where they are used in variables.
+            find out if and where they are used in variables. This process works well with the vast
+            majority of ehrQL code, but there may be certain studies for which it fails to correctly
+            detect codelists and how they are used in dataset definitions.
           </p>
           <p class="issue">
             Next it looks for clinical events coded with the codes contained in your study's
-            codelists in the Open Data made available by NHS England - this is used to ascertain if
-            you have any codelists that don't appear to find any clinical events.
+            codelists in the
+            <a
+              href="https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care"
+              >SNOMED CT</a
+            >
+            and
+            <a
+              href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity"
+            >
+              ICD-10/OPCS4</a
+            >
+            Open Data from NHS England. This is used to find any codelists that don't appear to find
+            any clinical events using exact matching of codes - any found will be shown in the "No
+            events" section of this report.
           </p>
           <p class="issue">
             Next, it pulls metadata from OpenCodelists about the codelists in your study - what
@@ -743,17 +757,17 @@
             the coding system it is compatible.
           </p>
           <p class="issue">
-            If the tool finds that there are newer versions of the same codelist referenced in your
-            study published on OpenCodelists, this is included in the "Newer version available"
-            section of this report. Newer versions that are "Draft" or "Under Review" are not
-            included here.
+            If the tool finds that there are newer versions of the a codelist in your study
+            published on OpenCodelists, this is included in the "Newer version available" section of
+            this report. Newer versions that are "Draft" or "Under Review" are not included here.
           </p>
           <p class="issue">
-            OpenCodelists calculates what versions of codelists are compatible with which releases
-            of coding systems. It does this firstly by looking to see if a new release of a coding
-            system contains new codes that would be returned as new search results for searches used
-            to build a codelist version. Secondly, it looks to see if the new coding system release
-            contains any new codes that are descendents of codes included in the codelist version.
+            OpenCodelists calculates what versions of codelists are <em>compatible</em> with which
+            releases of coding systems. It does this firstly by looking to see if a new release of a
+            coding system contains new codes that would be returned as new search results for
+            searches used to build a codelist version. Secondly, it looks to see if the new coding
+            system release contains any new codes that are descendants of codes included in the
+            codelist version.
           </p>
           <p class="issue">
             If a codelist is not compatible with the latest release of a coding system, this means
