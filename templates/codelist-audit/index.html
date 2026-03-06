@@ -136,7 +136,6 @@
         font-weight: 600;
       }
 
-      a#repo-name,
       h1 a {
         all: inherit;
         cursor: pointer;
@@ -292,6 +291,45 @@
         padding: 0 1rem;
       }
 
+      .repo-switcher-bar {
+        max-width: var(--width);
+        margin: 1rem auto 0;
+        padding: 0 1rem;
+      }
+
+      .repo-switcher-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      #search-top-slot {
+        flex: 1 1 460px;
+        min-width: 280px;
+      }
+
+      .repo-top-meta {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: #1f2933;
+        font-size: 0.95rem;
+        white-space: nowrap;
+      }
+
+      .repo-top-meta a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px dotted #94a3b8;
+      }
+
+      .repo-top-meta a:hover {
+        border-bottom-color: #1f2933;
+      }
+
       .repo-selector-panel {
         background: var(--card);
         border-radius: 12px;
@@ -326,6 +364,35 @@
         background: white;
         transition: border-color 0.2s;
         box-sizing: border-box;
+      }
+
+      .repo-switcher-bar .repo-input {
+        padding: 0.3rem 0.55rem;
+        font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+        font-weight: 700;
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.85);
+        border-color: #cbd5e1;
+        border-width: 1px;
+        border-style: dashed;
+        height: 50px;
+      }
+
+      .repo-switcher-bar .repo-input.active {
+        font-size: 1rem;
+        padding: 0.875rem 1rem;
+      }
+
+      .repo-switcher-bar .autocomplete-wrapper {
+        max-width: none;
+        margin: 0;
+      }
+
+      .repo-switcher-bar .repo-input:hover,
+      .repo-switcher-bar .repo-input:focus {
+        border-style: solid;
+        border-color: #0f172a;
+        background: #ffffff;
       }
 
       .repo-input:focus {
@@ -365,11 +432,11 @@
       }
 
       .dropdown-item:hover {
-        background-color: #f9fafb;
+        background-color: #d1e6fb;
       }
 
       .dropdown-item.active {
-        background-color: #0f172a;
+        background-color: #0038be;
         color: white;
       }
 
@@ -437,6 +504,12 @@
         .problem-row td:nth-child(3) {
           min-width: 60px;
         }
+
+        .repo-top-meta {
+          width: 100%;
+          white-space: normal;
+          font-size: 0.9rem;
+        }
       }
 
       code {
@@ -454,9 +527,9 @@
   <body>
     <header>
       <h1><a href="/codelist-audit"> Codelist Quality Report</a></h1>
-      <p>
-        <span id="repo-info" class="hidden">Project: <a id="repo-name"></a> · </span>Generated:
-        <span id="generated-date">2026-02-10</span>
+      <p id="home-generated-wrap">
+        Generated:
+        <span id="generated-date-home">...</span>
       </p>
     </header>
 
@@ -467,21 +540,32 @@
       </div>
     </div>
 
+    <div id="repo-switcher-bar" class="repo-switcher-bar hidden">
+      <div class="repo-switcher-row">
+        <div id="search-top-slot"></div>
+        <p class="repo-top-meta">
+          <span>Generated: <span id="generated-date-top">...</span></span>
+        </p>
+      </div>
+    </div>
+
     <div class="repo-selector" id="repo-selector">
       <div class="repo-selector-panel">
         <h2>Select a Repository</h2>
         <p>Choose a repository to view its codelist audit report.</p>
-        <div class="autocomplete-wrapper">
-          <!-- autofocus this field -->
-          <input
-            type="text"
-            id="repo-input"
-            autofocus
-            class="repo-input"
-            placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
-            autocomplete="off"
-          />
-          <div id="dropdown-list" class="dropdown-list"></div>
+        <div id="search-home-slot">
+          <div id="repo-search-ui" class="autocomplete-wrapper">
+            <!-- autofocus this field -->
+            <input
+              type="text"
+              id="repo-input"
+              autofocus
+              class="repo-input"
+              placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
+              autocomplete="off"
+            />
+            <div id="dropdown-list" class="dropdown-list"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -772,9 +856,9 @@
           </summary>
           <p class="issue" style="margin-top: 0.5rem">
             These codelists live locally in the study repo, rather than being imported from
-            OpenCodelists. This makes them harder to review and update. However, they have been
-            correctly located outside of the <code>codelists/</code> directory so will not interfere
-            with the <code>opensafely codelist update</code> command as detailed
+            OpenCodelists. This makes them harder to review and update. However, they are not placed
+            directly in the <code>codelists/</code> directory so will not interfere with the
+            <code>opensafely codelist update</code> command as detailed
             <a
               href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
               target="_blank"
@@ -1371,6 +1455,12 @@
           return;
         }
 
+        const input = document.getElementById("repo-input");
+        input.classList.remove("active");
+        if (document.activeElement === input) {
+          input.blur();
+        }
+
         currentRepo = repoName;
         const repoData = auditData.repos[repoName];
 
@@ -1380,16 +1470,14 @@
         }
 
         // Update header
-        const repo_name = document.getElementById("repo-name");
-        repo_name.textContent = repoName;
-        repo_name.setAttribute("href", `https://github.com/${repoName}`);
-        document.getElementById("repo-info").classList.remove("hidden");
-        document.getElementById("generated-date").textContent = auditData.generated_at;
+        document.getElementById("generated-date-top").textContent = auditData.generated_at;
+        document.getElementById("home-generated-wrap").classList.add("hidden");
 
         // Show main content, hide selector
         document.getElementById("main-content").classList.remove("hidden");
         document.querySelector(".snapshot-disclaimer").classList.remove("hidden");
         document.getElementById("repo-selector").classList.add("hidden");
+        showTopRepoSwitcher(repoName);
 
         // Reset codelist tracker
         _codelists = {};
@@ -1435,6 +1523,10 @@
             });
             dropdown.appendChild(item);
           });
+
+          selectedIndex = 0;
+          const items = dropdown.querySelectorAll(".dropdown-item:not(.no-results)");
+          updateSelection(items);
         }
 
         dropdown.classList.remove("hidden");
@@ -1455,9 +1547,23 @@
         });
 
         input.addEventListener("focus", () => {
-          const query = input.value;
-          const filtered = filterRepos(query);
+          input.value = "";
+          input.classList.add("active");
+          const filtered = filterRepos("");
           renderDropdown(filtered);
+        });
+
+        input.addEventListener("blur", () => {
+          // If unselected, reset input to current repo
+          // but after a short delay to allow click events on dropdown items to register
+          setTimeout(() => {
+            if (currentRepo) {
+              input.value = currentRepo.replace("opensafely/", "");
+            } else {
+              input.value = "";
+            }
+            input.classList.remove("active");
+          }, 100);
         });
 
         renderDropdown(repoNames);
@@ -1501,6 +1607,40 @@
         });
       }
 
+      function moveSearchUI(targetSlotId) {
+        const searchUI = document.getElementById("repo-search-ui");
+        const target = document.getElementById(targetSlotId);
+
+        if (searchUI && target && searchUI.parentElement !== target) {
+          target.appendChild(searchUI);
+        }
+      }
+
+      function showTopRepoSwitcher(repoName = "") {
+        moveSearchUI("search-top-slot");
+        document.getElementById("repo-switcher-bar").classList.remove("hidden");
+
+        const input = document.getElementById("repo-input");
+        input.value = repoName.replace("opensafely/", "");
+        hideDropdown();
+      }
+
+      function showRepoSelector({ resetInput = false } = {}) {
+        moveSearchUI("search-home-slot");
+        document.getElementById("main-content").classList.add("hidden");
+        document.querySelector(".snapshot-disclaimer").classList.add("hidden");
+        document.getElementById("repo-switcher-bar").classList.add("hidden");
+        document.getElementById("repo-selector").classList.remove("hidden");
+        document.getElementById("home-generated-wrap").classList.remove("hidden");
+
+        if (resetInput) {
+          const input = document.getElementById("repo-input");
+          input.value = "";
+          input.focus();
+          renderDropdown(repoNames);
+        }
+      }
+
       fetchAuditData().then((data) => {
         auditData = data;
         repoNames = Object.keys(data.repos).sort();
@@ -1510,6 +1650,10 @@
         // Check URL for repo parameter
         const urlParams = new URLSearchParams(window.location.search);
         const repoParam = urlParams.get("repo");
+
+        // Set generated date
+        document.getElementById("generated-date-home").textContent = data.generated_at;
+        document.getElementById("generated-date-top").textContent = data.generated_at;
 
         if (repoParam && data.repos[repoParam]) {
           // Load repo from URL parameter
@@ -1527,11 +1671,17 @@
           if (repoParam && data.repos[repoParam]) {
             displayRepo(repoParam, false);
           } else {
-            // Show repo selector
-            document.getElementById("main-content").classList.add("hidden");
-            document.querySelector(".snapshot-disclaimer").classList.add("hidden");
-            document.getElementById("repo-selector").classList.remove("hidden");
-            document.getElementById("repo-info").classList.add("hidden");
+            showRepoSelector({ resetInput: true });
+          }
+        });
+
+        // `pageshow` fires when navigating back to this page from browser cache.
+        window.addEventListener("pageshow", (event) => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const repoParam = urlParams.get("repo");
+
+          if (event.persisted && !repoParam) {
+            showRepoSelector({ resetInput: true });
           }
         });
       });
