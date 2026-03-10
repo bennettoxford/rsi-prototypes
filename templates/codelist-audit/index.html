@@ -731,6 +731,35 @@
       </section>
 
       <section>
+        <details id="uploaded-codelists">
+          <summary>
+            <span
+              class="status-pill"
+              style="background: var(--warn); color: #333; margin-right: 0.5rem"
+              >WARNING</span
+            >Uploaded codelists
+            <span id="uploaded-codelists-count" class="number-pill warn"></span>
+          </summary>
+          <p class="issue" style="margin-top: 0.5rem">
+            These codelists were uploaded as a CSV file to OpenCodelists, rather than being built
+            using the OpenCodelists builder tool. This means they may not have been built using
+            systematic searches of the coding system and may be more likely to be missing relevant
+            codes.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Codelist</th>
+                <th>System</th>
+                <th>Variables using this codelist</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
         <details id="hardcoded-codelists">
           <summary>
             <span
@@ -1290,6 +1319,18 @@
         );
       }
 
+      function showUploadedCodelists(codelists) {
+        updateSection(
+          "uploaded-codelists",
+          codelists,
+          (codelist) => `
+                <td><a href="${codelist.url}" target="_blank" rel="noopener noreferrer">${codelist.name}</a></td>
+                <td>${codelist.system}</td>
+                <td>${variableList(codelist.variables)}</td>
+              `,
+        );
+      }
+
       function showHardcodedCodelists(codelists) {
         updateSection(
           "hardcoded-codelists",
@@ -1364,6 +1405,12 @@
             status: "warning",
             label: "Potentially missing codes",
             count: repoData.potentially_missing_codes?.codelists?.length || 0,
+            statusLabel: "WARNING",
+          },
+          {
+            status: "warning",
+            label: "Uploaded codelists",
+            count: repoData.potentially_missing_codes_csv?.codelists?.length || 0,
             statusLabel: "WARNING",
           },
           {
@@ -1487,6 +1534,7 @@
         showNoEvents(repoData.no_events?.codelists || []);
         showNewerVersion(repoData.newer_version?.codelists || []);
         showPotentiallyMissing(repoData.potentially_missing_codes?.codelists || []);
+        showUploadedCodelists(repoData.potentially_missing_codes_csv?.codelists || []);
         showHardcodedCodelists(repoData.inline_codelists?.codelists || []);
         showUnintentionalLocalCodelists(repoData.unintentional_local_codelists?.codelists || []);
         showLocalCodelists(repoData.local_codelists?.codelists || []);
