@@ -256,8 +256,16 @@
         style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
       >
         <input id="use-no-codes-hash-toggle" type="checkbox" />
-        <span>Fuzzy variant match</span> </label
-      >|
+        <span>Fuzzy variant match</span>
+      </label>
+      <label
+        id="flat-view-label"
+        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+      >
+        <input id="flat-view-toggle" type="checkbox" />
+        <span>Flat view</span>
+      </label>
+      |
       <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
         <input
           id="search-box"
@@ -367,6 +375,8 @@
           const collapseByHashLabel = document.getElementById("collapse-by-hash-label");
           const useNoCodesHashToggle = document.getElementById("use-no-codes-hash-toggle");
           const useNoCodesHashLabel = document.getElementById("use-no-codes-hash-label");
+          const flatViewToggle = document.getElementById("flat-view-toggle");
+          const flatViewLabel = document.getElementById("flat-view-label");
           const searchBox = document.getElementById("search-box");
           const summaryEl = document.getElementById("summary");
 
@@ -380,13 +390,32 @@
               }
               collapseByHashLabel.style.display = "flex";
               useNoCodesHashLabel.style.display = "flex";
+              // Show flat view label only when all three are checked
+              if (collapseByHashToggle.checked && useNoCodesHashToggle.checked) {
+                flatViewLabel.style.display = "flex";
+              } else {
+                flatViewLabel.style.display = "none";
+                flatViewToggle.checked = false;
+              }
             } else {
               // When grouping is disabled, show per-repo toggle
               perRepoLabel.style.display = "flex";
               collapseByHashLabel.style.display = "none";
               useNoCodesHashLabel.style.display = "none";
+              flatViewLabel.style.display = "none";
               collapseByHashToggle.checked = false;
               useNoCodesHashToggle.checked = false;
+              flatViewToggle.checked = false;
+            }
+          }
+
+          // Helper: update flat view visibility when its dependencies change
+          function updateFlatViewVisibility() {
+            if (collapseByHashToggle.checked && useNoCodesHashToggle.checked) {
+              flatViewLabel.style.display = "flex";
+            } else {
+              flatViewLabel.style.display = "none";
+              flatViewToggle.checked = false;
             }
           }
 
@@ -426,6 +455,7 @@
               perrepo: params.get("perrepo") === "1",
               collapseByHash: params.get("collapseByHash") === "1",
               useNoCodesHash: params.get("useNoCodesHash") === "1",
+              flatView: params.get("flatView") === "1",
               expanded: params.get("expanded") || null,
             };
           }
@@ -436,6 +466,7 @@
             if (perRepoToggle.checked) params.set("perrepo", "1");
             if (collapseByHashToggle.checked) params.set("collapseByHash", "1");
             if (useNoCodesHashToggle.checked) params.set("useNoCodesHash", "1");
+            if (flatViewToggle.checked) params.set("flatView", "1");
             if (expandedName) params.set("expanded", expandedName);
             const newUrl =
               window.location.pathname + (params.toString() ? "?" + params.toString() : "");
@@ -525,6 +556,112 @@
             } else {
               summaryEl.textContent = `${displayRows.length.toLocaleString()} variables with ${distinctNames.toLocaleString()} distinct names ${generated_string}`;
             }
+          }
+
+          function renderFlatView(rows, useNoCodesHash = false) {
+            container.innerHTML = "";
+            const table = document.createElement("table");
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+            const headings = [
+              { name: "Variant", width: "" },
+              { name: "Sample Variable", width: "" },
+              { name: "Repositories", width: "110px" },
+              { name: "Occurrences", width: "100px" },
+            ];
+
+            headings.forEach((heading) => {
+              const th = document.createElement("th");
+              th.scope = "col";
+              th.textContent = heading.name;
+              if (heading.width) th.style.width = heading.width;
+              headerRow.appendChild(th);
+            });
+
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            const tbody = document.createElement("tbody");
+
+            // Group by hash (variant)
+            const variantMap = new Map(); // hash -> { occurrences, variables set, repos set }
+
+            for (const row of rows) {
+              const hashValue = useNoCodesHash ? row.qmNodeNoCodesHash : row.qmNodeHash;
+              const hashKey = hashValue ?? "__null__";
+
+              if (!variantMap.has(hashKey)) {
+                variantMap.set(hashKey, {
+                  occurrences: [],
+                  variables: new Set(),
+                  repos: new Set(),
+                  hash: hashValue,
+                });
+              }
+
+              const variant = variantMap.get(hashKey);
+              variant.occurrences.push(row);
+              variant.variables.add(row.variable);
+              variant.repos.add(row.repository);
+            }
+
+            // Convert to array and sort by number of repos (descending), then by variables count
+            const variants = Array.from(variantMap.values());
+            variants.sort((a, b) => {
+              if (b.repos.size !== a.repos.size) return b.repos.size - a.repos.size;
+              return b.variables.size - a.variables.size;
+            });
+
+            // Create rows
+            variants.forEach((variant) => {
+              const tr = document.createElement("tr");
+
+              // Variant column: show hash with substring of variable names
+              const variantCell = document.createElement("td");
+              const hashDisplay =
+                variant.hash === null || variant.hash === undefined
+                  ? "(none)"
+                  : String(variant.hash).slice(0, 8);
+              const varNames = Array.from(variant.variables).sort().join(", ");
+              const varNamesPreview =
+                varNames.length > 40 ? varNames.substring(0, 40) + "..." : varNames;
+              variantCell.textContent = `${hashDisplay} | ${varNamesPreview}`;
+              variantCell.title = `Hash: ${variant.hash}\nVariables: ${varNames}`;
+              tr.appendChild(variantCell);
+
+              // Sample variable link column
+              const linkCell = document.createElement("td");
+              if (variant.occurrences.length > 0) {
+                const sampleOcc = variant.occurrences[0];
+                if (sampleOcc.permalink) {
+                  const link = document.createElement("a");
+                  link.href = sampleOcc.permalink;
+                  link.target = "_blank";
+                  link.rel = "noopener";
+                  link.textContent = sampleOcc.variable;
+                  linkCell.appendChild(link);
+                } else {
+                  linkCell.textContent = sampleOcc.variable;
+                }
+              }
+              tr.appendChild(linkCell);
+
+              // Number of repos
+              const reposCell = document.createElement("td");
+              reposCell.textContent = variant.repos.size.toLocaleString();
+              tr.appendChild(reposCell);
+
+              // Number of occurrences
+              const varsCell = document.createElement("td");
+              varsCell.textContent = variant.occurrences.length.toLocaleString();
+              tr.appendChild(varsCell);
+
+              tbody.appendChild(tr);
+            });
+
+            table.appendChild(tbody);
+            container.appendChild(table);
+
+            summaryEl.textContent = `${variants.length.toLocaleString()} distinct variants across ${rows.length.toLocaleString()} total occurrences ${generated_string}`;
           }
 
           function renderGrouped(
@@ -885,7 +1022,9 @@
               ? rows.filter((r) => r.variable.toLowerCase().indexOf(q) > -1)
               : rows;
 
-            if (groupToggle.checked) {
+            if (flatViewToggle.checked) {
+              renderFlatView(filteredRows, useNoCodesHashToggle.checked);
+            } else if (groupToggle.checked) {
               const state = readStateFromUrl();
               renderGrouped(
                 filteredRows,
@@ -904,6 +1043,7 @@
           perRepoToggle.checked = initialState.perrepo;
           collapseByHashToggle.checked = initialState.collapseByHash;
           useNoCodesHashToggle.checked = initialState.useNoCodesHash;
+          flatViewToggle.checked = initialState.flatView;
 
           groupToggle.addEventListener("change", () => {
             updateCollapseByHashVisibility();
@@ -915,10 +1055,16 @@
             renderAccordingToToggle();
           });
           collapseByHashToggle.addEventListener("change", () => {
+            updateFlatViewVisibility();
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
           useNoCodesHashToggle.addEventListener("change", () => {
+            updateFlatViewVisibility();
+            updateUrlState(true, null);
+            renderAccordingToToggle();
+          });
+          flatViewToggle.addEventListener("change", () => {
             updateUrlState(true, null);
             renderAccordingToToggle();
           });
@@ -936,12 +1082,15 @@
             perRepoToggle.checked = state.perrepo;
             collapseByHashToggle.checked = state.collapseByHash;
             useNoCodesHashToggle.checked = state.useNoCodesHash;
+            flatViewToggle.checked = state.flatView;
             updateCollapseByHashVisibility();
+            updateFlatViewVisibility();
             renderAccordingToToggle();
           });
 
           // Initial render
           updateCollapseByHashVisibility();
+          updateFlatViewVisibility();
           renderAccordingToToggle();
         } catch (error) {
           console.error("Failed to load variables", error);
