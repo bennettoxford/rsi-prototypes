@@ -431,6 +431,17 @@
             return h % 360;
           }
 
+          function hashToHex(str) {
+            const s = str === null || str === undefined ? "__null__" : String(str);
+            // FNV-1a 32-bit represented as fixed-width hex.
+            let h = 2166136261 >>> 0;
+            for (let i = 0; i < s.length; i++) {
+              h ^= s.charCodeAt(i);
+              h = Math.imul(h, 16777619) >>> 0;
+            }
+            return h.toString(16).padStart(8, "0");
+          }
+
           function createHashPill(hash, hueOverride, label) {
             const pill = document.createElement("span");
             pill.className = "hash-pill";
@@ -558,12 +569,93 @@
             }
           }
 
+          function buildCollapsedGroupIds(rows, useNoCodesHash = false) {
+            // Match the non-flat collapsed grouping: variable-name groups connected by shared hashes.
+            const groups = new Map();
+            for (const row of rows) {
+              const variable = row.variable || "";
+              if (!groups.has(variable)) groups.set(variable, []);
+              groups.get(variable).push(row);
+            }
+
+            const groupArray = Array.from(groups.entries()).map(([variable, occurrences]) => {
+              const hashSet = new Set();
+              for (const occ of occurrences) {
+                const hashValue = useNoCodesHash ? occ.qmNodeNoCodesHash : occ.qmNodeHash;
+                hashSet.add(hashValue ?? "__null__");
+              }
+              return {
+                variable,
+                occurrences,
+                hashList: Array.from(hashSet),
+              };
+            });
+
+            const hashToGroups = new Map();
+            groupArray.forEach((g, idx) => {
+              g.hashList.forEach((hashKey) => {
+                if (!hashToGroups.has(hashKey)) hashToGroups.set(hashKey, []);
+                hashToGroups.get(hashKey).push(idx);
+              });
+            });
+
+            const parent = groupArray.map((_, i) => i);
+            function find(x) {
+              if (parent[x] !== x) parent[x] = find(parent[x]);
+              return parent[x];
+            }
+            function union(x, y) {
+              const rx = find(x);
+              const ry = find(y);
+              if (rx !== ry) parent[rx] = ry;
+            }
+
+            for (const [, groupIndices] of hashToGroups) {
+              for (let i = 1; i < groupIndices.length; i++) {
+                union(groupIndices[0], groupIndices[i]);
+              }
+            }
+
+            const clusters = new Map();
+            groupArray.forEach((g, idx) => {
+              const root = find(idx);
+              if (!clusters.has(root)) {
+                clusters.set(root, { variables: new Set(), hashes: new Set() });
+              }
+              const cluster = clusters.get(root);
+              cluster.variables.add(g.variable);
+              g.hashList.forEach((h) => cluster.hashes.add(h));
+            });
+
+            const hashToGroupId = new Map();
+            for (const [, cluster] of clusters) {
+              const variableNames = Array.from(cluster.variables).sort();
+              const concatenated = variableNames.join(", ");
+              const totalNameLength = variableNames.reduce((sum, name) => sum + name.length, 0);
+              let groupId;
+              if (variableNames.length === 1) {
+                groupId = variableNames[0];
+              } else if (totalNameLength < 30) {
+                groupId = concatenated;
+              } else {
+                groupId = hashToHex(concatenated);
+              }
+
+              cluster.hashes.forEach((hashKey) => {
+                hashToGroupId.set(hashKey, groupId);
+              });
+            }
+
+            return hashToGroupId;
+          }
+
           function renderFlatView(rows, useNoCodesHash = false) {
             container.innerHTML = "";
             const table = document.createElement("table");
             const thead = document.createElement("thead");
             const headerRow = document.createElement("tr");
             const headings = [
+              { name: "Group", width: "160px" },
               { name: "Variant", width: "" },
               { name: "Sample Variable", width: "" },
               { name: "Repositories", width: "110px" },
@@ -581,6 +673,8 @@
             thead.appendChild(headerRow);
             table.appendChild(thead);
             const tbody = document.createElement("tbody");
+
+            const hashToGroupId = buildCollapsedGroupIds(rows, useNoCodesHash);
 
             // Group by hash (variant)
             const variantMap = new Map(); // hash -> { occurrences, variables set, repos set }
@@ -614,6 +708,11 @@
             // Create rows
             variants.forEach((variant) => {
               const tr = document.createElement("tr");
+
+              const hashKey = variant.hash ?? "__null__";
+              const groupCell = document.createElement("td");
+              groupCell.textContent = hashToGroupId.get(hashKey) || "";
+              tr.appendChild(groupCell);
 
               // Variant column: show hash with substring of variable names
               const variantCell = document.createElement("td");
