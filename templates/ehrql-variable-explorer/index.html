@@ -431,17 +431,6 @@
             return h % 360;
           }
 
-          function hashToHex(str) {
-            const s = str === null || str === undefined ? "__null__" : String(str);
-            // FNV-1a 32-bit represented as fixed-width hex.
-            let h = 2166136261 >>> 0;
-            for (let i = 0; i < s.length; i++) {
-              h ^= s.charCodeAt(i);
-              h = Math.imul(h, 16777619) >>> 0;
-            }
-            return h.toString(16).padStart(8, "0");
-          }
-
           function createHashPill(hash, hueOverride, label) {
             const pill = document.createElement("span");
             pill.className = "hash-pill";
@@ -570,7 +559,8 @@
           }
 
           function buildCollapsedGroupIds(rows, useNoCodesHash = false) {
-            // Match the non-flat collapsed grouping: variable-name groups connected by shared hashes.
+            // Match the non-flat collapsed grouping and map each hash to the
+            // cluster's concatenated unique variable names.
             const groups = new Map();
             for (const row of rows) {
               const variable = row.variable || "";
@@ -630,16 +620,7 @@
             const hashToGroupId = new Map();
             for (const [, cluster] of clusters) {
               const variableNames = Array.from(cluster.variables).sort();
-              const concatenated = variableNames.join(", ");
-              const totalNameLength = variableNames.reduce((sum, name) => sum + name.length, 0);
-              let groupId;
-              if (variableNames.length === 1) {
-                groupId = variableNames[0];
-              } else if (totalNameLength < 30) {
-                groupId = concatenated;
-              } else {
-                groupId = hashToHex(concatenated);
-              }
+              const groupId = variableNames.join(", ");
 
               cluster.hashes.forEach((hashKey) => {
                 hashToGroupId.set(hashKey, groupId);
