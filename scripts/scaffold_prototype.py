@@ -86,13 +86,12 @@ def make_scaffold(
     # routes.py
     routes_py = f"""from flask import Blueprint, render_template
 
-bp = Blueprint('{snake}', __name__)
+bp = Blueprint("{snake}", __name__)
 
 
-@bp.route('/')
+@bp.route("/")
 def index():
-    return render_template('{kebab}/index.html', title="{display_name}")
-
+    return render_template("{kebab}/index.html", title="{display_name}")
 """
     with open(proto_target / "routes.py", "w", encoding="utf-8") as f:
         f.write(routes_py)
@@ -101,8 +100,8 @@ def index():
     html = f"""<!doctype html>
 <html lang=\"en\">
   <head>
-    <meta charset=\"utf-8\">
-    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">
+    <meta charset=\"utf-8\" />
+    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />
     <title>{display_name}</title>
   </head>
   <body>
