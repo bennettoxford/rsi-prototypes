@@ -102,12 +102,20 @@ def index():
   <head>
     <meta charset=\"utf-8\" />
     <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <title>{display_name}</title>
   </head>
   <body>
-    <h1>{display_name}</h1>
-    <p>{description}</p>
-    <p><em>Placeholder index.html for the prototype.</em></p>
+    <div id="prototype-banner" data-collapsible="true"></div>
+    <div class="prototype-content">
+      <h1>{display_name}</h1>
+      <p>{description}</p>
+      <p><em>Placeholder index.html for the prototype.</em></p>
+    </div>
+    <script src="/static/prototype-banner.js"></script>
+    <script type="text/javascript">
+      console.log("Replace this with your prototype's JavaScript. This file is served from templates/{kebab}/index.html");
+    </script>
   </body>
 </html>
 """

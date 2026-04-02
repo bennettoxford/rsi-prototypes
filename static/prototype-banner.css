@@ -1,0 +1,49 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+  Prototype banner — shared base
+  Activated by:  id="prototype-banner"
+  Optional collapse: data-collapsible="true"
+  ═══════════════════════════════════════════════════════════════════════ */
+
+#prototype-banner {
+  background: linear-gradient(100deg, #0b74de 0%, #00a67a 42%, #ff7a18 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow: hidden;
+  padding: 0.32rem 0.75rem;
+  position: sticky;
+  text-align: center;
+  text-transform: uppercase;
+  top: 0;
+  user-select: none;
+  width: 100vw;
+  z-index: 10000;
+}
+
+/* ── Expanded variant ───────────────────────────────────────────────── */
+
+#prototype-banner[data-collapsible="true"] {
+  align-items: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+  height: 4.5rem;
+  justify-content: center;
+  position: fixed;
+  transform: translateY(0);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Collapsed state — set by JS after the delay */
+#prototype-banner[data-collapsible="true"].pbx-collapsed {
+  cursor: n-resize;
+  transform: translateY(calc(-100% + 4px));
+}
