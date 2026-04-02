@@ -9,6 +9,7 @@
       integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <style>
       *,
       *:before,
@@ -314,159 +315,161 @@
     </style>
   </head>
   <body>
-    <h1 class="page-title">
-      <span>ICD10 Bundle Navigator — SNOMED Summary</span>
-      <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
-      <a
-        id="upload-csv-link"
-        href="#"
-        class="wt-link"
-        style="margin-left: auto"
-        title="Upload your own CSV codelists"
-        >Upload CSV</a
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-content">
+      <h1 class="page-title">
+        <span>ICD10 Bundle Navigator — SNOMED Summary</span>
+        <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+        <a
+          id="upload-csv-link"
+          href="#"
+          class="wt-link"
+          style="margin-left: auto"
+          title="Upload your own CSV codelists"
+          >Upload CSV</a
+        >
+      </h1>
+      <!-- What's this jumbotron + backdrop -->
+      <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+      <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
+        <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
+        <p>
+          This tool allows you to explore the Global Burden of Disease (GBD) codelists and their
+          mappings to SNOMED CT codes. It includes two types: Cause and REI (risk factor, etiology,
+          impairment, and injury).
+        </p>
+        <p>
+          <em>You can also upload your own ICD-10 codelists via the link in the top right.</em>
+        </p>
+        <h2>How it works</h2>
+        <p>
+          Select a "bundle" (GBD term for codelist) from the dropdown to view its associated ICD-10
+          codes. The tool then shows you the corresponding SNOMED CT codes that are mapped from
+          those ICD-10 codes, along with statistics about coverage and usage.
+        </p>
+        <p>
+          The SNOMED &gt; ICD-10 mapping files are not designed for automation or for mapping from
+          ICD-10 to SNOMED CT. For example the SNOMED code for "Infection" might map to the ICD-10
+          codes "Post-operative infection". When using this in reverse, a codelist for "Surgical
+          procedure", which might plausibly include an ICD-10 code for "Post-operative infection",
+          would generate a SNOMED codelist incorrectly containing the SNOMED code for "Infection".
+        </p>
+        <p>
+          To mitigate this we map each SNOMED code back to all its ICD-10 codes, and look at the
+          proportion of those that are also in the original bundle. In the above example, the SNOMED
+          code for "Infection" will map to many ICD-10 codes, but only a small minority of which
+          will appear in the original bundle (those related to surgery AND infection). It may be
+          possible to determine a cut-off threshold to automatically exclude certain mappings, if
+          their reverse map proportion is too low.
+        </p>
+        <h2>Views</h2>
+        <p>
+          You can toggle between <strong>Table view</strong> (showing SNOMED codes with detailed
+          statistics) and <strong>Hierarchy view</strong> (showing the parent-child relationships
+          between SNOMED codes in a tree structure).
+        </p>
+        <h2>Mapping variants</h2>
+        <p>The tool supports three mapping file variants:</p>
+        <ul>
+          <li><strong>Either</strong> — Uses both UK and international mapping files</li>
+          <li>
+            <strong>Just international</strong> — Uses only the international SNOMED CT to ICD-10
+            mappings
+          </li>
+          <li><strong>Just UK</strong> — Uses only the UK-specific SNOMED CT to ICD-10 mappings</li>
+        </ul>
+        <p>Changing the variant affects which SNOMED codes are shown for the same ICD-10 codes.</p>
+      </div>
+      <!-- Upload CSV popup + backdrop -->
+      <div id="upload-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+      <div
+        id="upload-jumbotron"
+        class="wt-jumbotron"
+        role="dialog"
+        aria-labelledby="upload-title"
+        aria-modal="true"
+        style="max-width: 760px"
       >
-    </h1>
-    <!-- What's this jumbotron + backdrop -->
-    <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
-    <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
-      <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
-      <p>
-        This tool allows you to explore the Global Burden of Disease (GBD) codelists and their
-        mappings to SNOMED CT codes. It includes two types: Cause and REI (risk factor, etiology,
-        impairment, and injury).
-      </p>
-      <p>
-        <em>You can also upload your own ICD-10 codelists via the link in the top right.</em>
-      </p>
-      <h2>How it works</h2>
-      <p>
-        Select a "bundle" (GBD term for codelist) from the dropdown to view its associated ICD-10
-        codes. The tool then shows you the corresponding SNOMED CT codes that are mapped from those
-        ICD-10 codes, along with statistics about coverage and usage.
-      </p>
-      <p>
-        The SNOMED &gt; ICD-10 mapping files are not designed for automation or for mapping from
-        ICD-10 to SNOMED CT. For example the SNOMED code for "Infection" might map to the ICD-10
-        codes "Post-operative infection". When using this in reverse, a codelist for "Surgical
-        procedure", which might plausibly include an ICD-10 code for "Post-operative infection",
-        would generate a SNOMED codelist incorrectly containing the SNOMED code for "Infection".
-      </p>
-      <p>
-        To mitigate this we map each SNOMED code back to all its ICD-10 codes, and look at the
-        proportion of those that are also in the original bundle. In the above example, the SNOMED
-        code for "Infection" will map to many ICD-10 codes, but only a small minority of which will
-        appear in the original bundle (those related to surgery AND infection). It may be possible
-        to determine a cut-off threshold to automatically exclude certain mappings, if their reverse
-        map proportion is too low.
-      </p>
-      <h2>Views</h2>
-      <p>
-        You can toggle between <strong>Table view</strong> (showing SNOMED codes with detailed
-        statistics) and <strong>Hierarchy view</strong> (showing the parent-child relationships
-        between SNOMED codes in a tree structure).
-      </p>
-      <h2>Mapping variants</h2>
-      <p>The tool supports three mapping file variants:</p>
-      <ul>
-        <li><strong>Either</strong> — Uses both UK and international mapping files</li>
-        <li>
-          <strong>Just international</strong> — Uses only the international SNOMED CT to ICD-10
-          mappings
-        </li>
-        <li><strong>Just UK</strong> — Uses only the UK-specific SNOMED CT to ICD-10 mappings</li>
-      </ul>
-      <p>Changing the variant affects which SNOMED codes are shown for the same ICD-10 codes.</p>
-    </div>
-    <!-- Upload CSV popup + backdrop -->
-    <div id="upload-backdrop" class="wt-backdrop" aria-hidden="true"></div>
-    <div
-      id="upload-jumbotron"
-      class="wt-jumbotron"
-      role="dialog"
-      aria-labelledby="upload-title"
-      aria-modal="true"
-      style="max-width: 760px"
-    >
-      <button class="wt-close" id="upload-close" aria-label="Close">✕</button>
-      <h2 id="upload-title">Upload your own ICD-10 codelists (CSV)</h2>
-      <p>
-        You can replace the built‑in GBD codelists by uploading a CSV file. The file should contain
-        at least the following two columns:
-      </p>
-      <ul>
-        <li><strong>name</strong>: human‑readable codelist name</li>
-        <li><strong>code</strong>: an ICD‑10 code (e.g. A00, A00.1, B20)</li>
-      </ul>
-      <div class="pure-form">
-        <label for="upload-file" class="h2" style="margin: 0">Choose CSV file</label>
-        <input type="file" id="upload-file" accept=".csv" style="margin-top: 0.5rem" />
-        <div id="upload-status" style="margin-top: 0.5rem; font-size: 0.9rem"></div>
-      </div>
-    </div>
-
-    <div
-      style="margin: 0.75rem; display: flex; justify-content: space-between; align-items: center"
-    >
-      <div style="display: flex; gap: 1rem; align-items: center">
-        <label class="h2" style="margin: 0">
-          Bundle:
-          <select id="codelist-select"></select>
-        </label>
-        <label class="h2" style="margin: 0; color: white">
-          P
-          <a href="#" id="show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
-        </label>
-      </div>
-      <form class="pure-form">
-        Mapping files:
-        <label style="display: inline-block" class="pure-radio"
-          ><input type="radio" name="map-variant" value="both" checked />Either</label
-        >
-        <label style="display: inline-block" class="pure-radio"
-          ><input type="radio" name="map-variant" value="int" />Just international</label
-        >
-        <label style="display: inline-block" class="pure-radio"
-          ><input type="radio" name="map-variant" value="uk" />Just UK</label
-        >
-      </form>
-    </div>
-
-    <section id="panel-main">
-      <div style="margin-left: 0.75rem">
-        <div
-          id="codelist"
-          style="
-            display: none;
-            margin-top: 0.4rem;
-            margin-bottom: 0.4rem;
-            max-height: 160px;
-            overflow: auto;
-            border: 1px solid #ddd;
-            padding: 0.4rem;
-            background: #fafafa;
-            white-space: pre-wrap;
-            font-size: 0.75rem;
-          "
-        ></div>
-      </div>
-      <div id="stacked-meter" class="stacked-meter" title="Coverage meter"></div>
-      <div class="summary-wrapper" style="display: flex; gap: 1rem">
-        <div
-          id="summary"
-          style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
-        ></div>
-        <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          (<a href="#" id="hide-descendants">Hide descendant codes</a>)
-        </div>
-        |
-        <div style="margin-left: 0.3rem; font-size: 0.9rem">
-          <a href="#" id="toggle-view">Switch to hierarchy view</a>
+        <button class="wt-close" id="upload-close" aria-label="Close">✕</button>
+        <h2 id="upload-title">Upload your own ICD-10 codelists (CSV)</h2>
+        <p>
+          You can replace the built‑in GBD codelists by uploading a CSV file. The file should
+          contain at least the following two columns:
+        </p>
+        <ul>
+          <li><strong>name</strong>: human‑readable codelist name</li>
+          <li><strong>code</strong>: an ICD‑10 code (e.g. A00, A00.1, B20)</li>
+        </ul>
+        <div class="pure-form">
+          <label for="upload-file" class="h2" style="margin: 0">Choose CSV file</label>
+          <input type="file" id="upload-file" accept=".csv" style="margin-top: 0.5rem" />
+          <div id="upload-status" style="margin-top: 0.5rem; font-size: 0.9rem"></div>
         </div>
       </div>
-      <div id="table-wrapper"></div>
-      <div id="hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
-    </section>
 
+      <div
+        style="margin: 0.75rem; display: flex; justify-content: space-between; align-items: center"
+      >
+        <div style="display: flex; gap: 1rem; align-items: center">
+          <label class="h2" style="margin: 0">
+            Bundle:
+            <select id="codelist-select"></select>
+          </label>
+          <label class="h2" style="margin: 0; color: white">
+            P
+            <a href="#" id="show-codes" style="font-size: 0.75rem">Show ICD10 codes</a>
+          </label>
+        </div>
+        <form class="pure-form">
+          Mapping files:
+          <label style="display: inline-block" class="pure-radio"
+            ><input type="radio" name="map-variant" value="both" checked />Either</label
+          >
+          <label style="display: inline-block" class="pure-radio"
+            ><input type="radio" name="map-variant" value="int" />Just international</label
+          >
+          <label style="display: inline-block" class="pure-radio"
+            ><input type="radio" name="map-variant" value="uk" />Just UK</label
+          >
+        </form>
+      </div>
+
+      <section id="panel-main">
+        <div style="margin-left: 0.75rem">
+          <div
+            id="codelist"
+            style="
+              display: none;
+              margin-top: 0.4rem;
+              margin-bottom: 0.4rem;
+              max-height: 160px;
+              overflow: auto;
+              border: 1px solid #ddd;
+              padding: 0.4rem;
+              background: #fafafa;
+              white-space: pre-wrap;
+              font-size: 0.75rem;
+            "
+          ></div>
+        </div>
+        <div id="stacked-meter" class="stacked-meter" title="Coverage meter"></div>
+        <div class="summary-wrapper" style="display: flex; gap: 1rem">
+          <div
+            id="summary"
+            style="margin-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.9rem; color: #222"
+          ></div>
+          <div style="margin-left: 0.3rem; font-size: 0.9rem">
+            (<a href="#" id="hide-descendants">Hide descendant codes</a>)
+          </div>
+          |
+          <div style="margin-left: 0.3rem; font-size: 0.9rem">
+            <a href="#" id="toggle-view">Switch to hierarchy view</a>
+          </div>
+        </div>
+        <div id="table-wrapper"></div>
+        <div id="hierarchy-wrapper" class="hierarchy-wrapper hidden"></div>
+      </section>
+    </div>
     <style>
       /* loading overlay */
       #loading-overlay {
@@ -1674,7 +1677,7 @@
         `;
 
         const headerRow = `
-          <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;">
+          <div style="display:flex;padding-left:0.75rem;line-height: 30px;background: #eee;font-weight: bold;position:sticky;top:0;z-index:1;">
             <span style="width:calc(50vw - 0.75rem)">SNOMED code</span>
             <span style="width:90px"></span>
             <span style="width:170px;margin-left:12px;display:flex;justify-content:flex-end;align-items:center;">
@@ -2285,5 +2288,6 @@
         });
       })();
     </script>
+    <script src="/static/prototype-banner.js"></script>
   </body>
 </html>

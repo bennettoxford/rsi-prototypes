@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OpenSAFELY Codelist Audit</title>
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <style>
       :root {
         --good: #2e7d32;
@@ -525,511 +526,517 @@
   </head>
 
   <body>
-    <header>
-      <h1><a href="/codelist-audit"> Codelist Quality Report</a></h1>
-      <p id="home-generated-wrap">
-        Generated:
-        <span id="generated-date-home">...</span>
-      </p>
-    </header>
-
-    <div class="snapshot-disclaimer-wrap">
-      <div class="snapshot-disclaimer hidden">
-        Codelists degrade over time so this report should NOT be used to judge older projects that
-        may have been correct when they were last run.
-      </div>
-    </div>
-
-    <div id="repo-switcher-bar" class="repo-switcher-bar hidden">
-      <div class="repo-switcher-row">
-        <div id="search-top-slot"></div>
-        <p class="repo-top-meta">
-          <span>Generated: <span id="generated-date-top">...</span></span>
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-content">
+      <header>
+        <h1><a href="/codelist-audit"> Codelist Quality Report</a></h1>
+        <p id="home-generated-wrap">
+          Generated:
+          <span id="generated-date-home">...</span>
         </p>
-      </div>
-    </div>
+      </header>
 
-    <div class="repo-selector" id="repo-selector">
-      <div class="repo-selector-panel">
-        <h2>Select a Repository</h2>
-        <p>Choose a repository to view its codelist audit report.</p>
-        <div id="search-home-slot">
-          <div id="repo-search-ui" class="autocomplete-wrapper">
-            <!-- autofocus this field -->
-            <input
-              type="text"
-              id="repo-input"
-              autofocus
-              class="repo-input"
-              placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
-              autocomplete="off"
-            />
-            <div id="dropdown-list" class="dropdown-list"></div>
+      <div class="snapshot-disclaimer-wrap">
+        <div class="snapshot-disclaimer hidden">
+          Codelists degrade over time so this report should NOT be used to judge older projects that
+          may have been correct when they were last run.
+        </div>
+      </div>
+
+      <div id="repo-switcher-bar" class="repo-switcher-bar hidden">
+        <div class="repo-switcher-row">
+          <div id="search-top-slot"></div>
+          <p class="repo-top-meta">
+            <span>Generated: <span id="generated-date-top">...</span></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="repo-selector" id="repo-selector">
+        <div class="repo-selector-panel">
+          <h2>Select a Repository</h2>
+          <p>Choose a repository to view its codelist audit report.</p>
+          <div id="search-home-slot">
+            <div id="repo-search-ui" class="autocomplete-wrapper">
+              <!-- autofocus this field -->
+              <input
+                type="text"
+                id="repo-input"
+                autofocus
+                class="repo-input"
+                placeholder="Start typing the name of your OpenSAFELY GitHub repository..."
+                autocomplete="off"
+              />
+              <div id="dropdown-list" class="dropdown-list"></div>
+            </div>
           </div>
         </div>
       </div>
+
+      <main class="hidden" id="main-content">
+        <section>
+          <details open>
+            <summary>How to interpret this report</summary>
+            <p class="issue">
+              This report summarises <a href="#how-it-works">automated checks</a> applied to the
+              codelists used in this study. The checks are intended to highlight potential issues
+              that may require review, but they do not assess clinical appropriateness or study
+              validity.
+            </p>
+            <p class="issue">
+              An <span style="color: var(--error); font-weight: 700">ERROR</span> indicates a
+              codelist that is very unlikely to behave as intended (for example, matching no events
+              at all in the data) and should be reviewed before results are published.
+            </p>
+            <p class="issue">
+              <span style="color: #f07100; font-weight: 700">WARNINGs</span> highlight situations
+              where a codelist may be out of date or incomplete. These are not necessarily problems,
+              but you may want to review the suggested actions to determine whether updating the
+              codelist would be appropriate for your study.
+            </p>
+            <p class="issue">
+              <span style="color: #555; font-weight: 700">INFOs</span> highlight things you might be
+              interested to know, but that aren't necessarily problems that require action.
+            </p>
+            <p class="issue">
+              Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
+              passed all the <a href="#how-it-works">automated checks</a>. This does not guarantee
+              that they are correct, only that the codelist does not have any of the specific issues
+              that we check for. You should still review all codelists to ensure they are
+              appropriate for your study.
+            </p>
+            <p class="issue">
+              Ultimately, responsibility for codelist selection and interpretation rests with the
+              study authors. This report should be used as a guide to support review, not as a
+              substitute for clinical or methodological judgement.
+            </p>
+          </details>
+        </section>
+        <section>
+          <div class="panel">
+            <h2 class="panel-heading">Codelist summary</h2>
+            <p class="issue">
+              This project contains <span id="codelist-count"></span> codelists in total.
+            </p>
+            <p class="issue hidden" style="font-style: italic" id="count-caveat">
+              Codelists have been counted in multiple categories if they have multiple issues, so
+              the counts in the sections below will sum to more than the total number of codelists.
+            </p>
+            <table style="width: 100%; max-width: 700px"></table>
+          </div>
+        </section>
+
+        <section>
+          <details open id="no-events">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--error); color: white; margin-right: 0.5rem"
+                >ERROR</span
+              >No events <span id="no-events-count" class="number-pill"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by
+              the NHS. None of the codes in this codelist appear in that data for any year. This
+              strongly suggests a problem with the codelist. However there are potentially
+              situations where this would occur:
+            </p>
+            <ul class="issue">
+              <li>
+                The codelist is for a sensitive clinical concept. In this case the data may be
+                present in the OpenSAFELY backend, but redacted from the public data
+              </li>
+              <li>
+                The codelist is for a new concept and is not in the publised data because of the lag
+                between entry and publication
+              </li>
+              <li>
+                The codelist is specifically designed to capture codes that you do not expect to
+                appear in the data
+              </li>
+            </ul>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>System</th>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="newer-version">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Newer version available
+              <span id="newer-version-count" class="number-pill"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              Newer versions of these codelists are available on OpenCodelists. There may be valid
+              reasons for using an older version, but it is probably worth reviewing the changes in
+              the newer version to check whether they are relevant to your study and whether you
+              should consider updating.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>Currently used version</th>
+                  <th>Newer version</th>
+                  <th>Diff link</th>
+                  <th>System</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="missing-codes">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Potentially missing codes
+              <span id="missing-codes-count" class="number-pill warn"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists were created using the OpenCodelists builder tool, which identifies
+              codes based on keyword searches and hierarchical relationships. All codes returned
+              must be included or excluded - they cannot remain unresolved. When these codelists
+              were created, this was the case, but if you rerun the searches against the most recent
+              version of the coding system then there will be unresolved codes.
+            </p>
+            <p class="issue">
+              You should consider reviewing recent additions to the coding system and decide whether
+              any should be incorporated into the codelist.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>System</th>
+                  <th>Version built with</th>
+                  <th>Latest version</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="uploaded-codelists">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Uploaded codelists
+              <span id="uploaded-codelists-count" class="number-pill warn"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists were uploaded as a CSV file to OpenCodelists, rather than being built
+              using the OpenCodelists builder tool. This means they may not have been built using
+              systematic searches of the coding system and may be more likely to be missing relevant
+              codes.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>System</th>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="hardcoded-codelists">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Hardcoded codelists
+              <span id="hardcoded-codelists-count" class="number-pill warn"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists are defined directly in the study code rather than being imported from
+              OpenCodelists. This makes them harder to review and update, and we can't automatically
+              check them for issues.
+            </p>
+            <p class="issue">
+              You should consider moving these codelists to OpenCodelists and importing them into
+              the study code instead.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codes</th>
+                  <th>File location</th>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="ethnicity-codelist">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Old ethnicity codelist
+              <span id="ethnicity-codelist-count" class="number-pill warn">1</span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              You are using the older version (<a
+                href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/2e641f61/"
+                target="_blank"
+                >2e641f61</a
+              >) of the SNOMED ethnicity codelist. This codelist maps ethnicity codes to two
+              groupings - a broad 6 category grouping, and a more granular 16 category grouping.
+              However in that version of the codelist, the groupings are only given as numbers (1-6
+              and 1-16). The newer version of the codelist (<a
+                href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
+                target="_blank"
+                >22911876</a
+              >) includes additional columns with human-readable labels. It is recommended to switch
+              to the newer version, to avoid introducing errors mapping the numbers to labels.
+            </p>
+            <p class="issue">
+              NB - there are no differences in the list of clinical codes between the two versions.
+            </p>
+            <!--<table>
+              <thead>
+                <tr>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>-->
+          </details>
+        </section>
+
+        <section>
+          <details id="unintentional-local-codelists">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--warn); color: #333; margin-right: 0.5rem"
+                >WARNING</span
+              >Unintentional local codelists
+              <span id="unintentional-local-codelists-count" class="number-pill warn"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists live locally in the study repo, rather than being imported from
+              OpenCodelists. This makes them harder to review and update. They are located inside
+              the
+              <code>codelists/</code> directory which is against our
+              <a
+                href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+                target="_blank"
+                >best practice advice</a
+              >
+              and will cause the GitHub action checks to fail whenever you update your code.
+            </p>
+            <p class="issue">
+              You should consider moving these codelists to OpenCodelists. If you need to keep them
+              as local codelists then you should move them to a
+              <code>local_codelists</code> directory as detailed
+              <a
+                href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+                target="_blank"
+                >here</a
+              >.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>File location</th>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="local-codelists">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--info); color: white; margin-right: 0.5rem"
+                >INFO</span
+              >Local codelists
+              <span id="local-codelists-count" class="number-pill info"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists live locally in the study repo, rather than being imported from
+              OpenCodelists. This makes them harder to review and update. However, they are not
+              placed directly in the <code>codelists/</code> directory so will not interfere with
+              the <code>opensafely codelist update</code> command as detailed
+              <a
+                href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
+                target="_blank"
+                >here</a
+              >.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>File location</th>
+                  <th>Variables using this codelist</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="unused-codelists">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--info); color: white; margin-right: 0.5rem"
+                >INFO</span
+              >Unused codelists
+              <span id="unused-codelists-count" class="number-pill info"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.5rem">
+              These codelists are defined in your codelists.json file but do not appear in any ehrQL
+              variables. They have not been assessed for problems.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>System</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details id="good">
+            <summary>
+              <span
+                class="status-pill"
+                style="background: var(--good); color: white; margin-right: 0.5rem"
+                >GOOD</span
+              >Good codelists <span id="good-count" class="number-pill"></span>
+            </summary>
+            <p class="issue" style="margin-top: 0.75rem">
+              These codelists passed all <a href="#how-it-works">automated checks</a>. It does not
+              mean they are ok, merely that they don't have any of the specific issues that we check
+              for.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Codelist</th>
+                  <th>System</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>bmi-measurements</td>
+                  <td>SNOMED</td>
+                </tr>
+                <tr>
+                  <td>sex</td>
+                  <td>CTV3</td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </section>
+
+        <section>
+          <details>
+            <summary>How it works</summary>
+            <p class="issue" id="how-it-works">
+              The OpenSAFELY Codelist Audit Tool works in several stages which pull in data about
+              your study and its codelists. It is currently run as a batch process - the date of the
+              last run is shown at the top of this report.
+            </p>
+            <p class="issue">
+              The first pulls in all the code for your study from its GitHub repository, finds which
+              codelists are included in your study's codelist.txt file then interprets the ehrQL to
+              find out if and where they are used in variables. This process works well with the
+              vast majority of ehrQL code, but there may be certain studies for which it fails to
+              correctly detect codelists and how they are used in dataset definitions.
+            </p>
+            <p class="issue">
+              Next it looks for clinical events coded with the codes contained in your study's
+              codelists in the
+              <a
+                href="https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care"
+                >SNOMED CT</a
+              >
+              and
+              <a
+                href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity"
+              >
+                ICD-10/OPCS4</a
+              >
+              Open Data from NHS England. This is used to find any codelists that don't appear to
+              find any clinical events using exact matching of codes - any found will be shown in
+              the "No events" section of this report.
+            </p>
+            <p class="issue">
+              Next, it pulls metadata from OpenCodelists about the codelists in your study - what
+              versions of the codelist are available besides the one referenced in your study, what
+              release of the underlying coding system was used to create it, with which releases of
+              the coding system it is compatible.
+            </p>
+            <p class="issue">
+              If the tool finds that there are newer versions of the a codelist in your study
+              published on OpenCodelists, this is included in the "Newer version available" section
+              of this report. Newer versions that are "Draft" or "Under Review" are not included
+              here.
+            </p>
+            <p class="issue">
+              OpenCodelists calculates what versions of codelists are <em>compatible</em> with which
+              releases of coding systems. It does this firstly by looking to see if a new release of
+              a coding system contains new codes that would be returned as new search results for
+              searches used to build a codelist version. Secondly, it looks to see if the new coding
+              system release contains any new codes that are descendants of codes included in the
+              codelist version.
+            </p>
+            <p class="issue">
+              If a codelist is not compatible with the latest release of a coding system, this means
+              that there are new candidate codes for the searches or hierarchy of the codelist that
+              are missing from the codelist. This is highlighted in the "Potentially missing codes"
+              section of this report.
+            </p>
+          </details>
+        </section>
+      </main>
+
+      <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
     </div>
-
-    <main class="hidden" id="main-content">
-      <section>
-        <details open>
-          <summary>How to interpret this report</summary>
-          <p class="issue">
-            This report summarises <a href="#how-it-works">automated checks</a> applied to the
-            codelists used in this study. The checks are intended to highlight potential issues that
-            may require review, but they do not assess clinical appropriateness or study validity.
-          </p>
-          <p class="issue">
-            An <span style="color: var(--error); font-weight: 700">ERROR</span> indicates a codelist
-            that is very unlikely to behave as intended (for example, matching no events at all in
-            the data) and should be reviewed before results are published.
-          </p>
-          <p class="issue">
-            <span style="color: #f07100; font-weight: 700">WARNINGs</span> highlight situations
-            where a codelist may be out of date or incomplete. These are not necessarily problems,
-            but you may want to review the suggested actions to determine whether updating the
-            codelist would be appropriate for your study.
-          </p>
-          <p class="issue">
-            <span style="color: #555; font-weight: 700">INFOs</span> highlight things you might be
-            interested to know, but that aren't necessarily problems that require action.
-          </p>
-          <p class="issue">
-            Codelists shown as <span style="color: var(--good); font-weight: 700">GOOD</span> have
-            passed all the <a href="#how-it-works">automated checks</a>. This does not guarantee
-            that they are correct, only that the codelist does not have any of the specific issues
-            that we check for. You should still review all codelists to ensure they are appropriate
-            for your study.
-          </p>
-          <p class="issue">
-            Ultimately, responsibility for codelist selection and interpretation rests with the
-            study authors. This report should be used as a guide to support review, not as a
-            substitute for clinical or methodological judgement.
-          </p>
-        </details>
-      </section>
-      <section>
-        <div class="panel">
-          <h2 class="panel-heading">Codelist summary</h2>
-          <p class="issue">
-            This project contains <span id="codelist-count"></span> codelists in total.
-          </p>
-          <p class="issue hidden" style="font-style: italic" id="count-caveat">
-            Codelists have been counted in multiple categories if they have multiple issues, so the
-            counts in the sections below will sum to more than the total number of codelists.
-          </p>
-          <table style="width: 100%; max-width: 700px"></table>
-        </div>
-      </section>
-
-      <section>
-        <details open id="no-events">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--error); color: white; margin-right: 0.5rem"
-              >ERROR</span
-            >No events <span id="no-events-count" class="number-pill"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            Yearly counts of actual usage of SNOMED, ICD10 and OPCS4 codes are made available by the
-            NHS. None of the codes in this codelist appear in that data for any year. This strongly
-            suggests a problem with the codelist. However there are potentially situations where
-            this would occur:
-          </p>
-          <ul class="issue">
-            <li>
-              The codelist is for a sensitive clinical concept. In this case the data may be present
-              in the OpenSAFELY backend, but redacted from the public data
-            </li>
-            <li>
-              The codelist is for a new concept and is not in the publised data because of the lag
-              between entry and publication
-            </li>
-            <li>
-              The codelist is specifically designed to capture codes that you do not expect to
-              appear in the data
-            </li>
-          </ul>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>System</th>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="newer-version">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Newer version available
-            <span id="newer-version-count" class="number-pill"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            Newer versions of these codelists are available on OpenCodelists. There may be valid
-            reasons for using an older version, but it is probably worth reviewing the changes in
-            the newer version to check whether they are relevant to your study and whether you
-            should consider updating.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>Currently used version</th>
-                <th>Newer version</th>
-                <th>Diff link</th>
-                <th>System</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="missing-codes">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Potentially missing codes
-            <span id="missing-codes-count" class="number-pill warn"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists were created using the OpenCodelists builder tool, which identifies
-            codes based on keyword searches and hierarchical relationships. All codes returned must
-            be included or excluded - they cannot remain unresolved. When these codelists were
-            created, this was the case, but if you rerun the searches against the most recent
-            version of the coding system then there will be unresolved codes.
-          </p>
-          <p class="issue">
-            You should consider reviewing recent additions to the coding system and decide whether
-            any should be incorporated into the codelist.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>System</th>
-                <th>Version built with</th>
-                <th>Latest version</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="uploaded-codelists">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Uploaded codelists
-            <span id="uploaded-codelists-count" class="number-pill warn"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists were uploaded as a CSV file to OpenCodelists, rather than being built
-            using the OpenCodelists builder tool. This means they may not have been built using
-            systematic searches of the coding system and may be more likely to be missing relevant
-            codes.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>System</th>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="hardcoded-codelists">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Hardcoded codelists
-            <span id="hardcoded-codelists-count" class="number-pill warn"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists are defined directly in the study code rather than being imported from
-            OpenCodelists. This makes them harder to review and update, and we can't automatically
-            check them for issues.
-          </p>
-          <p class="issue">
-            You should consider moving these codelists to OpenCodelists and importing them into the
-            study code instead.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codes</th>
-                <th>File location</th>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="ethnicity-codelist">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Old ethnicity codelist
-            <span id="ethnicity-codelist-count" class="number-pill warn">1</span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            You are using the older version (<a
-              href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/2e641f61/"
-              target="_blank"
-              >2e641f61</a
-            >) of the SNOMED ethnicity codelist. This codelist maps ethnicity codes to two groupings
-            - a broad 6 category grouping, and a more granular 16 category grouping. However in that
-            version of the codelist, the groupings are only given as numbers (1-6 and 1-16). The
-            newer version of the codelist (<a
-              href="https://www.opencodelists.org/codelist/opensafely/ethnicity-snomed-0removed/22911876/"
-              target="_blank"
-              >22911876</a
-            >) includes additional columns with human-readable labels. It is recommended to switch
-            to the newer version, to avoid introducing errors mapping the numbers to labels.
-          </p>
-          <p class="issue">
-            NB - there are no differences in the list of clinical codes between the two versions.
-          </p>
-          <!--<table>
-            <thead>
-              <tr>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>-->
-        </details>
-      </section>
-
-      <section>
-        <details id="unintentional-local-codelists">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--warn); color: #333; margin-right: 0.5rem"
-              >WARNING</span
-            >Unintentional local codelists
-            <span id="unintentional-local-codelists-count" class="number-pill warn"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists live locally in the study repo, rather than being imported from
-            OpenCodelists. This makes them harder to review and update. They are located inside the
-            <code>codelists/</code> directory which is against our
-            <a
-              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
-              target="_blank"
-              >best practice advice</a
-            >
-            and will cause the GitHub action checks to fail whenever you update your code.
-          </p>
-          <p class="issue">
-            You should consider moving these codelists to OpenCodelists. If you need to keep them as
-            local codelists then you should move them to a <code>local_codelists</code> directory as
-            detailed
-            <a
-              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
-              target="_blank"
-              >here</a
-            >.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>File location</th>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="local-codelists">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--info); color: white; margin-right: 0.5rem"
-              >INFO</span
-            >Local codelists
-            <span id="local-codelists-count" class="number-pill info"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists live locally in the study repo, rather than being imported from
-            OpenCodelists. This makes them harder to review and update. However, they are not placed
-            directly in the <code>codelists/</code> directory so will not interfere with the
-            <code>opensafely codelist update</code> command as detailed
-            <a
-              href="https://docs.opensafely.org/codelist-project/#addingupdating-a-codelist-csv-file"
-              target="_blank"
-              >here</a
-            >.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>File location</th>
-                <th>Variables using this codelist</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="unused-codelists">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--info); color: white; margin-right: 0.5rem"
-              >INFO</span
-            >Unused codelists
-            <span id="unused-codelists-count" class="number-pill info"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.5rem">
-            These codelists are defined in your codelists.json file but do not appear in any ehrQL
-            variables. They have not been assessed for problems.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>System</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details id="good">
-          <summary>
-            <span
-              class="status-pill"
-              style="background: var(--good); color: white; margin-right: 0.5rem"
-              >GOOD</span
-            >Good codelists <span id="good-count" class="number-pill"></span>
-          </summary>
-          <p class="issue" style="margin-top: 0.75rem">
-            These codelists passed all <a href="#how-it-works">automated checks</a>. It does not
-            mean they are ok, merely that they don't have any of the specific issues that we check
-            for.
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>Codelist</th>
-                <th>System</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>bmi-measurements</td>
-                <td>SNOMED</td>
-              </tr>
-              <tr>
-                <td>sex</td>
-                <td>CTV3</td>
-              </tr>
-            </tbody>
-          </table>
-        </details>
-      </section>
-
-      <section>
-        <details>
-          <summary>How it works</summary>
-          <p class="issue" id="how-it-works">
-            The OpenSAFELY Codelist Audit Tool works in several stages which pull in data about your
-            study and its codelists. It is currently run as a batch process - the date of the last
-            run is shown at the top of this report.
-          </p>
-          <p class="issue">
-            The first pulls in all the code for your study from its GitHub repository, finds which
-            codelists are included in your study's codelist.txt file then interprets the ehrQL to
-            find out if and where they are used in variables. This process works well with the vast
-            majority of ehrQL code, but there may be certain studies for which it fails to correctly
-            detect codelists and how they are used in dataset definitions.
-          </p>
-          <p class="issue">
-            Next it looks for clinical events coded with the codes contained in your study's
-            codelists in the
-            <a
-              href="https://digital.nhs.uk/data-and-information/publications/statistical/mi-snomed-code-usage-in-primary-care"
-              >SNOMED CT</a
-            >
-            and
-            <a
-              href="https://digital.nhs.uk/data-and-information/publications/statistical/hospital-admitted-patient-care-activity"
-            >
-              ICD-10/OPCS4</a
-            >
-            Open Data from NHS England. This is used to find any codelists that don't appear to find
-            any clinical events using exact matching of codes - any found will be shown in the "No
-            events" section of this report.
-          </p>
-          <p class="issue">
-            Next, it pulls metadata from OpenCodelists about the codelists in your study - what
-            versions of the codelist are available besides the one referenced in your study, what
-            release of the underlying coding system was used to create it, with which releases of
-            the coding system it is compatible.
-          </p>
-          <p class="issue">
-            If the tool finds that there are newer versions of the a codelist in your study
-            published on OpenCodelists, this is included in the "Newer version available" section of
-            this report. Newer versions that are "Draft" or "Under Review" are not included here.
-          </p>
-          <p class="issue">
-            OpenCodelists calculates what versions of codelists are <em>compatible</em> with which
-            releases of coding systems. It does this firstly by looking to see if a new release of a
-            coding system contains new codes that would be returned as new search results for
-            searches used to build a codelist version. Secondly, it looks to see if the new coding
-            system release contains any new codes that are descendants of codes included in the
-            codelist version.
-          </p>
-          <p class="issue">
-            If a codelist is not compatible with the latest release of a coding system, this means
-            that there are new candidate codes for the searches or hierarchy of the codelist that
-            are missing from the codelist. This is highlighted in the "Potentially missing codes"
-            section of this report.
-          </p>
-        </details>
-      </section>
-    </main>
-
-    <footer>Generated by the OpenSAFELY codelist audit tool · For review purposes only</footer>
-
+    <script src="/static/prototype-banner.js"></script>
     <script>
       let currentRepo = null;
       // Fetch the audit data

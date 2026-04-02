@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       body {
@@ -18,47 +19,51 @@
       }
     </style>
   </head>
-  <body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
-    <main class="bg-white p-8 rounded shadow max-w-xl w-full">
-      <h1 class="text-2xl font-semibold mb-4">SNOMED lookup</h1>
-      <p class="text-sm text-gray-600 mb-4">
-        Enter a SNOMED concept ID to get its fully-specified name.
-      </p>
+  <body class="bg-slate-50 min-h-screen items-center justify-center ph-6">
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-content flex justify-center pt-6">
+      <main class="bg-white p-8 rounded shadow max-w-xl w-full">
+        <h1 class="text-2xl font-semibold mb-4">SNOMED lookup</h1>
+        <p class="text-sm text-gray-600 mb-4">
+          Enter a SNOMED concept ID to get its fully-specified name.
+        </p>
 
-      <div class="flex gap-2 mb-4">
-        <input
-          id="code"
-          type="text"
-          placeholder="e.g. 1000005"
-          class="flex-1 border rounded px-3 py-2"
-        />
-        <button id="lookup" class="bg-sky-600 text-white px-4 py-2 rounded">Lookup (local)</button>
-      </div>
-      <div id="result" class="mt-2 text-gray-800"></div>
+        <div class="flex gap-2 mb-4">
+          <input
+            id="code"
+            type="text"
+            placeholder="e.g. 1000005"
+            class="flex-1 border rounded px-3 py-2"
+          />
+          <button id="lookup" class="bg-sky-600 text-white px-4 py-2 rounded">
+            Lookup (local)
+          </button>
+        </div>
+        <div id="result" class="mt-2 text-gray-800"></div>
 
-      <hr class="my-6" />
+        <hr class="my-6" />
 
-      <h2 class="text-lg font-medium mb-2">SNOMED API lookup</h2>
-      <p class="text-sm text-gray-600 mb-3">
-        Use the shared API. Enter a single code (GET) or comma-separated codes (POST).
-      </p>
+        <h2 class="text-lg font-medium mb-2">SNOMED API lookup</h2>
+        <p class="text-sm text-gray-600 mb-3">
+          Use the shared API. Enter a single code (GET) or comma-separated codes (POST).
+        </p>
 
-      <div class="flex gap-2">
-        <input
-          id="api-code"
-          type="text"
-          placeholder="e.g. 1000005 or 1000005,1234567"
-          class="flex-1 border rounded px-3 py-2"
-        />
-        <button id="api-lookup" class="bg-emerald-600 text-white px-4 py-2 rounded">
-          Lookup (API)
-        </button>
-      </div>
+        <div class="flex gap-2">
+          <input
+            id="api-code"
+            type="text"
+            placeholder="e.g. 1000005 or 1000005,1234567"
+            class="flex-1 border rounded px-3 py-2"
+          />
+          <button id="api-lookup" class="bg-emerald-600 text-white px-4 py-2 rounded">
+            Lookup (API)
+          </button>
+        </div>
 
-      <div id="api-result" class="mt-4 text-gray-800"></div>
-      <div id="status" class="mt-4 text-sm text-gray-500">Loading SNOMED data...</div>
-    </main>
-
+        <div id="api-result" class="mt-4 text-gray-800"></div>
+        <div id="status" class="mt-4 text-sm text-gray-500">Loading SNOMED data...</div>
+      </main>
+    </div>
     <script>
       // Local client-side map (attempt to load decompressed JSON; fallback displays errors)
       let snomedMap = null;
@@ -420,5 +425,6 @@
         }
       });
     </script>
+    <script src="/static/prototype-banner.js"></script>
   </body>
 </html>

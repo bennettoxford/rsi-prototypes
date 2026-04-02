@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ehrQL variable explorer</title>
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <style>
       body {
         font-family:
@@ -12,7 +13,6 @@
           BlinkMacSystemFont,
           "Segoe UI",
           sans-serif;
-        margin: 2rem;
         color: #111;
         background-color: #fff;
       }
@@ -167,123 +167,131 @@
         font-size: 1.25rem;
         cursor: pointer;
       }
+
+      .prototype-content {
+        margin: 2rem;
+      }
     </style>
   </head>
   <body>
-    <h1>
-      ehrQL variable explorer
-      <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
-    </h1>
-    <!-- What's this jumbotron + backdrop -->
-    <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
-    <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
-      <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
-      <p>
-        This tool allows you to explore the usage of variables in ehrQL datasets across all
-        OpenSAFELY studies. It is a list of all ehrQL variable names as extracted on
-        <strong id="wt-datestamp">2025-10-10</strong>.
-      </p>
-      <h2>Grouping variables</h2>
-      <p>
-        By default, each variable name is listed separately. You can enable grouping by identical
-        names using the checkbox. This will group all occurrences of the same variable name
-        together, showing a count of total occurrences and distinct variants (based on their
-        internal representation hash). Clicking a group will expand to show all file-level
-        occurrences and links to the exact line in the repository. The different variants are shown
-        via different coloured labels.
-      </p>
-      <p>
-        Once grouped, you can also try to collapse groups that share any variant (hash) using the
-        "Collapse groups by common variant" checkbox. This will merge groups that share any variant
-        into a super-group, combining their names and occurrences. This can help identify variables
-        that are likely to be the same but have been given different names in different studies.
-      </p>
-      <p>
-        You can also try the "Fuzzy variant match" checkbox, which will use a variant hash that
-        ignores code lists. This can help identify variables that only differ by their code lists.
-      </p>
-      <h2>Method</h2>
-      <p>
-        The full method and script for extracting the variable names can be found in
-        <a
-          href="https://github.com/bennettoxford/opensafely-variable-survey"
-          target="_blank"
-          noopener
-          >this repo</a
-        >, but a high level overview is as follows:
-      </p>
-      <ul>
-        <li>
-          The script calls the GitHub REST API to get all repositories containing a file named
-          `project.yaml` that contains the string "ehrql"
-        </li>
-        <li>
-          For each repository, the script shallow clones it locally and checks out the default
-          branch
-        </li>
-        <li>
-          The project.yaml is parsed to extract all python files called with `generate_dataset`
-        </li>
-        <li>Each python file is executed using the ehrQL python module</li>
-        <li>
-          All variables are extracted from the attribute `dataset` and their name, line number, and
-          a hash of their internal representation (their _qm_node) are obtained
-        </li>
-        <li>The results are saved to a JSON file which is loaded by this web page</li>
-      </ul>
-    </div>
-    <div style="margin-top: 0.75rem; display: flex; gap: 1rem; align-items: center">
-      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
-        <input id="group-toggle" type="checkbox" />
-        <span>Group identical variable names</span>
-      </label>
-      <label
-        id="per-repo-label"
-        style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem"
-      >
-        <input id="per-repo-toggle" type="checkbox" />
-        <span>Count each variable once per repository</span>
-      </label>
-      <label
-        id="collapse-by-hash-label"
-        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
-      >
-        <input id="collapse-by-hash-toggle" type="checkbox" />
-        <span>Collapse groups by common variant</span>
-      </label>
-      <label
-        id="use-no-codes-hash-label"
-        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
-      >
-        <input id="use-no-codes-hash-toggle" type="checkbox" />
-        <span>Fuzzy variant match</span>
-      </label>
-      <label
-        id="flat-view-label"
-        style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
-      >
-        <input id="flat-view-toggle" type="checkbox" />
-        <span>Flat view</span>
-      </label>
-      |
-      <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
-        <input
-          id="search-box"
-          type="search"
-          placeholder="Search for variable names..."
-          style="
-            padding: 0.4rem 0.6rem;
-            border: 1px solid #d0d7de;
-            border-radius: 6px;
-            min-width: 260px;
-          "
-        />
-      </label>
-    </div>
-    <div id="summary" style="font-size: 0.95rem; margin-top: 0.75rem; font-style: italic"></div>
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-content">
+      <h1>
+        ehrQL variable explorer
+        <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+      </h1>
+      <!-- What's this jumbotron + backdrop -->
+      <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+      <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
+        <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
+        <p>
+          This tool allows you to explore the usage of variables in ehrQL datasets across all
+          OpenSAFELY studies. It is a list of all ehrQL variable names as extracted on
+          <strong id="wt-datestamp">2025-10-10</strong>.
+        </p>
+        <h2>Grouping variables</h2>
+        <p>
+          By default, each variable name is listed separately. You can enable grouping by identical
+          names using the checkbox. This will group all occurrences of the same variable name
+          together, showing a count of total occurrences and distinct variants (based on their
+          internal representation hash). Clicking a group will expand to show all file-level
+          occurrences and links to the exact line in the repository. The different variants are
+          shown via different coloured labels.
+        </p>
+        <p>
+          Once grouped, you can also try to collapse groups that share any variant (hash) using the
+          "Collapse groups by common variant" checkbox. This will merge groups that share any
+          variant into a super-group, combining their names and occurrences. This can help identify
+          variables that are likely to be the same but have been given different names in different
+          studies.
+        </p>
+        <p>
+          You can also try the "Fuzzy variant match" checkbox, which will use a variant hash that
+          ignores code lists. This can help identify variables that only differ by their code lists.
+        </p>
+        <h2>Method</h2>
+        <p>
+          The full method and script for extracting the variable names can be found in
+          <a
+            href="https://github.com/bennettoxford/opensafely-variable-survey"
+            target="_blank"
+            noopener
+            >this repo</a
+          >, but a high level overview is as follows:
+        </p>
+        <ul>
+          <li>
+            The script calls the GitHub REST API to get all repositories containing a file named
+            `project.yaml` that contains the string "ehrql"
+          </li>
+          <li>
+            For each repository, the script shallow clones it locally and checks out the default
+            branch
+          </li>
+          <li>
+            The project.yaml is parsed to extract all python files called with `generate_dataset`
+          </li>
+          <li>Each python file is executed using the ehrQL python module</li>
+          <li>
+            All variables are extracted from the attribute `dataset` and their name, line number,
+            and a hash of their internal representation (their _qm_node) are obtained
+          </li>
+          <li>The results are saved to a JSON file which is loaded by this web page</li>
+        </ul>
+      </div>
+      <div style="margin-top: 0.75rem; display: flex; gap: 1rem; align-items: center">
+        <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+          <input id="group-toggle" type="checkbox" />
+          <span>Group identical variable names</span>
+        </label>
+        <label
+          id="per-repo-label"
+          style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+        >
+          <input id="per-repo-toggle" type="checkbox" />
+          <span>Count each variable once per repository</span>
+        </label>
+        <label
+          id="collapse-by-hash-label"
+          style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+        >
+          <input id="collapse-by-hash-toggle" type="checkbox" />
+          <span>Collapse groups by common variant</span>
+        </label>
+        <label
+          id="use-no-codes-hash-label"
+          style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+        >
+          <input id="use-no-codes-hash-toggle" type="checkbox" />
+          <span>Fuzzy variant match</span>
+        </label>
+        <label
+          id="flat-view-label"
+          style="display: none; gap: 0.5rem; align-items: center; font-size: 0.95rem"
+        >
+          <input id="flat-view-toggle" type="checkbox" />
+          <span>Flat view</span>
+        </label>
+        |
+        <label style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.95rem">
+          <input
+            id="search-box"
+            type="search"
+            placeholder="Search for variable names..."
+            style="
+              padding: 0.4rem 0.6rem;
+              border: 1px solid #d0d7de;
+              border-radius: 6px;
+              min-width: 260px;
+            "
+          />
+        </label>
+      </div>
+      <div id="summary" style="font-size: 0.95rem; margin-top: 0.75rem; font-style: italic"></div>
 
-    <div id="status" class="status">Loading variables…</div>
-    <div id="table-container"></div>
+      <div id="status" class="status">Loading variables…</div>
+      <div id="table-container"></div>
+    </div>
     <script>
       async function loadVariables() {
         const statusEl = document.getElementById("status");
@@ -1229,5 +1237,6 @@
         });
       })();
     </script>
+    <script src="/static/prototype-banner.js"></script>
   </body>
 </html>

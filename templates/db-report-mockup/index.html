@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>DB report mockup</title>
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <script>
       // Check for ?type=json immediately to avoid rendering HTML
       const urlParams = new URLSearchParams(window.location.search);
@@ -2514,1215 +2515,1219 @@
   </head>
 
   <body>
-    <section
-      class="bg-white md:shadow-sm md:rounded-lg max-w-(--breakpoint-lg) mx-auto md:my-6 overflow-hidden"
-    >
-      <div class="max-w-4xl mx-auto">
-        <div
-          class="prose prose-oxford sm:prose-oxford px-4 md:px-8 sm:max-w-none mx-auto py-4 md:py-8 lg:py-16"
-        >
-          <title>OpenSAFELY-TPP Database Coverage</title>
-          <h1>OpenSAFELY-TPP Database Coverage</h1>
-          <p><strong>Last updated:</strong> 17 October 2025</p>
-          <p>
-            This report displays the import dates and coverage of the data sources in the
-            OpenSAFELY-TPP database.
-          </p>
-          <p>
-            If you would like to use the OpenSAFELY platform, then you should read our
-            <a href="https://docs.opensafely.org/">documentation</a>, our
-            <a href="https://www.opensafely.org/about/">principles</a>, and our process for
-            <a href="https://www.opensafely.org/onboarding-new-users/">onboarding new users</a>. If
-            you would like to see the code we used to create this report, then you can
-            <a href="https://github.com/opensafely/">view it on GitHub</a>.
-          </p>
-          <h3>Latest Import Dates and Coverage</h3>
-          <p>
-            The data sources available in OpenSAFELY-TPP, along with a description and a graphic
-            showing the coverage of each data source over time. The darker the blue, the more daily
-            events. The red line indicates the latest import date - but please note that 'last
-            updated' is when the data was last loaded but does not mean the data has changed. Hover
-            over the chart to see more details.
-          </p>
-          <style>
-            .timeline-header {
-              position: relative;
-              height: 30px;
-            }
-            .timeline-axis {
-              position: absolute;
-              top: 15px;
-              left: 0;
-              right: 0;
-              height: 1px;
-              background: #999;
-            }
-            .timeline-tick {
-              position: absolute;
-              top: 10px;
-              width: 1px;
-              height: 10px;
-              background: #999;
-            }
-            .timeline-label {
-              position: absolute;
-              top: -5px;
-              transform: translateX(-50%);
-              font-size: 11px;
-              color: #666;
-            }
-            .sparkline-container {
-              position: relative;
-              height: 24px;
-              background: #f5f5f5;
-              border-radius: 2px;
-            }
-            .sparkline-bar {
-              position: absolute;
-              top: 2px;
-              height: 20px;
-              border-radius: 2px;
-            }
-            .sparkline-update {
-              position: absolute;
-              top: 0;
-              width: 2px;
-              height: 24px;
-              background: #dc2626;
-              z-index: 10;
-            }
-            .data-table {
-              width: 100%;
-              border-collapse: collapse;
-            }
-            .data-table th {
-              text-align: left;
-              padding: 8px;
-              border-bottom: 2px solid #ddd;
-              font-weight: 600;
-            }
-            .data-table td {
-              padding: 8px;
-              border-bottom: 1px solid #eee;
-              vertical-align: middle;
-            }
-            .data-table td:last-child {
-              width: 300px;
-            }
-            .sparkline-cell {
-              cursor: help;
-            }
-            .sparkline-tooltip {
-              position: relative;
-            }
-            .sparkline-tooltip::after {
-              content: attr(data-tooltip);
-              position: absolute;
-              bottom: 100%;
-              left: 50%;
-              transform: translateX(-50%);
-              background: rgba(0, 0, 0, 0.9);
-              color: white;
-              padding: 8px 12px;
-              border-radius: 4px;
-              font-size: 0.8rem;
-              white-space: pre-line;
-              opacity: 0;
-              pointer-events: none;
-              transition: opacity 0.2s;
-              z-index: 1000;
-              margin-bottom: 8px;
-              min-width: 280px;
-              text-align: left;
-            }
-            .sparkline-tooltip:hover::after {
-              opacity: 1;
-            }
-          </style>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Data Source</th>
-                <th>Description</th>
-                <th style="width: 300px; padding-bottom: 0">
-                  <div class="timeline-header">
-                    <div class="timeline-axis"></div>
-                    <div class="timeline-tick" style="left: 0%"></div>
-                    <div class="timeline-label" style="left: 0%">2016</div>
-                    <div class="timeline-tick" style="left: 20%"></div>
-                    <div class="timeline-label" style="left: 20%">2018</div>
-                    <div class="timeline-tick" style="left: 40%"></div>
-                    <div class="timeline-label" style="left: 40%">2020</div>
-                    <div class="timeline-tick" style="left: 60%"></div>
-                    <div class="timeline-label" style="left: 60%">2022</div>
-                    <div class="timeline-tick" style="left: 80%"></div>
-                    <div class="timeline-label" style="left: 80%">2024</div>
-                    <div class="timeline-tick" style="left: 100%"></div>
-                    <div class="timeline-label" style="left: 100%">2025</div>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="#APCS">APCS</a></td>
-                <td>Admitted Patient Care Spells</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="APCS&#10;&#10;Earliest record: 2016-01-01&#10;Most recent record: 2025-09-15&#10;Last updated: 2025-09-16&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-container">
+      <section
+        class="bg-white md:shadow-sm md:rounded-lg max-w-(--breakpoint-lg) mx-auto md:my-6 overflow-hidden"
+      >
+        <div class="max-w-4xl mx-auto">
+          <div
+            class="prose prose-oxford sm:prose-oxford px-4 md:px-8 sm:max-w-none mx-auto py-4 md:py-8 lg:py-16"
+          >
+            <title>OpenSAFELY-TPP Database Coverage</title>
+            <h1>OpenSAFELY-TPP Database Coverage</h1>
+            <p><strong>Last updated:</strong> 17 October 2025</p>
+            <p>
+              This report displays the import dates and coverage of the data sources in the
+              OpenSAFELY-TPP database.
+            </p>
+            <p>
+              If you would like to use the OpenSAFELY platform, then you should read our
+              <a href="https://docs.opensafely.org/">documentation</a>, our
+              <a href="https://www.opensafely.org/about/">principles</a>, and our process for
+              <a href="https://www.opensafely.org/onboarding-new-users/">onboarding new users</a>.
+              If you would like to see the code we used to create this report, then you can
+              <a href="https://github.com/opensafely/">view it on GitHub</a>.
+            </p>
+            <h3>Latest Import Dates and Coverage</h3>
+            <p>
+              The data sources available in OpenSAFELY-TPP, along with a description and a graphic
+              showing the coverage of each data source over time. The darker the blue, the more
+              daily events. The red line indicates the latest import date - but please note that
+              'last updated' is when the data was last loaded but does not mean the data has
+              changed. Hover over the chart to see more details.
+            </p>
+            <style>
+              .timeline-header {
+                position: relative;
+                height: 30px;
+              }
+              .timeline-axis {
+                position: absolute;
+                top: 15px;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: #999;
+              }
+              .timeline-tick {
+                position: absolute;
+                top: 10px;
+                width: 1px;
+                height: 10px;
+                background: #999;
+              }
+              .timeline-label {
+                position: absolute;
+                top: -5px;
+                transform: translateX(-50%);
+                font-size: 11px;
+                color: #666;
+              }
+              .sparkline-container {
+                position: relative;
+                height: 24px;
+                background: #f5f5f5;
+                border-radius: 2px;
+              }
+              .sparkline-bar {
+                position: absolute;
+                top: 2px;
+                height: 20px;
+                border-radius: 2px;
+              }
+              .sparkline-update {
+                position: absolute;
+                top: 0;
+                width: 2px;
+                height: 24px;
+                background: #dc2626;
+                z-index: 10;
+              }
+              .data-table {
+                width: 100%;
+                border-collapse: collapse;
+              }
+              .data-table th {
+                text-align: left;
+                padding: 8px;
+                border-bottom: 2px solid #ddd;
+                font-weight: 600;
+              }
+              .data-table td {
+                padding: 8px;
+                border-bottom: 1px solid #eee;
+                vertical-align: middle;
+              }
+              .data-table td:last-child {
+                width: 300px;
+              }
+              .sparkline-cell {
+                cursor: help;
+              }
+              .sparkline-tooltip {
+                position: relative;
+              }
+              .sparkline-tooltip::after {
+                content: attr(data-tooltip);
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.9);
+                color: white;
+                padding: 8px 12px;
+                border-radius: 4px;
+                font-size: 0.8rem;
+                white-space: pre-line;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s;
+                z-index: 1000;
+                margin-bottom: 8px;
+                min-width: 280px;
+                text-align: left;
+              }
+              .sparkline-tooltip:hover::after {
+                opacity: 1;
+              }
+            </style>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Data Source</th>
+                  <th>Description</th>
+                  <th style="width: 300px; padding-bottom: 0">
+                    <div class="timeline-header">
+                      <div class="timeline-axis"></div>
+                      <div class="timeline-tick" style="left: 0%"></div>
+                      <div class="timeline-label" style="left: 0%">2016</div>
+                      <div class="timeline-tick" style="left: 20%"></div>
+                      <div class="timeline-label" style="left: 20%">2018</div>
+                      <div class="timeline-tick" style="left: 40%"></div>
+                      <div class="timeline-label" style="left: 40%">2020</div>
+                      <div class="timeline-tick" style="left: 60%"></div>
+                      <div class="timeline-label" style="left: 60%">2022</div>
+                      <div class="timeline-tick" style="left: 80%"></div>
+                      <div class="timeline-label" style="left: 80%">2024</div>
+                      <div class="timeline-tick" style="left: 100%"></div>
+                      <div class="timeline-label" style="left: 100%">2025</div>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#APCS">APCS</a></td>
+                  <td>Admitted Patient Care Spells</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 98%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 8%,
-                          #1e40af 43%,
-                          #bfdbfe 44.4%,
-                          #1e40af 53%,
-                          #1e40af 78%,
-                          #bfdbfe 94%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 97.5%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="APCS&#10;&#10;Earliest record: 2016-01-01&#10;Most recent record: 2025-09-15&#10;Last updated: 2025-09-16&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 98%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 8%,
+                            #1e40af 43%,
+                            #bfdbfe 44.4%,
+                            #1e40af 53%,
+                            #1e40af 78%,
+                            #bfdbfe 94%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 97.5%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#CPNS">CPNS</a></td>
-                <td>Community Pharmacy Notification Service</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="CPNS&#10;&#10;Earliest record: 2020-02-01&#10;Most recent record: 2023-07-19&#10;Last updated: 2023-07-20&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#CPNS">CPNS</a></td>
+                  <td>Community Pharmacy Notification Service</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 38%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 10%,
-                          #1e40af 90%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 77%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="CPNS&#10;&#10;Earliest record: 2020-02-01&#10;Most recent record: 2023-07-19&#10;Last updated: 2023-07-20&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 38%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 10%,
+                            #1e40af 90%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 77%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#EC">EC</a></td>
-                <td>Emergency Care Data Set</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="EC&#10;&#10;Earliest record: 2017-01-01&#10;Most recent record: 2025-10-06&#10;Last updated: 2025-10-07&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#EC">EC</a></td>
+                  <td>Emergency Care Data Set</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 10%;
-                        width: 88%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 8%,
-                          #1e40af 38%,
-                          #bfdbfe 39%,
-                          #1e40af 53%,
-                          #1e40af 94%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="EC&#10;&#10;Earliest record: 2017-01-01&#10;Most recent record: 2025-10-06&#10;Last updated: 2025-10-07&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 10%;
+                          width: 88%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 8%,
+                            #1e40af 38%,
+                            #bfdbfe 39%,
+                            #1e40af 53%,
+                            #1e40af 94%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>HealthCareWorker</td>
-                <td>Healthcare Worker Status</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="HealthCareWorker&#10;&#10;Earliest record: 2020-02-01&#10;Most recent record: 2022-12-07&#10;Last updated: 2022-12-08&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>HealthCareWorker</td>
+                  <td>Healthcare Worker Status</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 30%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 10%,
-                          #1e40af 90%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 73%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="HealthCareWorker&#10;&#10;Earliest record: 2020-02-01&#10;Most recent record: 2022-12-07&#10;Last updated: 2022-12-08&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 30%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 10%,
+                            #1e40af 90%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 73%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>HighCostDrugs</td>
-                <td>High Cost Drugs Database</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="HighCostDrugs&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 26 November 2020&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>HighCostDrugs</td>
+                  <td>High Cost Drugs Database</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 9%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 10%,
-                          #1e40af 90%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="HighCostDrugs&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 26 November 2020&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 9%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 10%,
+                            #1e40af 90%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#ICNARC">ICNARC</a></td>
-                <td>Intensive Care National Audit & Research Centre</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ICNARC&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 20 January 2021&#10;Last updated: 21 January 2021&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#ICNARC">ICNARC</a></td>
+                  <td>Intensive Care National Audit & Research Centre</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="left: 44.4%; width: 11%; background: #1e40af"
-                    ></div>
-                    <div class="sparkline-update" style="left: 55.8%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ICNARC&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 20 January 2021&#10;Last updated: 21 January 2021&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="left: 44.4%; width: 11%; background: #1e40af"
+                      ></div>
+                      <div class="sparkline-update" style="left: 55.8%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>ISARIC_New</td>
-                <td>ISARIC Clinical Characterisation Protocol</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ISARIC_New&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 26 January 2023&#10;Last updated: 27 January 2023&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>ISARIC_New</td>
+                  <td>ISARIC Clinical Characterisation Protocol</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 33%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 5%,
-                          #1e40af 95%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 76%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ISARIC_New&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 26 January 2023&#10;Last updated: 27 January 2023&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 33%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 5%,
+                            #1e40af 95%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 76%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>MPI</td>
-                <td>Master Patient Index</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="MPI&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 4 August 2020&#10;Last updated: 5 August 2020&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>MPI</td>
+                  <td>Master Patient Index</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 51%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 2%,
-                          #1e40af 98%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 50%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="MPI&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 4 August 2020&#10;Last updated: 5 August 2020&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 51%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 2%,
+                            #1e40af 98%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 50%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>ONS_CIS</td>
-                <td>ONS COVID-19 Infection Survey</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ONS_CIS&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 27 April 2021&#10;Last updated: 28 April 2021&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>ONS_CIS</td>
+                  <td>ONS COVID-19 Infection Survey</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="left: 44.4%; width: 14%; background: #1e40af"
-                    ></div>
-                    <div class="sparkline-update" style="left: 58.7%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ONS_CIS&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 27 April 2021&#10;Last updated: 28 April 2021&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="left: 44.4%; width: 14%; background: #1e40af"
+                      ></div>
+                      <div class="sparkline-update" style="left: 58.7%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>ONS_CIS_New</td>
-                <td>ONS COVID-19 Infection Survey (New Format)</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ONS_CIS_New&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 15 December 2022&#10;Last updated: 16 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>ONS_CIS_New</td>
+                  <td>ONS COVID-19 Infection Survey (New Format)</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 31%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 5%,
-                          #1e40af 95%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 74%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ONS_CIS_New&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 15 December 2022&#10;Last updated: 16 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 31%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 5%,
+                            #1e40af 95%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 74%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>ONS_CIS_New_Swab_Clearance</td>
-                <td>ONS COVID-19 Infection Survey Swab Clearance</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ONS_CIS_New_Swab_Clearance&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 15 December 2022&#10;Last updated: 16 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>ONS_CIS_New_Swab_Clearance</td>
+                  <td>ONS COVID-19 Infection Survey Swab Clearance</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 31%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 5%,
-                          #1e40af 95%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 74%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ONS_CIS_New_Swab_Clearance&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 15 December 2022&#10;Last updated: 16 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 31%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 5%,
+                            #1e40af 95%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 74%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#ONS_Deaths">ONS_Deaths</a></td>
-                <td>Office for National Statistics Deaths</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="ONS_Deaths&#10;&#10;Earliest record: 1 January 2016&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#ONS_Deaths">ONS_Deaths</a></td>
+                  <td>Office for National Statistics Deaths</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 98%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 2%,
-                          #1e40af 96%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="ONS_Deaths&#10;&#10;Earliest record: 1 January 2016&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 98%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 2%,
+                            #1e40af 96%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#OPA">OPA</a></td>
-                <td>Outpatient Appointments</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="OPA&#10;&#10;Earliest record: 2016-01-01&#10;Most recent record: 2025-09-15&#10;Last updated: 2025-09-16&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#OPA">OPA</a></td>
+                  <td>Outpatient Appointments</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 97.5%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 8%,
-                          #1e40af 43%,
-                          #bfdbfe 44.4%,
-                          #1e40af 53%,
-                          #1e40af 94%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 97.5%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="OPA&#10;&#10;Earliest record: 2016-01-01&#10;Most recent record: 2025-09-15&#10;Last updated: 2025-09-16&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 97.5%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 8%,
+                            #1e40af 43%,
+                            #bfdbfe 44.4%,
+                            #1e40af 53%,
+                            #1e40af 94%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 97.5%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>S1</td>
-                <td>S1 (European Health Insurance Card) Records</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="S1&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 9 October 2025&#10;Last updated: 10 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>S1</td>
+                  <td>S1 (European Health Insurance Card) Records</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 98.5%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 1%,
-                          #1e40af 97%,
-                          #eff6ff 99%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98.3%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="S1&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 9 October 2025&#10;Last updated: 10 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 98.5%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 1%,
+                            #1e40af 97%,
+                            #eff6ff 99%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98.3%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#SGSS_AllTests_Negative">SGSS_AllTests_Negative</a></td>
-                <td>Second Generation Surveillance System - All Negative Tests</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="SGSS_AllTests_Negative&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 7 December 2022&#10;Last updated: 8 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#SGSS_AllTests_Negative">SGSS_AllTests_Negative</a></td>
+                  <td>Second Generation Surveillance System - All Negative Tests</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 30%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 5%,
-                          #1e40af 95%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 73%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="SGSS_AllTests_Negative&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 7 December 2022&#10;Last updated: 8 December 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 30%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 5%,
+                            #1e40af 95%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 73%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#SGSS_AllTests_Positive">SGSS_AllTests_Positive</a></td>
-                <td>Second Generation Surveillance System - All Positive Tests</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="SGSS_AllTests_Positive&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#SGSS_AllTests_Positive">SGSS_AllTests_Positive</a></td>
+                  <td>Second Generation Surveillance System - All Positive Tests</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 54%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 3%,
-                          #1e40af 95%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="SGSS_AllTests_Positive&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 54%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 3%,
+                            #1e40af 95%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#SGSS_Negative">SGSS_Negative</a></td>
-                <td>Second Generation Surveillance System - Negative</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="SGSS_Negative&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#SGSS_Negative">SGSS_Negative</a></td>
+                  <td>Second Generation Surveillance System - Negative</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 54%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 3%,
-                          #1e40af 95%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="SGSS_Negative&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 54%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 3%,
+                            #1e40af 95%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td><a href="#SGSS_Positive">SGSS_Positive</a></td>
-                <td>Second Generation Surveillance System - Positive</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="SGSS_Positive&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td><a href="#SGSS_Positive">SGSS_Positive</a></td>
+                  <td>Second Generation Surveillance System - Positive</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 54%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 3%,
-                          #1e40af 95%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="SGSS_Positive&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 54%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 3%,
+                            #1e40af 95%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>Therapeutics</td>
-                <td>COVID-19 Therapeutics Data</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="Therapeutics&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>Therapeutics</td>
+                  <td>COVID-19 Therapeutics Data</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 54%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 3%,
-                          #1e40af 95%,
-                          #eff6ff 98%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 98%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="Therapeutics&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 6 October 2025&#10;Last updated: 7 October 2025&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 54%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 3%,
+                            #1e40af 95%,
+                            #eff6ff 98%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 98%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>UKRR</td>
-                <td>UK Renal Registry</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="UKRR&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 23 March 2022&#10;Last updated: 24 March 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>UKRR</td>
+                  <td>UK Renal Registry</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 23%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 8%,
-                          #1e40af 92%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 66%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="UKRR&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 23 March 2022&#10;Last updated: 24 March 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 23%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 8%,
+                            #1e40af 92%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 66%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>UPRN</td>
-                <td>Unique Property Reference Number</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="UPRN&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 4 August 2020&#10;Last updated: 5 August 2020&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>UPRN</td>
+                  <td>Unique Property Reference Number</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 0%;
-                        width: 51%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 2%,
-                          #1e40af 98%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 50%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="UPRN&#10;&#10;Earliest record: 1 January 2009&#10;Most recent record: 4 August 2020&#10;Last updated: 5 August 2020&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 0%;
+                          width: 51%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 2%,
+                            #1e40af 98%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 50%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>WL_ClockStops</td>
-                <td>Waiting List Clock Stops</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="WL_ClockStops&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>WL_ClockStops</td>
+                  <td>Waiting List Clock Stops</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 27%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 6%,
-                          #1e40af 94%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 70%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="WL_ClockStops&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 27%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 6%,
+                            #1e40af 94%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 70%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>WL_Diagnostics</td>
-                <td>Waiting List Diagnostics</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="WL_Diagnostics&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>WL_Diagnostics</td>
+                  <td>Waiting List Diagnostics</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 27%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 6%,
-                          #1e40af 94%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 70%"></div>
-                  </div>
-                </td>
-              </tr>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="WL_Diagnostics&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 27%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 6%,
+                            #1e40af 94%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 70%"></div>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr>
-                <td>WL_OpenPathways</td>
-                <td>Waiting List Open Pathways</td>
-                <td class="sparkline-cell">
-                  <div
-                    class="sparkline-container sparkline-tooltip"
-                    data-tooltip="WL_OpenPathways&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
-                  >
+                <tr>
+                  <td>WL_OpenPathways</td>
+                  <td>Waiting List Open Pathways</td>
+                  <td class="sparkline-cell">
                     <div
-                      class="sparkline-bar"
-                      style="
-                        left: 44.4%;
-                        width: 27%;
-                        background: linear-gradient(
-                          to right,
-                          #eff6ff 0%,
-                          #1e40af 6%,
-                          #1e40af 94%,
-                          #eff6ff 100%
-                        );
-                      "
-                    ></div>
-                    <div class="sparkline-update" style="left: 70%"></div>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <h3>All Import Dates</h3>
-          <p>
-            <img
-              src="/static/db-report-mockup/all_import_dates_1.png"
-              title="Image generated from /workspace/output/plot/plot.png"
-            />
-          </p>
-          <p>Date ranges:</p>
-          <ol>
-            <li>The most recent 30 days for which there is event activity</li>
+                      class="sparkline-container sparkline-tooltip"
+                      data-tooltip="WL_OpenPathways&#10;&#10;Earliest record: 1 February 2020&#10;Most recent record: 2 August 2022&#10;Last updated: 3 August 2022&#10;&#10;Please note that 'last updated' is when the data was last loaded but does not mean the data has changed."
+                    >
+                      <div
+                        class="sparkline-bar"
+                        style="
+                          left: 44.4%;
+                          width: 27%;
+                          background: linear-gradient(
+                            to right,
+                            #eff6ff 0%,
+                            #1e40af 6%,
+                            #1e40af 94%,
+                            #eff6ff 100%
+                          );
+                        "
+                      ></div>
+                      <div class="sparkline-update" style="left: 70%"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>All Import Dates</h3>
+            <p>
+              <img
+                src="/static/db-report-mockup/all_import_dates_1.png"
+                title="Image generated from /workspace/output/plot/plot.png"
+              />
+            </p>
+            <p>Date ranges:</p>
+            <ol>
+              <li>The most recent 30 days for which there is event activity</li>
 
-            <li>
-              Event activity from the first occurrence on or after 1 February 2020 to the last
-              occurrence on or before the report run date (17 October 2025)
-            </li>
+              <li>
+                Event activity from the first occurrence on or after 1 February 2020 to the last
+                occurrence on or before the report run date (17 October 2025)
+              </li>
 
-            <li>
-              Event activity from the first occurrence on or after 1 January 2016 to the last
-              occurrence on or before the report run date (17 October 2025)
-            </li>
-          </ol>
-          <p>
-            The OpenSAFELY-TPP database only includes patients who were registered at GP practices
-            using TPP's SystmOne clinical information system (which is used by roughly 40% of GP
-            practices) on or after 1 January 2009, including those patients who have since
-            deregistered or died. The OpenSAFELY-TPP database therefore captures event activity for
-            these patients only.
-          </p>
+              <li>
+                Event activity from the first occurrence on or after 1 January 2016 to the last
+                occurrence on or before the report run date (17 October 2025)
+              </li>
+            </ol>
+            <p>
+              The OpenSAFELY-TPP database only includes patients who were registered at GP practices
+              using TPP's SystmOne clinical information system (which is used by roughly 40% of GP
+              practices) on or after 1 January 2009, including those patients who have since
+              deregistered or died. The OpenSAFELY-TPP database therefore captures event activity
+              for these patients only.
+            </p>
 
-          <h3 id="APCS">APCS</h3>
-          <p>
-            The APCS data comes from two underlying database tables. APCS contains data from March
-            2022 onwards while
-            <a href="#APCS_ARCHIVED">APCS_ARCHIVED</a>
-            contains data up to March 2024 - NB these tables overlap. This complexity is hidden from
-            users via ehrQL which combines the two tables to provide a single view of the data.
-            However for completeness the plots for both tables are shown below.
-          </p>
+            <h3 id="APCS">APCS</h3>
+            <p>
+              The APCS data comes from two underlying database tables. APCS contains data from March
+              2022 onwards while
+              <a href="#APCS_ARCHIVED">APCS_ARCHIVED</a>
+              contains data up to March 2024 - NB these tables overlap. This complexity is hidden
+              from users via ehrQL which combines the two tables to provide a single view of the
+              data. However for completeness the plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/apcs.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/apcs.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/apcs.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/apcs.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/apcs.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/apcs.png"
+              />
+            </p>
 
-          <h3 id="APCS_ARCHIVED">APCS_ARCHIVED</h3>
-          <p>
-            The APCS data comes from two underlying database tables.
-            <a href="#APCS">APCS</a> contains data from March 2022 onwards while APCS_ARCHIVED
-            contains data up to March 2024 - NB these tables overlap. This complexity is hidden from
-            users via ehrQL which combines the two tables to provide a single view of the data.
-            However for completeness the plots for both tables are shown below.
-          </p>
+            <h3 id="APCS_ARCHIVED">APCS_ARCHIVED</h3>
+            <p>
+              The APCS data comes from two underlying database tables.
+              <a href="#APCS">APCS</a> contains data from March 2022 onwards while APCS_ARCHIVED
+              contains data up to March 2024 - NB these tables overlap. This complexity is hidden
+              from users via ehrQL which combines the two tables to provide a single view of the
+              data. However for completeness the plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS_ARCHIVED.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/apcs_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS_ARCHIVED.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/apcs_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS_ARCHIVED_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/apcs_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS_ARCHIVED_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/apcs_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/APCS_ARCHIVED_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/apcs_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/APCS_ARCHIVED_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/apcs_archived.png"
+              />
+            </p>
 
-          <h3 id="Appointment">Appointment</h3>
+            <h3 id="Appointment">Appointment</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/Appointment.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/appointment.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/Appointment.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/appointment.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/Appointment_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/appointment.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/Appointment_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/appointment.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/Appointment_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/appointment.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/Appointment_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/appointment.png"
+              />
+            </p>
 
-          <h3 id="CPNS">CPNS</h3>
+            <h3 id="CPNS">CPNS</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CPNS.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/cpns.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CPNS.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/cpns.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CPNS_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/cpns.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CPNS_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/cpns.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CPNS_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/cpns.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CPNS_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/cpns.png"
+              />
+            </p>
 
-          <h3 id="CodedEvent">CodedEvent</h3>
+            <h3 id="CodedEvent">CodedEvent</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CodedEvent.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/codedevent.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CodedEvent.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/codedevent.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CodedEvent_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/codedevent.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CodedEvent_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/codedevent.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/CodedEvent_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/codedevent.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/CodedEvent_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/codedevent.png"
+              />
+            </p>
 
-          <h3 id="EC">EC</h3>
-          <p>
-            The EC data comes from two underlying database tables. EC contains data from March 2022
-            onwards while
-            <a href="#EC_ARCHIVED">EC_ARCHIVED</a>
-            contains data up to March 2024 - NB these tables overlap. This complexity is hidden from
-            users via ehrQL which combines the two tables to provide a single view of the data.
-            However for completeness the plots for both tables are shown below.
-          </p>
+            <h3 id="EC">EC</h3>
+            <p>
+              The EC data comes from two underlying database tables. EC contains data from March
+              2022 onwards while
+              <a href="#EC_ARCHIVED">EC_ARCHIVED</a>
+              contains data up to March 2024 - NB these tables overlap. This complexity is hidden
+              from users via ehrQL which combines the two tables to provide a single view of the
+              data. However for completeness the plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/ec.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/ec.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/ec.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/ec.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/ec.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/ec.png"
+              />
+            </p>
 
-          <h3 id="EC_ARCHIVED">EC_ARCHIVED</h3>
-          <p>
-            The EC data comes from two underlying database tables. <a href="#EC">EC</a> contains
-            data from March 2022 onwards while EC_ARCHIVED contains data up to March 2024 - NB these
-            tables overlap. This complexity is hidden from users via ehrQL which combines the two
-            tables to provide a single view of the data. However for completeness the plots for both
-            tables are shown below.
-          </p>
+            <h3 id="EC_ARCHIVED">EC_ARCHIVED</h3>
+            <p>
+              The EC data comes from two underlying database tables. <a href="#EC">EC</a> contains
+              data from March 2022 onwards while EC_ARCHIVED contains data up to March 2024 - NB
+              these tables overlap. This complexity is hidden from users via ehrQL which combines
+              the two tables to provide a single view of the data. However for completeness the
+              plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC_ARCHIVED.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/ec_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC_ARCHIVED.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/ec_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC_ARCHIVED_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/ec_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC_ARCHIVED_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/ec_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/EC_ARCHIVED_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/ec_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/EC_ARCHIVED_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/ec_archived.png"
+              />
+            </p>
 
-          <h3 id="ICNARC">ICNARC</h3>
+            <h3 id="ICNARC">ICNARC</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ICNARC.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/icnarc.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ICNARC.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/icnarc.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ICNARC_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/icnarc.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ICNARC_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/icnarc.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ICNARC_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/icnarc.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ICNARC_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/icnarc.png"
+              />
+            </p>
 
-          <h3 id="ONS_Deaths">ONS_Deaths</h3>
+            <h3 id="ONS_Deaths">ONS_Deaths</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ONS_Deaths.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/ons_deaths.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ONS_Deaths.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/ons_deaths.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ONS_Deaths_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/ons_deaths.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ONS_Deaths_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/ons_deaths.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/ONS_Deaths_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/ons_deaths.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/ONS_Deaths_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/ons_deaths.png"
+              />
+            </p>
 
-          <h3 id="OPA">OPA</h3>
-          <p>
-            The OPA data comes from two underlying database tables. OPA contains data from March
-            2022 onwards while
-            <a href="#OPA_ARCHIVED">OPA_ARCHIVED</a>
-            contains data up to March 2024 - NB these tables overlap. This complexity is hidden from
-            users via ehrQL which combines the two tables to provide a single view of the data.
-            However for completeness the plots for both tables are shown below.
-          </p>
+            <h3 id="OPA">OPA</h3>
+            <p>
+              The OPA data comes from two underlying database tables. OPA contains data from March
+              2022 onwards while
+              <a href="#OPA_ARCHIVED">OPA_ARCHIVED</a>
+              contains data up to March 2024 - NB these tables overlap. This complexity is hidden
+              from users via ehrQL which combines the two tables to provide a single view of the
+              data. However for completeness the plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/opa.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/opa.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/opa.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/opa.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/opa.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/opa.png"
+              />
+            </p>
 
-          <h3 id="OPA_ARCHIVED">OPA_ARCHIVED</h3>
-          <p>
-            The OPA data comes from two underlying database tables. <a href="#OPA">OPA</a> contains
-            data from March 2022 onwards while OPA_ARCHIVED contains data up to March 2024 - NB
-            these tables overlap. This complexity is hidden from users via ehrQL which combines the
-            two tables to provide a single view of the data. However for completeness the plots for
-            both tables are shown below.
-          </p>
+            <h3 id="OPA_ARCHIVED">OPA_ARCHIVED</h3>
+            <p>
+              The OPA data comes from two underlying database tables.
+              <a href="#OPA">OPA</a> contains data from March 2022 onwards while OPA_ARCHIVED
+              contains data up to March 2024 - NB these tables overlap. This complexity is hidden
+              from users via ehrQL which combines the two tables to provide a single view of the
+              data. However for completeness the plots for both tables are shown below.
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA_ARCHIVED.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/opa_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA_ARCHIVED.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/opa_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA_ARCHIVED_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/opa_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA_ARCHIVED_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/opa_archived.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/OPA_ARCHIVED_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/opa_archived.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/OPA_ARCHIVED_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/opa_archived.png"
+              />
+            </p>
 
-          <h3 id="SGSS_AllTests_Negative">SGSS_AllTests_Negative</h3>
+            <h3 id="SGSS_AllTests_Negative">SGSS_AllTests_Negative</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Negative.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/sgss_alltests_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Negative.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/sgss_alltests_negative.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Negative_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/sgss_alltests_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Negative_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/sgss_alltests_negative.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Negative_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/sgss_alltests_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Negative_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/sgss_alltests_negative.png"
+              />
+            </p>
 
-          <h3 id="SGSS_AllTests_Positive">SGSS_AllTests_Positive</h3>
+            <h3 id="SGSS_AllTests_Positive">SGSS_AllTests_Positive</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Positive.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/sgss_alltests_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Positive.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/sgss_alltests_positive.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Positive_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/sgss_alltests_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Positive_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/sgss_alltests_positive.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_AllTests_Positive_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/sgss_alltests_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_AllTests_Positive_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/sgss_alltests_positive.png"
+              />
+            </p>
 
-          <h3 id="SGSS_Negative">SGSS_Negative</h3>
+            <h3 id="SGSS_Negative">SGSS_Negative</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Negative.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/sgss_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Negative.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/sgss_negative.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Negative_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/sgss_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Negative_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/sgss_negative.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Negative_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/sgss_negative.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Negative_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/sgss_negative.png"
+              />
+            </p>
 
-          <h3 id="SGSS_Positive">SGSS_Positive</h3>
+            <h3 id="SGSS_Positive">SGSS_Positive</h3>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Positive.png"
-              title="Image generated from /workspace/output/plot_from_last_30_days/sgss_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Positive.png"
+                title="Image generated from /workspace/output/plot_from_last_30_days/sgss_positive.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Positive_2.png"
-              title="Image generated from /workspace/output/plot_from_2020/sgss_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Positive_2.png"
+                title="Image generated from /workspace/output/plot_from_2020/sgss_positive.png"
+              />
+            </p>
 
-          <p>
-            <img
-              src="/static/db-report-mockup/SGSS_Positive_3.png"
-              title="Image generated from /workspace/output/plot_from_2016/sgss_positive.png"
-            />
-          </p>
+            <p>
+              <img
+                src="/static/db-report-mockup/SGSS_Positive_3.png"
+                title="Image generated from /workspace/output/plot_from_2016/sgss_positive.png"
+              />
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+    <script src="/static/prototype-banner.js"></script>
   </body>
 </html>

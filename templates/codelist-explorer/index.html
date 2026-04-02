@@ -9,6 +9,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/clusterize.js@0.18.0/clusterize.css"
     />
+    <link rel="stylesheet" href="/static/prototype-banner.css" />
     <script src="https://cdn.jsdelivr.net/npm/clusterize.js@0.18.0/clusterize.min.js"></script>
     <style>
       .sortable th {
@@ -199,243 +200,247 @@
     </style>
   </head>
   <body class="bg-gray-50">
-    <div class="min-h-screen py-8">
-      <div class="max-w-10xl mx-auto px-4">
-        <header class="mb-8">
-          <h1 class="text-3xl font-bold text-gray-900">
-            EhrQL Codelist Explorer
-            <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
-          </h1>
-          <p class="text-gray-600 mt-2">
-            Explore codelists, versions, and usage across OpenSAFELY repos
-            <span id="data-extracted-date" class="text-sm italic"></span>
-          </p>
-        </header>
+    <div id="prototype-banner" data-collapsible="false"></div>
+    <div class="prototype-content">
+      <div class="py-8">
+        <div class="max-w-10xl mx-auto px-4">
+          <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">
+              EhrQL Codelist Explorer
+              <a id="whats-this-link" href="#" class="wt-link">What's this?</a>
+            </h1>
+            <p class="text-gray-600 mt-2">
+              Explore codelists, versions, and usage across OpenSAFELY repos
+              <span id="data-extracted-date" class="text-sm italic"></span>
+            </p>
+          </header>
 
-        <!-- What's this jumbotron + backdrop -->
-        <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
-        <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
-          <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
-          <p>
-            This tool allows you to explore the codelists used by OpenSAFELY studies. It shows which
-            codelists are being used, their versions, status, and which variables and repositories
-            reference them. The data was extracted on <strong id="wt-datestamp">2025-10-10</strong>.
-          </p>
-          <h2>Two Views</h2>
-          <p>
-            <strong>Codelist View:</strong> Groups information by codelist, showing all versions,
-            the variables that use them, and the repositories where they appear. Expand any row to
-            see the version in use in OpenSAFELY.
-          </p>
-          <p>
-            <strong>Repo View:</strong> A flattened table showing every ehrQL variable used in
-            OpenSAFELY and the associated codelist version. Useful for filtering and sorting by
-            repository, variable name and codelist name.
-          </p>
-          <h2>Features</h2>
-          <ul style="padding-left: 1.5rem">
-            <li>
-              <strong>Search:</strong> Filter by codelist name, coding system, repository, or
-              variable name
-            </li>
-            <li><strong>Sort:</strong> Click any column header to sort ascending/descending</li>
-            <li>
-              <strong>Expand/Collapse:</strong> Click rows in Codelist view to see version details
-              and repository usage
-            </li>
-            <li><strong>Links:</strong> Direct links to OpenCodelists and GitHub repositories</li>
-          </ul>
-          <h2>Data Source</h2>
-          <p>
-            Data is extracted from OpenCodelists and cross-referenced with job execution data from
-            OpenSAFELY repositories. This includes publication status, coding system releases, and
-            usage timestamps to help identify active vs. deprecated codelists.
-          </p>
-        </div>
+          <!-- What's this jumbotron + backdrop -->
+          <div id="wt-backdrop" class="wt-backdrop" aria-hidden="true"></div>
+          <div id="wt-jumbotron" class="wt-jumbotron" role="dialog">
+            <button class="wt-close" id="wt-close" aria-label="Close">✕</button>
+            <p>
+              This tool allows you to explore the codelists used by OpenSAFELY studies. It shows
+              which codelists are being used, their versions, status, and which variables and
+              repositories reference them. The data was extracted on
+              <strong id="wt-datestamp">2025-10-10</strong>.
+            </p>
+            <h2>Two Views</h2>
+            <p>
+              <strong>Codelist View:</strong> Groups information by codelist, showing all versions,
+              the variables that use them, and the repositories where they appear. Expand any row to
+              see the version in use in OpenSAFELY.
+            </p>
+            <p>
+              <strong>Repo View:</strong> A flattened table showing every ehrQL variable used in
+              OpenSAFELY and the associated codelist version. Useful for filtering and sorting by
+              repository, variable name and codelist name.
+            </p>
+            <h2>Features</h2>
+            <ul style="padding-left: 1.5rem">
+              <li>
+                <strong>Search:</strong> Filter by codelist name, coding system, repository, or
+                variable name
+              </li>
+              <li><strong>Sort:</strong> Click any column header to sort ascending/descending</li>
+              <li>
+                <strong>Expand/Collapse:</strong> Click rows in Codelist view to see version details
+                and repository usage
+              </li>
+              <li><strong>Links:</strong> Direct links to OpenCodelists and GitHub repositories</li>
+            </ul>
+            <h2>Data Source</h2>
+            <p>
+              Data is extracted from OpenCodelists and cross-referenced with job execution data from
+              OpenSAFELY repositories. This includes publication status, coding system releases, and
+              usage timestamps to help identify active vs. deprecated codelists.
+            </p>
+          </div>
 
-        <!-- Main Content -->
-        <div id="mainContent">
-          <!-- Search & View toggle -->
-          <div class="bg-white rounded-lg shadow p-6 mb-6">
-            <div class="flex gap-4 items-center justify-between">
-              <div class="inline-flex rounded-md shadow-sm" role="group">
-                <button
-                  id="codelistViewBtn"
-                  type="button"
-                  class="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-l-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500"
-                >
-                  Codelist View
-                </button>
-                <button
-                  id="repoViewBtn"
-                  type="button"
-                  class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500"
-                >
-                  Repo View
-                </button>
-              </div>
-              <div class="space-y-4 grow">
-                <div>
-                  <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search codelists (by name, coding system, repo, variable name)..."
-                    class="w-full px-1 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
+          <!-- Main Content -->
+          <div id="mainContent">
+            <!-- Search & View toggle -->
+            <div class="bg-white rounded-lg shadow p-6 mb-6">
+              <div class="flex gap-4 items-center justify-between">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                  <button
+                    id="codelistViewBtn"
+                    type="button"
+                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-l-lg hover:bg-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-500"
+                  >
+                    Codelist View
+                  </button>
+                  <button
+                    id="repoViewBtn"
+                    type="button"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-50 focus:z-10 focus:ring-2 focus:ring-blue-500"
+                  >
+                    Repo View
+                  </button>
+                </div>
+                <div class="space-y-4 grow">
+                  <div>
+                    <input
+                      type="text"
+                      id="searchInput"
+                      placeholder="Search codelists (by name, coding system, repo, variable name)..."
+                      class="w-full px-1 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Loading Indicator for table area -->
-          <div id="tableLoadingIndicator" class="bg-white rounded-lg shadow">
-            <div class="loading-container">
-              <div class="spinner"></div>
-              <div class="loading-text">Loading codelists and analyzing usage...</div>
+            <!-- Loading Indicator for table area -->
+            <div id="tableLoadingIndicator" class="bg-white rounded-lg shadow">
+              <div class="loading-container">
+                <div class="spinner"></div>
+                <div class="loading-text">Loading codelists and analyzing usage...</div>
+              </div>
+            </div>
+
+            <!-- Codelist View Table with Clusterize.js for virtual scrolling -->
+            <div
+              id="codelistView"
+              class="bg-white rounded-lg shadow overflow-hidden"
+              style="display: none"
+            >
+              <div id="codelistScrollArea" style="max-height: 600px; overflow: auto">
+                <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
+                  <thead class="bg-gray-50 sticky top-0">
+                    <tr>
+                      <th
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8"
+                      ></th>
+                      <th
+                        data-sort="name"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Codelist Name
+                      </th>
+                      <th
+                        data-sort="orgUser"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Org/User
+                      </th>
+                      <th
+                        data-sort="codingSystem"
+                        style="width: 160px"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Coding System
+                      </th>
+                      <th
+                        data-sort="versions"
+                        style="width: 140px"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        # Versions
+                      </th>
+                      <th
+                        data-sort="variables"
+                        style="width: 150px"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        # Variables
+                      </th>
+                      <th
+                        data-sort="repos"
+                        style="width: 120px"
+                        class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        # Repos
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="codelistsTableBody" class="bg-white divide-y divide-gray-200">
+                    <!-- Populated by Clusterize.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Repo View Table with Clusterize.js for virtual scrolling -->
+            <div
+              id="repoView"
+              class="bg-white rounded-lg shadow overflow-hidden"
+              style="display: none"
+            >
+              <div id="repoScrollArea" style="max-height: 600px; overflow: auto">
+                <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
+                  <thead class="bg-gray-50 sticky top-0">
+                    <tr>
+                      <th
+                        data-sort="repo"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Repo
+                      </th>
+                      <th
+                        data-sort="codelist"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Codelist
+                      </th>
+                      <th
+                        data-sort="version"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Version
+                      </th>
+                      <th
+                        data-sort="variable"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Variable
+                      </th>
+                      <th
+                        data-sort="status"
+                        style="width: 120px"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Status
+                      </th>
+                      <th
+                        data-sort="systemRelease"
+                        style="width: 140px"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        System Release
+                      </th>
+                      <th
+                        data-sort="created"
+                        style="width: 120px"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Created
+                      </th>
+                      <th
+                        data-sort="firstUse"
+                        style="width: 120px"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        First Use
+                      </th>
+                      <th
+                        data-sort="lastUse"
+                        style="width: 120px"
+                        class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
+                      >
+                        Last Use
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="repoTableBody" class="bg-white divide-y divide-gray-200">
+                    <!-- Populated by Clusterize.js -->
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-
-          <!-- Codelist View Table with Clusterize.js for virtual scrolling -->
-          <div
-            id="codelistView"
-            class="bg-white rounded-lg shadow overflow-hidden"
-            style="display: none"
-          >
-            <div id="codelistScrollArea" style="max-height: 600px; overflow: auto">
-              <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
-                <thead class="bg-gray-50 sticky top-0">
-                  <tr>
-                    <th
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-8"
-                    ></th>
-                    <th
-                      data-sort="name"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Codelist Name
-                    </th>
-                    <th
-                      data-sort="orgUser"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Org/User
-                    </th>
-                    <th
-                      data-sort="codingSystem"
-                      style="width: 160px"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Coding System
-                    </th>
-                    <th
-                      data-sort="versions"
-                      style="width: 140px"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      # Versions
-                    </th>
-                    <th
-                      data-sort="variables"
-                      style="width: 150px"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      # Variables
-                    </th>
-                    <th
-                      data-sort="repos"
-                      style="width: 120px"
-                      class="px-1 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      # Repos
-                    </th>
-                  </tr>
-                </thead>
-                <tbody id="codelistsTableBody" class="bg-white divide-y divide-gray-200">
-                  <!-- Populated by Clusterize.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Repo View Table with Clusterize.js for virtual scrolling -->
-          <div
-            id="repoView"
-            class="bg-white rounded-lg shadow overflow-hidden"
-            style="display: none"
-          >
-            <div id="repoScrollArea" style="max-height: 600px; overflow: auto">
-              <table class="min-w-full divide-y divide-gray-200 table-fixed w-full sortable">
-                <thead class="bg-gray-50 sticky top-0">
-                  <tr>
-                    <th
-                      data-sort="repo"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Repo
-                    </th>
-                    <th
-                      data-sort="codelist"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Codelist
-                    </th>
-                    <th
-                      data-sort="version"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Version
-                    </th>
-                    <th
-                      data-sort="variable"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Variable
-                    </th>
-                    <th
-                      data-sort="status"
-                      style="width: 120px"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Status
-                    </th>
-                    <th
-                      data-sort="systemRelease"
-                      style="width: 140px"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      System Release
-                    </th>
-                    <th
-                      data-sort="created"
-                      style="width: 120px"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Created
-                    </th>
-                    <th
-                      data-sort="firstUse"
-                      style="width: 120px"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      First Use
-                    </th>
-                    <th
-                      data-sort="lastUse"
-                      style="width: 120px"
-                      class="px-2 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider sort-indicator"
-                    >
-                      Last Use
-                    </th>
-                  </tr>
-                </thead>
-                <tbody id="repoTableBody" class="bg-white divide-y divide-gray-200">
-                  <!-- Populated by Clusterize.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <!-- End of Main Content -->
         </div>
-        <!-- End of Main Content -->
       </div>
     </div>
 
@@ -1712,5 +1717,6 @@
         });
       })();
     </script>
+    <script src="/static/prototype-banner.js"></script>
   </body>
 </html>
